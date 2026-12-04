@@ -1,0 +1,23 @@
+# Lives on the server at /home/ubuntu/stakeforall-web/docker-compose.yml (copied there by the
+# deploy workflow). Own compose project, separate from the API ("stakeforall") and from adplaylist.
+name: stakeforall-web
+
+services:
+  web:
+    image: stakeforall-fe:${WEB_TAG:-latest}
+    container_name: stakeforall-web
+    restart: unless-stopped
+    environment:
+      # ~2 GB RAM shared with adplaylist: small heap, hard cap, no extra swap.
+      NODE_OPTIONS: --max-old-space-size=160
+      MALLOC_ARENA_MAX: "2"
+    mem_limit: 256m
+    memswap_limit: 256m
+    ports:
+      - "127.0.0.1:3020:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s

@@ -1,0 +1,457 @@
+// Shapes returned by the Stakeforall API (stakeforall-be). Dates arrive as ISO strings.
+
+export type SkillLevel = "starter" | "skilled" | "senior" | "expert";
+export type Role = "admin" | "member" | "observer";
+export type Stage = "sprint" | "vote" | "continuing" | "company" | "stopped";
+export type MilestoneType = "signups" | "first_paying_customer" | "working_prototype";
+export type TaskStatus = "todo" | "done" | "missed";
+export type LogKind = "hours" | "help" | "review" | "prior_work";
+
+export interface ProjectRef {
+  id?: string;
+  slug: string;
+  name: string;
+  stage: Stage;
+}
+
+export interface MemberCard {
+  id: string;
+  name: string;
+  initials: string;
+  headline: string;
+  role: Role;
+  roleLabel: string;
+  leadOn: string[];
+  languages: string[];
+  freeHours: number;
+  skills: { skill: string; level: SkillLevel; multiplier: number }[];
+  startups: ProjectRef[];
+  startupCount: number;
+  maxStartups: number;
+  activeMonths: number;
+  tenureMultiplier: number;
+  lifetimePoints: number;
+  lifetimeShare: number;
+  joinedAt: string;
+  alumni: boolean;
+}
+
+export interface Session extends MemberCard {
+  email: string;
+  myProjects: ProjectRef[];
+  pendingApplications: number;
+}
+
+export interface ProjectListItem {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  stage: Stage;
+  teamSize: number;
+  onTeam: boolean;
+}
+
+export interface ProjectDetail {
+  id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  stage: Stage;
+  sprintNumber: number;
+  milestoneType: MilestoneType;
+  milestoneLabel: string;
+  milestoneTitle: string;
+  milestoneDeadline: string;
+  voteClosesAt: string | null;
+  broughtIn: boolean;
+  chatChannel: string;
+  budgetCents: number;
+  lastMonthProfitCents: number;
+  health: { score: number; label: string };
+  tasks: { id: string; title: string; status: TaskStatus; owner: { id: string; name: string } | null }[];
+  tasksDone: number;
+  tasksLocked: boolean;
+  hoursWorked: number;
+  totalPoints: number;
+  team: {
+    memberId: string;
+    name: string;
+    initials: string;
+    skill: string;
+    isLead: boolean;
+    weeklyHours: number;
+    hoursLast14Days: number;
+    points: number;
+    share: number;
+  }[];
+  teamWeeklyHours: number;
+  skillFamilies: number;
+  viewer: { onTeam: boolean; isLead: boolean };
+  pendingLogs: { id: string; memberName: string; date: string; hours: number; note: string; skill: string; points: number }[];
+  continuationVote: { votes: number; myVote: boolean | null; continueWeight: number; stopWeight: number; totalWeight: number };
+}
+
+export interface Payout {
+  project: { slug: string; name: string };
+  lastMonthProfit: number;
+  teamShare: number;
+  lifetimeShare: number;
+  profit: number;
+  team: number;
+  allMembers: number;
+  growth: number;
+  fromTeam: number;
+  fromMembers: number;
+  total: number;
+  perYear: number;
+}
+
+export interface Wallet {
+  lifetimePoints: number;
+  thisMonth: number;
+  platformShare: number;
+  hours: number;
+  avgSkill: number;
+  activeMonths: number;
+  tenure: number;
+  nextTenure: { multiplier: number; on: string; afterMonths: number } | null;
+  months: { month: string; points: number }[];
+  stakes: { slug: string; name: string; stage: Stage; yourPoints: number; teamShare: number; memberPool: number; youOwn: number }[];
+  split: { team: number; allMembers: number; growth: number };
+}
+
+export interface CapTable {
+  project: { slug: string; name: string; lastMonthProfit: number };
+  rows: { memberId: string; name: string; initials: string; points: number; ownership: number; isYou: boolean }[];
+  memberPool: number;
+  growth: number;
+}
+
+export interface LedgerEntry {
+  id: string;
+  date: string;
+  project: { slug: string; name: string };
+  note: string;
+  kind: LogKind;
+  skill: string;
+  hours: number;
+  skillMultiplier: number;
+  tenureMultiplier: number;
+  points: number;
+  status: "pending" | "approved" | "rejected";
+  approvedBy: string | null;
+}
+
+export interface Expense {
+  id: string;
+  project: { slug: string; name: string };
+  title: string;
+  receiptName: string;
+  amount: number;
+  status: "waiting" | "approved" | "paid" | "rejected";
+  date: string;
+}
+
+export interface Pitch {
+  id: string;
+  title: string;
+  summary: string;
+  needs: { skill: string; matchesYou: boolean }[];
+  pitchedBy: { id: string; name: string };
+  status: "open" | "converted" | "closed";
+  projectSlug: string | null;
+  createdAt: string;
+  votes: number;
+  votedByYou: boolean;
+  interested: { memberId: string; initials: string; name: string; skill: string }[];
+  interestedByYou: boolean;
+  comments: number;
+  readiness: { interested: number; target: number; skillFamilies: number; ready: boolean };
+}
+
+export interface PitchDetail extends Omit<Pitch, "comments"> {
+  body: string;
+  canConvert: boolean;
+  comments: { id: string; body: string; createdAt: string; author: string; initials: string }[];
+}
+
+export interface Activity {
+  id: string;
+  kind: "milestone" | "member" | "vote" | "startup";
+  text: string;
+  href: string | null;
+  linkLabel: string | null;
+  actorInitials: string | null;
+  createdAt: string;
+}
+
+export interface Proposal {
+  id: string;
+  title: string;
+  body: string;
+  createdByName: string;
+  closesAt: string;
+  open: boolean;
+  outcome: "passed" | "rejected" | null;
+  forShare: number;
+  againstShare: number;
+  voters: number;
+  turnout: number;
+  yourVote: boolean | null;
+}
+
+export interface HelpRequest {
+  id: string;
+  project: { slug: string; name: string };
+  skill: string;
+  title: string;
+  hours: number;
+  status: "open" | "helping" | "done";
+  askedBy: { id: string; name: string };
+  helper: { id: string; name: string } | null;
+  createdAt: string;
+  matchesYou: boolean;
+  estimatedPoints: number;
+  askedByYou: boolean;
+  helpingYou: boolean;
+}
+
+export interface Kudos {
+  id: string;
+  from: { id: string; name: string };
+  to: { id: string; name: string };
+  message: string;
+  tag: string;
+  createdAt: string;
+  plusOnes: number;
+  plusOnedByYou: boolean;
+}
+
+export interface Application {
+  id: string;
+  kind: "member" | "startup";
+  name: string;
+  email: string;
+  skills: string[];
+  hoursPerWeek: string;
+  idea: string;
+  status: "pending" | "approved" | "declined";
+  createdAt: string;
+}
+
+// ---------- admin ----------
+
+export interface AdminOverview {
+  stats: {
+    members: number;
+    suspended: number;
+    applications: number;
+    startups: number;
+    inSprint: number;
+    openVotes: number;
+    leads: number;
+    proofs: number;
+    expenses: number;
+  };
+  attention: { tone: "alert" | "info" | "muted"; text: string; href: string; action: string }[];
+}
+
+export interface AdminMember extends MemberCard {
+  suspended: boolean;
+}
+
+export interface Proof {
+  id: string;
+  project: { slug: string; name: string };
+  sprintNumber: number;
+  milestone: string;
+  kind: string;
+  url: string;
+  note: string;
+  sentBy: { name: string };
+  status: "waiting" | "confirmed" | "sent_back";
+  adminNote: string;
+  createdAt: string;
+}
+
+export interface AdminExpense extends Omit<Expense, "project"> {
+  project: { slug: string; name: string; budgetCents: number };
+  member: { id: string; name: string };
+}
+
+export interface AdminStartup {
+  slug: string;
+  name: string;
+  tagline: string;
+  stage: Stage;
+  lead: string | null;
+  milestone: string;
+  sprintWeek: number | null;
+  teamSize: number;
+  health: { score: number; label: string };
+  isPublic: boolean;
+  hasInvestorRoom: boolean;
+  voteOutcome: "continue" | "stop" | null;
+}
+
+export type PermRole = "lead" | "member" | "observer";
+export interface PermissionsView {
+  permissions: { id: string; label: string; group: string }[];
+  matrix: Record<PermRole, Record<string, boolean>>;
+  people: { admin: number; lead: number; member: number; observer: number };
+}
+
+export interface SeatRequest {
+  toolId: string;
+  memberId: string;
+  tool: { name: string };
+  member: { name: string };
+  createdAt: string;
+}
+
+// ---------- workspace ----------
+
+export interface Workspace {
+  project: {
+    slug: string;
+    name: string;
+    stage: Stage;
+    sprintNumber: number;
+    milestoneTitle: string;
+    description: string;
+    nextMilestone: string;
+    isPublic: boolean;
+  };
+  viewer: { onTeam: boolean; isLead: boolean };
+  roadmap: { id: string; title: string; column: "now" | "next" | "later"; owner: { id: string; name: string } | null; isPublic: boolean }[];
+  experiments: {
+    id: string;
+    title: string;
+    belief: string;
+    test: string;
+    success: string;
+    status: "running" | "worked" | "failed";
+    learned: string;
+    owner: { id: string; name: string };
+    createdAt: string;
+    endedAt: string | null;
+  }[];
+  feedback: { id: string; quote: string; source: string; channel: string; tag: string; status: "new" | "task_created"; createdAt: string }[];
+  openRoles: { id: string; title: string; detail: string; hoursPerWeek: string }[];
+  proofs: Proof[];
+}
+
+// ---------- public startup page & investor room ----------
+
+export interface PublicStartup {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  stage: Stage;
+  sprintNumber: number;
+  sprintWeek: number | null;
+  sprintWeeks: number;
+  teamSize: number;
+  hoursBuilt: number;
+  nextMilestone: string | null;
+  milestones: { title: string; state: "hit" | "in_progress" | "next"; date: string | null }[];
+  roadmap: { now: string[]; next: string[]; later: string[] };
+  team: { name: string; initials: string; role: string; isLead: boolean }[];
+  openRoles: { id: string; title: string; detail: string; hoursPerWeek: string }[];
+  ownedByBuilders: number;
+  hasInvestorRoom: boolean;
+}
+
+export interface InvestorRoom {
+  name: string;
+  tagline: string;
+  stage: Stage;
+  lastMonthProfit: number;
+  budgetLeft: number;
+  hoursBuilt: number;
+  teamSize: number;
+  milestonesHit: { title: string; date: string }[];
+  hoursPerMonth: { month: string; hours: number }[];
+  capTable: { team: { name: string; ownership: number }[]; memberPool: number; growth: number };
+  documents: { id: string; title: string; subtitle: string }[];
+}
+
+// ---------- partner, events, library, search ----------
+
+export interface PartnerReport {
+  range: "month" | "3months" | "all";
+  stats: {
+    activeMembers: number;
+    unemployedAtJoin: number;
+    hoursWorked: number;
+    startups: number;
+    companies: number;
+    foundWork: number;
+    avgHoursPerMemberWeek: number;
+  };
+  hoursPerMonth: { month: string; hours: number }[];
+  outcomes: { foundWork: number; companies: string[]; monthlyProfit: number; split: { team: number; allMembers: number; growth: number }; retention: number };
+  skillsMix: { family: string; people: number }[];
+  startups: { slug: string; name: string; stage: Stage; team: number; hours: number; isPublic: boolean }[];
+  monthlyReport: boolean;
+  email: string;
+}
+
+export type EventKind = "online" | "workshop" | "meetup" | "demo_day";
+export interface CoopEvent {
+  id: string;
+  title: string;
+  kind: EventKind;
+  description: string;
+  location: string;
+  startsAt: string;
+  endsAt: string;
+  host: { id: string; name: string };
+  linkHref: string | null;
+  linkLabel: string | null;
+  going: number;
+  attendees: { initials: string; name: string; isYou: boolean }[];
+  goingByYou: boolean;
+  remindYou: boolean;
+}
+
+export interface Offer {
+  id: string;
+  project: { slug: string; name: string };
+  title: string;
+  description: string;
+  price: string;
+  offeredBy: { name: string };
+  requests: number;
+  requestedByYou: boolean;
+}
+
+export interface Tool {
+  id: string;
+  name: string;
+  category: "design" | "build" | "grow" | "run";
+  description: string;
+  plan: string;
+  openToAll: boolean;
+  access: "granted" | "requested" | null;
+}
+
+export interface CoopDocument {
+  id: string;
+  title: string;
+  subtitle: string;
+  project: { slug: string; name: string } | null;
+  requiresSignature: boolean;
+  signedAt: string | null;
+}
+
+export type SearchType = "members" | "startups" | "pitches" | "documents" | "proposals" | "help" | "events" | "marketplace" | "tools";
+export interface SearchHit {
+  type: SearchType;
+  id: string;
+  title: string;
+  detail: string;
+  href: string;
+}

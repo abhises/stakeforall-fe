@@ -1,0 +1,234 @@
+import type {
+  Activity,
+  AdminExpense,
+  AdminMember,
+  AdminOverview,
+  AdminStartup,
+  Application,
+  CoopDocument,
+  CoopEvent,
+  InvestorRoom,
+  Offer,
+  PartnerReport,
+  PermissionsView,
+  PermRole,
+  Proof,
+  PublicStartup,
+  SearchHit,
+  SearchType,
+  SeatRequest,
+  Tool,
+  Workspace,
+  CapTable,
+  Expense,
+  HelpRequest,
+  Kudos,
+  LedgerEntry,
+  MemberCard,
+  Payout,
+  Pitch,
+  PitchDetail,
+  ProjectDetail,
+  ProjectListItem,
+  Proposal,
+  Session,
+  Wallet,
+} from "./types";
+
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
+
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+/** All calls send the session cookie. A 401 means "not logged in". */
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      ...init,
+      credentials: "include",
+      headers: { "content-type": "application/json", ...init?.headers },
+    });
+  } catch {
+    throw new ApiError(0, "Can't reach the server. Is stakeforall-be running?");
+  }
+  if (res.status === 204) return undefined as T;
+  const body = await res.json().catch(() => null);
+  if (!res.ok) {
+    const issues = body?.issues as { path: string; message: string }[] | undefined;
+    const detail = issues?.length ? `: ${issues.map((i) => `${i.path} ${i.message}`).join(", ")}` : "";
+    throw new ApiError(res.status, `${body?.error ?? `Request failed (${res.status})`}${detail}`);
+  }
+  return body as T;
+}
+
+const post = <T>(path: string, data?: unknown) =>
+  request<T>(path, { method: "POST", body: data === undefined ? undefined : JSON.stringify(data) });
+const patch = <T>(path: string, data: unknown) => request<T>(path, { method: "PATCH", body: JSON.stringify(data) });
+const put = <T>(path: string, data: unknown) => request<T>(path, { method: "PUT", body: JSON.stringify(data) });
+const del = (path: string) => request<void>(path, { method: "DELETE" });
+const qs = (params: Record<string, string | undefined>) => {
+  const s = new URLSearchParams(Object.entries(params).filter((e): e is [string, string] => !!e[1])).toString();
+  return s ? `?${s}` : "";
+};
+
+export const api = {
+  // public
+  stats: () => request<{ startups: number; inSprint: number; companies: number; members: number }>("/public/stats"),
+  apply: (data: { kind: "member" | "startup"; name: string; email: string; skills: string[]; hoursPerWeek: string; idea: string }) =>
+    post<{ id: string }>("/public/applications", data),
+
+  // auth
+  login: (email: string, password: string, remember: boolean) => post<Session>("/auth/login", { email, password, remember }),
+  logout: () => post<void>("/auth/logout"),
+  me: () => request<Session>("/auth/me"),
+
+  // projects
+  projects: () => request<ProjectListItem[]>("/projects"),
+  project: (slug: string) => request<ProjectDetail>(`/projects/${slug}`),
+  joinProject: (slug: string, weeklyHours: number) => post<ProjectDetail>(`/projects/${slug}/join`, { weeklyHours }),
+  leaveProject: (slug: string) => post<ProjectDetail>(`/projects/${slug}/leave`),
+  setStage: (slug: string, stage: string, milestoneTitle?: string) =>
+    post<ProjectDetail>(`/projects/${slug}/stage`, { stage, milestoneTitle }),
+  voteContinuation: (slug: string, cont: boolean) => post<ProjectDetail>(`/projects/${slug}/continuation-votes`, { continue: cont }),
+  addTask: (slug: string, title: string, ownerId: string | null) => post<ProjectDetail>(`/projects/${slug}/tasks`, { title, ownerId }),
+  setTask: (slug: string, taskId: string, status: string) => patch<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, { status }),
+  logHours: (slug: string, data: { hours: number; date: string; note: string; skill: string }) =>
+    post<unknown>(`/projects/${slug}/timelogs`, data),
+  decideLog: (slug: string, logId: string, approve: boolean) =>
+    post<ProjectDetail>(`/projects/${slug}/timelogs/${logId}/decision`, { approve }),
+  claimExpense: (slug: string, data: { title: string; receiptName: string; amount: number; date: string }) =>
+    post<unknown>(`/projects/${slug}/expenses`, data),
+  payout: (slug: string, profit?: number) =>
+    request<Payout>(`/projects/${slug}/payout${profit === undefined ? "" : `?profit=${profit}`}`),
+
+  // members
+  members: (params: { q?: string; skill?: string; language?: string; status?: string; open?: string }) =>
+    request<{ members: MemberCard[]; total: number }>(`/members${qs(params)}`),
+  memberFilters: () => request<{ skills: string[]; languages: string[] }>("/members/filters"),
+  skillGaps: () =>
+    request<{ skill: string; wantedBy: string[]; members: number; freeHours: number; gap: number }[]>("/members/skill-gaps"),
+  availability: () => request<MemberCard[]>("/members/availability"),
+  updateMe: (data: { freeHours: number }) => patch<void>("/members/me", data),
+  review: (memberId: string, skill: string, level: string) => post<unknown>(`/members/${memberId}/reviews`, { skill, level }),
+
+  // wallet
+  wallet: () => request<Wallet>("/wallet"),
+  capTable: (slug: string) => request<CapTable>(`/wallet/cap-table/${slug}`),
+  ledger: (params: { q?: string; project?: string; kind?: string }) =>
+    request<{ entries: LedgerEntry[]; totals: { hours: number; points: number } }>(`/wallet/ledger${qs(params)}`),
+  ledgerCsvUrl: (params: { q?: string; project?: string; kind?: string }) =>
+    `${API_URL}/wallet/ledger${qs({ ...params, format: "csv" })}`,
+  expenses: () => request<Expense[]>("/wallet/expenses"),
+
+  // pitches
+  pitches: (sort: string, matched: boolean) => request<Pitch[]>(`/pitches${qs({ sort, matched: matched ? "true" : undefined })}`),
+  pitch: (id: string) => request<PitchDetail>(`/pitches/${id}`),
+  createPitch: (data: { title: string; summary: string; body: string; needs: string[]; mySkill: string }) =>
+    post<{ id: string }>("/pitches", data),
+  votePitch: (id: string) => post<{ voted: boolean }>(`/pitches/${id}/vote`),
+  interest: (id: string, skill?: string) => post<{ interested: boolean }>(`/pitches/${id}/interest`, { skill }),
+  comment: (id: string, body: string) => post<unknown>(`/pitches/${id}/comments`, { body }),
+  convertPitch: (id: string, data: { slug: string; milestoneType: string; milestoneTitle: string }) =>
+    post<{ slug: string }>(`/pitches/${id}/convert`, data),
+
+  // community
+  communityCounts: () => request<{ proposals: number; help: number }>("/community/counts"),
+  activity: (kind?: string) => request<Activity[]>(`/community/activity${qs({ kind })}`),
+  proposals: () => request<{ yourWeight: number; proposals: Proposal[] }>("/community/proposals"),
+  createProposal: (data: { title: string; body: string; days: number }) => post<{ id: string }>("/community/proposals", data),
+  voteProposal: (id: string, inFavour: boolean) => post<unknown>(`/community/proposals/${id}/votes`, { inFavour }),
+  help: (matches: boolean) => request<HelpRequest[]>(`/community/help${qs({ matches: matches ? "true" : undefined })}`),
+  askHelp: (data: { project: string; skill: string; title: string; hours: number }) => post<{ id: string }>("/community/help", data),
+  takeHelp: (id: string) => post<unknown>(`/community/help/${id}/take`),
+  finishHelp: (id: string) => post<unknown>(`/community/help/${id}/done`),
+  kudos: () => request<{ tags: string[]; kudos: Kudos[] }>("/community/kudos"),
+  giveKudos: (data: { toId: string; message: string; tag: string }) => post<unknown>("/community/kudos", data),
+  plusOne: (id: string) => post<{ plusOned: boolean }>(`/community/kudos/${id}/plus-one`),
+
+  // admin
+  applications: () => request<Application[]>("/admin/applications"),
+  approveApplication: (id: string) => post<{ memberId: string; email: string; tempPassword: string }>(`/admin/applications/${id}/approve`),
+  declineApplication: (id: string) => post<Application>(`/admin/applications/${id}/decline`),
+  adminOverview: () => request<AdminOverview>("/admin/overview"),
+  adminCounts: () => request<{ applications: number; proofs: number; expenses: number }>("/admin/counts"),
+  adminMembers: (q?: string) => request<AdminMember[]>(`/admin/members${qs({ q })}`),
+  updateMember: (id: string, data: { role?: string; suspended?: boolean }) => patch<void>(`/admin/members/${id}`, data),
+  proofs: () => request<Proof[]>("/admin/proofs"),
+  decideProof: (id: string, decision: "confirm" | "send_back", note = "") => post<unknown>(`/admin/proofs/${id}/decision`, { decision, note }),
+  adminExpenses: () => request<AdminExpense[]>("/admin/expenses"),
+  decideExpense: (slug: string, id: string, status: "approved" | "paid" | "rejected") =>
+    post<unknown>(`/projects/${slug}/expenses/${id}/status`, { status }),
+  adminStartups: () => request<AdminStartup[]>("/admin/startups"),
+  createStartup: (data: { name: string; slug: string; tagline: string; leadId: string; milestoneType: string; milestoneTitle: string }) =>
+    post<{ slug: string }>("/admin/startups", data),
+  updateStartup: (slug: string, data: { isPublic?: boolean; investorCode?: string }) => patch<void>(`/admin/startups/${slug}`, data),
+  permissions: () => request<PermissionsView>("/admin/permissions"),
+  setPermission: (role: PermRole, permission: string, allowed: boolean) =>
+    put<PermissionsView["matrix"]>("/admin/permissions", { role, permission, allowed }),
+  seatRequests: () => request<SeatRequest[]>("/community/tools/requests"),
+  grantSeat: (toolId: string, memberId: string) => post<unknown>(`/community/tools/${toolId}/seats/${memberId}/grant`),
+
+  // workspace
+  workspace: (slug: string) => request<Workspace>(`/projects/${slug}/workspace`),
+  addRoadmap: (slug: string, data: { title: string; column: string; ownerId: string | null; isPublic: boolean }) =>
+    post<unknown>(`/projects/${slug}/workspace/roadmap`, data),
+  updateRoadmap: (slug: string, id: string, data: { column?: string; isPublic?: boolean }) =>
+    patch<unknown>(`/projects/${slug}/workspace/roadmap/${id}`, data),
+  deleteRoadmap: (slug: string, id: string) => del(`/projects/${slug}/workspace/roadmap/${id}`),
+  addExperiment: (slug: string, data: { title: string; belief: string; test: string; success: string }) =>
+    post<unknown>(`/projects/${slug}/workspace/experiments`, data),
+  experimentResult: (slug: string, id: string, status: "worked" | "failed", learned: string) =>
+    post<unknown>(`/projects/${slug}/workspace/experiments/${id}/result`, { status, learned }),
+  addFeedback: (slug: string, data: { quote: string; source: string; channel: string; tag: string }) =>
+    post<unknown>(`/projects/${slug}/workspace/feedback`, data),
+  feedbackAction: (slug: string, id: string, action: "make_task" | "archive") =>
+    post<unknown>(`/projects/${slug}/workspace/feedback/${id}`, { action }),
+  updateDetails: (slug: string, data: { description?: string; nextMilestone?: string }) =>
+    patch<void>(`/projects/${slug}/workspace/details`, data),
+  addRole: (slug: string, data: { title: string; detail: string; hoursPerWeek: string }) =>
+    post<unknown>(`/projects/${slug}/workspace/roles`, data),
+  deleteRole: (slug: string, id: string) => del(`/projects/${slug}/workspace/roles/${id}`),
+  sendProof: (slug: string, data: { kind: string; url: string; note: string }) => post<Proof>(`/projects/${slug}/workspace/proofs`, data),
+
+  // public startup page & investor room (no login)
+  publicStartups: () => request<{ slug: string; name: string; tagline: string; stage: string }[]>("/public/startups"),
+  publicStartup: (slug: string) => request<PublicStartup>(`/public/startups/${slug}`),
+  applyForRole: (slug: string, data: { roleId: string; name: string; email: string; note: string }) =>
+    post<unknown>(`/public/startups/${slug}/apply`, data),
+  investorRoom: (slug: string, code: string) => post<InvestorRoom>(`/public/startups/${slug}/investors`, { code }),
+  investorDocument: (slug: string, id: string, code: string) =>
+    post<{ title: string; body: string }>(`/public/startups/${slug}/investors/documents/${id}`, { code }),
+
+  // partner portal
+  partnerReport: (range: string) => request<PartnerReport>(`/partner/report${qs({ range })}`),
+  partnerSettings: (monthlyReport: boolean) => patch<void>("/partner/settings", { monthlyReport }),
+
+  // events
+  events: (when: string, kind?: string) => request<CoopEvent[]>(`/events${qs({ when, kind })}`),
+  createEvent: (data: { title: string; kind: string; description: string; location: string; startsAt: string; endsAt: string }) =>
+    post<{ id: string }>("/events", data),
+  rsvp: (id: string, data: { going?: boolean; remind?: boolean }) => post<unknown>(`/events/${id}/rsvp`, data),
+  eventIcsUrl: (id: string) => `${API_URL}/events/${id}/ics`,
+
+  // marketplace, tools, documents
+  offers: () => request<Offer[]>("/community/marketplace"),
+  createOffer: (data: { project: string; title: string; description: string; price: string }) =>
+    post<{ id: string }>("/community/marketplace", data),
+  requestOffer: (id: string) => post<{ requested: boolean }>(`/community/marketplace/${id}/request`),
+  tools: (category?: string) => request<Tool[]>(`/community/tools${qs({ category })}`),
+  requestSeat: (id: string) => post<{ requested: boolean }>(`/community/tools/${id}/seat`),
+  documents: () => request<CoopDocument[]>("/community/documents"),
+  document: (id: string) => request<{ title: string; subtitle: string; body: string }>(`/community/documents/${id}`),
+  signDocument: (id: string) => post<unknown>(`/community/documents/${id}/sign`),
+  documentsToSign: () => request<{ count: number }>("/community/documents-to-sign"),
+
+  // search
+  search: (q: string, type?: SearchType) => request<{ q: string; hits: SearchHit[] }>(`/search${qs({ q, type })}`),
+};

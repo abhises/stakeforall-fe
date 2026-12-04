@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Palette and type from the Stakeforall design prototype: near-black, lime, cool greys. */
+@theme {
+  --color-ink: #0b0c0f;
+  --color-ink-2: #16181d;
+  --color-ink-3: #22252c;
+  --color-lime: #c5e34a;
+  --color-lime-soft: #dfee9e;
+  --color-lime-deep: #5a7a12;
+  --color-paper: #f4f4f5;
+  --color-line: #e4e4e7;
+  --color-muted: #6b6f7a;
+  --color-bar: #5f6573;
+  --color-alert: #fbe6de;
+  --color-alert-ink: #c2410c;
+
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply tracking-tight;
+  }
+  ::selection {
+    @apply bg-lime text-ink;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility eyebrow {
+  @apply font-mono text-[11px] uppercase tracking-[0.08em] text-muted;
+}
+@utility section-label {
+  @apply flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted before:size-2 before:bg-ink before:content-[''];
+}
+@utility card {
+  @apply rounded-2xl bg-white ring-1 ring-line;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-ink-3;
+}
+@utility btn-lime {
+  @apply btn bg-lime text-ink hover:bg-lime-soft;
+}
+@utility btn-line {
+  @apply btn bg-white text-ink ring-1 ring-line hover:bg-paper;
+}
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none placeholder:text-muted/70 focus:border-ink focus:ring-2 focus:ring-ink/10;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-md bg-paper px-2 py-0.5 text-xs font-medium text-ink;
+}
+@utility th {
+  @apply bg-paper px-5 py-2.5 text-left font-mono text-[11px] font-normal uppercase tracking-wider text-muted;
+}
+@utility td {
+  @apply border-t border-line px-5 py-3;
 }

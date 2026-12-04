@@ -1,0 +1,110 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import { AdminOnly } from "@/components/admin/AdminShell";
+import { useSession } from "@/components/AuthProvider";
+import { Avatar, ErrorBox, Loading, PageHeader } from "@/components/ui";
+import { api } from "@/lib/api";
+import { num } from "@/lib/format";
+import { useResource } from "@/lib/hooks";
+
+export default function Page() {
+  return (
+    <AdminOnly>
+      <Members />
+    </AdminOnly>
+  );
+}
+
+function Members() {
+  const me = useSession();
+  const [q, setQ] = useState("");
+  const fetcher = useCallback(() => api.adminMembers(q.trim() || undefined), [q]);
+  const { data, error, reload } = useResource(fetcher);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const act = (fn: () => Promise<unknown>) => {
+    setActionError(null);
+    fn().then(reload, (e: Error) => setActionError(e.message));
+  };
+
+  return (
+    <div className="mx-auto max-w-6xl">
+      <PageHeader eyebrow="Admin area" title="Members" />
+      {actionError && <div className="mb-4"><ErrorBox error={actionError} /></div>}
+      <section className="card overflow-hidden">
+        <div className="flex flex-wrap items-end justify-between gap-3 px-5 pt-5 pb-4">
+          <div>
+            <h2 className="text-lg font-bold">All members · {data?.length ?? "…"}</h2>
+            <p className="text-sm text-muted">Change a role to change what that person can do. See Roles &amp; permissions.</p>
+          </div>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or skill" className="input w-64" aria-label="Search members" />
+        </div>
+        {error && <div className="p-5"><ErrorBox error={error} /></div>}
+        {!data && !error && <Loading />}
+        {data && (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr>
+                  <th className="th">Member</th>
+                  <th className="th">Role</th>
+                  <th className="th">Leads</th>
+                  <th className="th text-right">Startups</th>
+                  <th className="th text-right">Points</th>
+                  <th className="th text-right">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.map((m) => (
+                  <tr key={m.id} className={m.suspended ? "opacity-60" : ""}>
+                    <td className="td">
+                      <span className="flex items-center gap-3">
+                        <Avatar initials={m.initials} size="sm" dark={m.id === me.id} />
+                        <span>
+                          <span className="block font-semibold">{m.name}</span>
+                          <span className="block text-xs text-muted">{m.skills.slice(0, 2).map((s) => s.skill).join(", ") || "No skills listed"}</span>
+                        </span>
+                      </span>
+                    </td>
+                    <td className="td">
+                      <select
+                        value={m.role}
+                        disabled={m.id === me.id}
+                        onChange={(e) => act(() => api.updateMember(m.id, { role: e.target.value }))}
+                        className={`rounded-lg px-2 py-1 text-xs font-semibold outline-none ring-1 ring-line ${m.role === "admin" ? "bg-lime" : m.leadOn.length ? "bg-paper" : "bg-white"}`}
+                        aria-label={`Role of ${m.name}`}
+                      >
+                        <option value="admin">Admin</option>
+                        <option value="member">{m.leadOn.length ? "Project lead" : "Member"}</option>
+                        <option value="observer">Observer</option>
+                      </select>
+                    </td>
+                    <td className="td text-muted">{m.leadOn.join(", ") || "—"}</td>
+                    <td className="td text-right font-mono">{m.startupCount}/{m.maxStartups}</td>
+                    <td className="td text-right font-mono">{num(m.lifetimePoints)}</td>
+                    <td className="td text-right">
+                      {m.id === me.id ? (
+                        <span className="font-mono text-[11px] text-muted">YOU</span>
+                      ) : (
+                        <button
+                          onClick={() => act(() => api.updateMember(m.id, { suspended: !m.suspended }))}
+                          title={m.suspended ? "Restore access" : "Suspend: logs them out and blocks login"}
+                          className={`rounded-lg px-3 py-1 text-xs font-semibold ring-1 ${m.suspended ? "bg-alert text-alert-ink ring-alert" : "ring-line hover:bg-paper"}`}
+                        >
+                          {m.suspended ? "Suspended" : "Active"}
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+      <p className="mt-3 text-xs text-muted">
+        &quot;Project lead&quot; comes from leading a startup. Click a status to suspend someone (it logs them out and blocks login) or restore them.
+      </p>
+    </div>
+  );
+}

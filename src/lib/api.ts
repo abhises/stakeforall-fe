@@ -41,10 +41,15 @@ export class ApiError extends Error {
   constructor(
     readonly status: number,
     message: string,
+    /** Errors that belong to one request field, keyed by field name, so forms can show them under that input. */
+    readonly fields: Record<string, string> = {},
   ) {
     super(message);
   }
 }
+
+/** The per-field errors of a failed call, or {} when the error isn't about specific fields. */
+export const fieldErrors = (err: unknown): Record<string, string> => (err instanceof ApiError ? err.fields : {});
 
 /** All calls send the session cookie. A 401 means "not logged in". */
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -61,9 +66,12 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   if (res.status === 204) return undefined as T;
   const body = await res.json().catch(() => null);
   if (!res.ok) {
-    const issues = body?.issues as { path: string; message: string }[] | undefined;
-    const detail = issues?.length ? `: ${issues.map((i) => `${i.path} ${i.message}`).join(", ")}` : "";
-    throw new ApiError(res.status, `${body?.error ?? `Request failed (${res.status})`}${detail}`);
+    const issues = (body?.issues ?? []) as { path: string; message: string }[];
+    const fields: Record<string, string> = {};
+    for (const i of issues) fields[i.path] ??= i.message;
+    if (typeof body?.field === "string") fields[body.field] = body.error;
+    const detail = issues.length ? `: ${issues.map((i) => `${i.path} ${i.message}`).join(", ")}` : "";
+    throw new ApiError(res.status, `${body?.error ?? `Request failed (${res.status})`}${detail}`, fields);
   }
   return body as T;
 }

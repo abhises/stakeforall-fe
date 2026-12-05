@@ -187,12 +187,20 @@ export function Modal({
   );
 }
 
-export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {
+/** A labelled input. Pass `error` to show it under the input in place of the hint; give the input aria-invalid too. */
+export function Field({ label, children, hint, error }: { label: string; children: ReactNode; hint?: ReactNode; error?: string }) {
   return (
     <label className="block">
       <span className="label">{label}</span>
       {children}
-      {hint && <span className="mt-1 block text-xs text-muted">{hint}</span>}
+      {error ? (
+        <span role="alert" className="mt-1 flex gap-1 text-xs font-medium text-alert-ink">
+          <span aria-hidden>⚠</span>
+          {error}
+        </span>
+      ) : (
+        hint && <span className="mt-1 block text-xs text-muted">{hint}</span>
+      )}
     </label>
   );
 }

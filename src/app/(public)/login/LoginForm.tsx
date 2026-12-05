@@ -22,7 +22,6 @@ export function LoginForm() {
   const [next] = useQueryParam("next", "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [forgot, setForgot] = useState(false);
 
   // Already logged in: skip the form.
   useEffect(() => {
@@ -50,19 +49,9 @@ export function LoginForm() {
         <input name="email" type="email" required autoComplete="email" className="input" placeholder="you@example.com" />
       </label>
       <div>
-        <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm font-medium">
-          <label htmlFor="password">Password</label>
-          <button type="button" onClick={() => setForgot((f) => !f)} className="font-normal text-muted hover:text-ink">
-            Forgot password?
-          </button>
-        </div>
+        <label htmlFor="password" className="label">Password</label>
         <PasswordInput id="password" name="password" required autoComplete="current-password" />
       </div>
-      {forgot && (
-        <p className="rounded-xl bg-paper px-4 py-3 text-sm text-muted">
-          Ask an admin in the members chat to reset it. They&apos;ll send you a new temporary password.
-        </p>
-      )}
       <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
         <input name="remember" type="checkbox" defaultChecked className="size-4 accent-ink" />
         Keep me signed in

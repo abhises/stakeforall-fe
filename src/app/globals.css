@@ -70,7 +70,7 @@
   @apply btn bg-white text-ink ring-1 ring-line hover:bg-paper;
 }
 @utility input {
-  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base outline-none sm:text-sm placeholder:text-muted/70 focus:border-ink focus:ring-2 focus:ring-ink/10;
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base outline-none sm:text-sm placeholder:text-muted/70 focus:border-ink focus:ring-2 focus:ring-ink/10 aria-invalid:border-alert-ink aria-invalid:bg-alert/30 aria-invalid:focus:ring-alert-ink/15;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-ink;

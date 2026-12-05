@@ -119,7 +119,7 @@ export function ProjectView({ slug }: { slug: string }) {
           {p.viewer.isLead && p.pendingLogs.length > 0 && (
             <section className="card overflow-hidden">
               <h2 className="px-5 pt-5 pb-3 text-lg font-bold">Hours waiting for your approval</h2>
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto"><table className="w-full text-sm">
                 <thead>
                   <tr>
                     <th className="th">Date</th>
@@ -152,7 +152,7 @@ export function ProjectView({ slug }: { slug: string }) {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             </section>
           )}
           {p.viewer.isLead && NEXT_STAGES[p.stage].length > 0 && (
@@ -308,7 +308,7 @@ function Tasks({
           {p.tasksDone}/{p.tasks.length} DONE
         </span>
       </div>
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead>
           <tr>
             <th className="th">Task</th>
@@ -349,7 +349,7 @@ function Tasks({
             </tr>
           )}
         </tbody>
-      </table>
+      </table></div>
       {p.tasksLocked ? (
         <p className="border-t border-line px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-muted">Locked while members vote</p>
       ) : (
@@ -393,7 +393,7 @@ function StageControl({ p, onChange }: { p: ProjectDetail; onChange: (stage: Sta
               }}
               className="flex flex-wrap gap-2"
             >
-              <input value={milestone} onChange={(e) => setMilestone(e.target.value)} required placeholder="Next sprint's milestone" className="input w-64 py-2" />
+              <input value={milestone} onChange={(e) => setMilestone(e.target.value)} required placeholder="Next sprint's milestone" className="input w-full py-2 sm:w-64" />
               <button className="btn-line">{n.label}</button>
             </form>
           ) : (

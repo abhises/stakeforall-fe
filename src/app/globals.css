@@ -31,6 +31,18 @@
   h3 {
     @apply tracking-tight;
   }
+  /* Tailwind v4 dropped the pointer cursor on buttons; bring it back for everything clickable. */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"],
+  summary,
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  input[type="range"]:not(:disabled),
+  input[type="file"]:not(:disabled) {
+    cursor: pointer;
+  }
   ::selection {
     @apply bg-lime text-ink;
   }
@@ -58,7 +70,7 @@
   @apply btn bg-white text-ink ring-1 ring-line hover:bg-paper;
 }
 @utility input {
-  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm outline-none placeholder:text-muted/70 focus:border-ink focus:ring-2 focus:ring-ink/10;
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-base outline-none sm:text-sm placeholder:text-muted/70 focus:border-ink focus:ring-2 focus:ring-ink/10;
 }
 @utility label {
   @apply mb-1.5 block text-sm font-medium text-ink;
@@ -67,8 +79,8 @@
   @apply inline-flex items-center rounded-md bg-paper px-2 py-0.5 text-xs font-medium text-ink;
 }
 @utility th {
-  @apply bg-paper px-5 py-2.5 text-left font-mono text-[11px] font-normal uppercase tracking-wider text-muted;
+  @apply bg-paper px-3 py-2.5 text-left whitespace-nowrap sm:px-5 font-mono text-[11px] font-normal uppercase tracking-wider text-muted;
 }
 @utility td {
-  @apply border-t border-line px-5 py-3;
+  @apply border-t border-line px-3 py-3 sm:px-5;
 }

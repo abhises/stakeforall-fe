@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { useAuth } from "@/components/AuthProvider";
-import { ErrorBox } from "@/components/ui";
+import { ErrorBox, PasswordInput } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useQueryParam, useResource } from "@/lib/hooks";
 import type { Session } from "@/lib/types";
@@ -44,26 +44,26 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={submit} className="mt-8 space-y-4">
+    <form onSubmit={submit} className="mt-6 space-y-4 sm:mt-8">
       <label className="block">
         <span className="label">Email</span>
         <input name="email" type="email" required autoComplete="email" className="input" placeholder="you@example.com" />
       </label>
-      <label className="block">
-        <span className="mb-1.5 flex justify-between text-sm font-medium">
-          Password
+      <div>
+        <div className="mb-1.5 flex items-baseline justify-between gap-3 text-sm font-medium">
+          <label htmlFor="password">Password</label>
           <button type="button" onClick={() => setForgot((f) => !f)} className="font-normal text-muted hover:text-ink">
             Forgot password?
           </button>
-        </span>
-        <input name="password" type="password" required autoComplete="current-password" className="input" />
-      </label>
+        </div>
+        <PasswordInput id="password" name="password" required autoComplete="current-password" />
+      </div>
       {forgot && (
         <p className="rounded-xl bg-paper px-4 py-3 text-sm text-muted">
           Ask an admin in the members chat to reset it. They&apos;ll send you a new temporary password.
         </p>
       )}
-      <label className="flex items-center gap-2 text-sm">
+      <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">
         <input name="remember" type="checkbox" defaultChecked className="size-4 accent-ink" />
         Keep me signed in
       </label>
@@ -89,7 +89,7 @@ export function PlatformStats() {
     ["Companies", data?.companies],
   ] as const;
   return (
-    <div className="mt-10 rounded-2xl bg-ink-2 p-6 ring-1 ring-white/10">
+    <div className="mt-8 rounded-2xl bg-ink-2 p-6 ring-1 xl:mt-10 ring-white/10">
       <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">Platform this sprint</p>
       <div className="mt-4 grid grid-cols-12 gap-1.5" aria-hidden>
         {Array.from({ length: 36 }, (_, i) => (

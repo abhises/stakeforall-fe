@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, Suspense, useCallback, useContext, type ReactNode } from "react";
-import { useLoginRedirect } from "@/components/app/AppShell";
+import { createContext, Suspense, useCallback, useContext, useState, type ReactNode } from "react";
+import { Drawer, MobileBar, useLoginRedirect } from "@/components/app/AppShell";
 import { useAuth } from "@/components/AuthProvider";
 import { Avatar, ErrorBox, Loading } from "@/components/ui";
 import { api } from "@/lib/api";
@@ -31,14 +31,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const isAdmin = session?.role === "admin";
   const fetcher = useCallback(() => (isAdmin ? api.adminCounts() : Promise.resolve(null)), [isAdmin]);
   const { data: counts, reload } = useResource(fetcher);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <CountsContext.Provider value={{ counts, reload: () => void reload() }}>
-      <div className="flex min-h-screen bg-paper">
-        <Suspense fallback={<aside className="w-64 shrink-0 bg-ink" />}>
-          <AdminSidebar counts={counts} />
+      <div className="flex min-h-screen flex-col bg-paper lg:flex-row">
+        <MobileBar dark onMenu={() => setMenuOpen(true)} logo={<AdminLogo />} />
+        <Suspense fallback={<aside className="hidden w-64 shrink-0 bg-ink lg:block" />}>
+          <Drawer open={menuOpen} onClose={() => setMenuOpen(false)}>
+            <AdminSidebar counts={counts} />
+          </Drawer>
         </Suspense>
-        <main className="min-w-0 flex-1 px-5 py-6 sm:px-8 lg:px-10">
+        <main className="min-w-0 flex-1 px-4 py-5 sm:px-8 sm:py-6 lg:px-10">
           {error && session === undefined ? (
             <ErrorBox error={error} onRetry={() => void refresh()} />
           ) : session && !isAdmin ? (
@@ -68,12 +72,11 @@ function AdminSidebar({ counts }: { counts: Counts | null }) {
   const active = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
 
   return (
-    <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col bg-ink px-3 py-5 text-white">
-      <div className="flex items-center gap-2 px-3">
-        <Link href="/admin" className="text-lg font-bold tracking-tight">stakeforall</Link>
-        <span className="rounded bg-lime px-1.5 font-mono text-[10px] leading-4 text-ink">ADMIN</span>
+    <aside className="flex h-full w-full flex-col bg-ink px-3 py-5 text-white lg:h-screen">
+      <div className="px-3">
+        <AdminLogo />
       </div>
-      <nav className="mt-8 flex-1 space-y-1">
+      <nav className="mt-8 flex-1 space-y-1 overflow-y-auto">
         {NAV.map((n) => {
           const count = n.count ? counts?.[n.count] : 0;
           return (
@@ -111,6 +114,15 @@ function AdminSidebar({ counts }: { counts: Counts | null }) {
         )}
       </div>
     </aside>
+  );
+}
+
+function AdminLogo() {
+  return (
+    <span className="flex items-center gap-2">
+      <Link href="/admin" className="text-lg font-bold tracking-tight">stakeforall</Link>
+      <span className="rounded bg-lime px-1.5 font-mono text-[10px] leading-4 text-ink">ADMIN</span>
+    </span>
   );
 }
 

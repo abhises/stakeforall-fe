@@ -37,7 +37,7 @@ function Members() {
             <h2 className="text-lg font-bold">All members · {data?.length ?? "…"}</h2>
             <p className="text-sm text-muted">Change a role to change what that person can do. See Roles &amp; permissions.</p>
           </div>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or skill" className="input w-64" aria-label="Search members" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or skill" className="input w-full sm:w-64" aria-label="Search members" />
         </div>
         {error && <div className="p-5"><ErrorBox error={error} /></div>}
         {!data && !error && <Loading />}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LoginForm, PlatformStats } from "./LoginForm";
+import Link from "next/link";
 import { Logo } from "@/components/ui";
 
 export const metadata: Metadata = { title: "Member login" };
@@ -7,18 +8,25 @@ export const metadata: Metadata = { title: "Member login" };
 export default function LoginPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="flex flex-col px-6 py-8 sm:px-12">
-        <Logo />
-        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
-          <h1 className="text-3xl font-bold">Member login</h1>
-          <p className="mt-2 text-muted">Track your startups, milestones and points.</p>
+      <div className="flex min-h-dvh flex-col px-5 py-5 sm:px-12 sm:py-8">
+        <div className="flex items-center justify-between gap-3">
+          <Logo />
+          <Link href="/" className="text-sm text-muted hover:text-ink">
+            <span aria-hidden>← </span>Back to site
+          </Link>
+        </div>
+        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10 sm:py-12">
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-lime-deep lg:hidden">A startup cooperative</p>
+          <h1 className="text-2xl font-bold sm:text-3xl">Member login</h1>
+          <p className="mt-2 text-sm text-muted sm:text-base">Track your startups, milestones and points.</p>
           <LoginForm />
         </div>
+        <p className="text-center text-xs text-muted lg:hidden">Helsinki region · Europe</p>
       </div>
-      <div className="hidden flex-col justify-between bg-ink p-12 text-white lg:flex">
+      <div className="sticky top-0 hidden h-screen flex-col justify-between bg-ink p-10 text-white lg:flex xl:p-12">
         <p className="font-mono text-xs uppercase tracking-widest text-lime">A startup cooperative</p>
         <div>
-          <h2 className="max-w-md text-5xl leading-tight font-bold">Many startups. One shared upside.</h2>
+          <h2 className="max-w-md text-4xl leading-tight font-bold xl:text-5xl">Many startups. One shared upside.</h2>
           <PlatformStats />
         </div>
         <p className="text-sm text-white/50">Helsinki region · Europe</p>

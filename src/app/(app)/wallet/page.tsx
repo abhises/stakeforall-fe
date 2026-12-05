@@ -50,14 +50,14 @@ function WalletPage() {
 
 function Summary({ w }: { w: Wallet }) {
   return (
-    <section className="grid gap-8 rounded-2xl bg-ink p-7 text-white lg:grid-cols-[1fr_1.1fr]">
+    <section className="grid gap-8 rounded-2xl bg-ink p-5 text-white sm:p-7 lg:grid-cols-[1fr_1.1fr]">
       <div>
         <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">Lifetime points</p>
-        <p className="mt-2 font-mono text-6xl font-semibold text-lime">{num(w.lifetimePoints)}</p>
+        <p className="mt-2 font-mono text-5xl font-semibold text-lime sm:text-6xl">{num(w.lifetimePoints)}</p>
         <p className="mt-2 text-sm text-white/65">
           +{num(w.thisMonth)} this month · {pct(w.platformShare)} of all points on the platform
         </p>
-        <dl className="mt-8 grid grid-cols-3 gap-4 border-t border-white/15 pt-5">
+        <dl className="mt-6 grid grid-cols-3 gap-3 border-t sm:mt-8 sm:gap-4 border-white/15 pt-5">
           {[
             ["Hours", `${num(w.hours)}h`],
             ["Avg. skill", mult(w.avgSkill)],
@@ -65,7 +65,7 @@ function Summary({ w }: { w: Wallet }) {
           ].map(([l, v]) => (
             <div key={l}>
               <dt className="text-xs text-white/50">{l}</dt>
-              <dd className="mt-1 font-mono text-xl font-semibold">{v}</dd>
+              <dd className="mt-1 font-mono text-lg font-semibold sm:text-xl">{v}</dd>
             </div>
           ))}
         </dl>
@@ -126,7 +126,7 @@ function Stakes({ w }: { w: Wallet }) {
 
 function StartupSelect({ stakes, value, onChange }: { stakes: Wallet["stakes"]; value: string; onChange: (s: string) => void }) {
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value)} className="input w-auto py-1.5" aria-label="Startup">
+    <select value={value} onChange={(e) => onChange(e.target.value)} className="input w-auto max-w-[55%] py-1.5" aria-label="Startup">
       {stakes.map((s) => (
         <option key={s.slug} value={s.slug}>{s.name}</option>
       ))}
@@ -224,11 +224,11 @@ function PayoutSimulator({ stakes, initial }: { stakes: Wallet["stakes"]; initia
             />
           </label>
           <dl className="mt-4 divide-y divide-line text-sm">
-            <div className="flex justify-between py-2.5">
+            <div className="flex justify-between gap-3 py-2.5">
               <dt className="text-muted">From the team&apos;s {pct(SPLIT.team, 0)} <span className="text-xs">(you have {pct(data.teamShare)} of team points)</span></dt>
               <dd className="font-mono">{eur(fromTeam)}</dd>
             </div>
-            <div className="flex justify-between py-2.5">
+            <div className="flex justify-between gap-3 py-2.5">
               <dt className="text-muted">From the members&apos; {pct(SPLIT.allMembers, 0)} <span className="text-xs">(you have {pct(data.lifetimeShare)} of all points)</span></dt>
               <dd className="font-mono">{eur(fromMembers)}</dd>
             </div>
@@ -262,13 +262,13 @@ function Ledger({ stakes }: { stakes: Wallet["stakes"] }) {
   return (
     <section className="card overflow-hidden">
       <div className="flex flex-wrap items-center gap-2 px-5 pt-5 pb-3">
-        <h2 className="mr-auto text-lg font-bold">Points ledger</h2>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="input w-44 py-1.5" aria-label="Search ledger" />
-        <select value={project} onChange={(e) => setProject(e.target.value)} className="input w-40 py-1.5" aria-label="Startup">
+        <h2 className="mr-auto w-full text-lg font-bold sm:w-auto">Points ledger</h2>
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" className="input w-full py-1.5 sm:w-44" aria-label="Search ledger" />
+        <select value={project} onChange={(e) => setProject(e.target.value)} className="input min-w-0 flex-1 py-1.5 sm:w-40 sm:flex-none" aria-label="Startup">
           <option value="">All startups</option>
           {stakes.map((s) => <option key={s.slug} value={s.slug}>{s.name}</option>)}
         </select>
-        <select value={kind} onChange={(e) => setKind(e.target.value)} className="input w-40 py-1.5" aria-label="Type">
+        <select value={kind} onChange={(e) => setKind(e.target.value)} className="input min-w-0 flex-1 py-1.5 sm:w-40 sm:flex-none" aria-label="Type">
           <option value="">All types</option>
           {Object.entries(KIND_LABEL).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
         </select>
@@ -311,7 +311,7 @@ function Ledger({ stakes }: { stakes: Wallet["stakes"] }) {
               ))}
             </tbody>
           </table>
-          <div className="flex items-center justify-between border-t border-line px-5 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-5 py-3">
             <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
               {entries.length} of {data.entries.length} entries shown · {num(data.totals.hours)}h → +{pts(data.totals.points)} pts approved
             </p>
@@ -360,13 +360,14 @@ function Expenses() {
 
   return (
     <section className="card overflow-hidden">
-      <div className="flex items-center justify-between px-5 pt-5 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5 pb-3">
         <h2 className="text-lg font-bold">Expense claims</h2>
         {me.myProjects.length > 0 && <button onClick={() => setOpen(true)} className="btn-dark py-1.5">+ Claim an expense</button>}
       </div>
       {error && <ErrorBox error={error} />}
       {data && data.length === 0 && <div className="p-5"><Empty>No expense claims yet.</Empty></div>}
       {data && data.length > 0 && (
+        <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr>
@@ -380,7 +381,7 @@ function Expenses() {
           <tbody>
             {data.map((x) => (
               <tr key={x.id}>
-                <td className="td font-mono text-xs">{shortDate(x.date)}</td>
+                <td className="td font-mono text-xs whitespace-nowrap">{shortDate(x.date)}</td>
                 <td className="td">{x.project.name}</td>
                 <td className="td">
                   {x.title}
@@ -394,6 +395,7 @@ function Expenses() {
             ))}
           </tbody>
         </table>
+        </div>
       )}
       <Modal open={open} onClose={() => setOpen(false)} title="Claim an expense">
         <form onSubmit={submit} className="space-y-4">

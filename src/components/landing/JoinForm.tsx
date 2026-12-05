@@ -42,7 +42,7 @@ export function JoinForm() {
 
   if (done !== null) {
     return (
-      <div className="rounded-2xl bg-white p-8 text-ink">
+      <div className="rounded-2xl bg-white p-6 text-ink sm:p-8">
         <p className="text-2xl font-bold">Thanks{done ? `, ${done}` : ""}.</p>
         <p className="mt-2 text-muted">
           We got your application. An admin will look at it and email you a login within a few days.
@@ -52,7 +52,7 @@ export function JoinForm() {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl bg-white p-6 text-ink sm:p-8">
+    <form onSubmit={submit} className="rounded-2xl bg-white p-5 text-ink sm:p-8">
       <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-paper p-1" role="tablist">
         {(
           [

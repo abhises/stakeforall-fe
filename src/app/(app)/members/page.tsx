@@ -56,12 +56,12 @@ function Directory() {
   return (
     <>
       <div className="mb-5 flex flex-wrap items-center gap-2">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or skill" className="input w-64 bg-white" aria-label="Search members" />
-        <select value={skill} onChange={(e) => setSkill(e.target.value)} className="input w-48 bg-white" aria-label="Skill">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or skill" className="input w-full bg-white sm:w-64" aria-label="Search members" />
+        <select value={skill} onChange={(e) => setSkill(e.target.value)} className="input min-w-0 flex-1 bg-white sm:w-48 sm:flex-none" aria-label="Skill">
           <option value="">All skills</option>
           {filters.data?.skills.map((s) => <option key={s}>{s}</option>)}
         </select>
-        <select value={language} onChange={(e) => setLanguage(e.target.value)} className="input w-44 bg-white" aria-label="Language">
+        <select value={language} onChange={(e) => setLanguage(e.target.value)} className="input min-w-0 flex-1 bg-white sm:w-44 sm:flex-none" aria-label="Language">
           <option value="">All languages</option>
           {filters.data?.languages.map((l) => <option key={l}>{l}</option>)}
         </select>
@@ -137,7 +137,7 @@ function SkillGaps() {
       <p className="px-5 pt-5 pb-3 text-sm text-muted">
         Skills that open pitches ask for, compared with members who have them and their free hours this week.
       </p>
-      <table className="w-full text-sm">
+      <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead>
           <tr>
             <th className="th">Skill</th>
@@ -164,7 +164,7 @@ function SkillGaps() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }
@@ -188,7 +188,7 @@ function Availability() {
         {error && <ErrorBox error={error} onRetry={() => void reload()} />}
         {!data && !error && <Loading />}
         {data && (
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm">
             <thead>
               <tr>
                 <th className="th">Member</th>
@@ -218,7 +218,7 @@ function Availability() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         )}
       </section>
       <aside className="card self-start p-5">

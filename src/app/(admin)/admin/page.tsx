@@ -35,11 +35,11 @@ function Overview() {
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader eyebrow="Admin area" title="Overview" />
-      <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {tiles.map((t) => (
           <div key={t.label} className="card p-4">
             <p className="text-xs text-muted">{t.label}</p>
-            <p className="mt-1 font-mono text-3xl font-semibold">{t.value}</p>
+            <p className="mt-1 font-mono text-2xl font-semibold sm:text-3xl">{t.value}</p>
             <p className={`mt-1 text-xs ${t.alert ? "text-alert-ink" : "text-muted"}`}>{t.note}</p>
           </div>
         ))}
@@ -50,9 +50,9 @@ function Overview() {
         {data.attention.length === 0 && <p className="px-5 pb-5 text-sm text-muted">Nothing waiting. Nice.</p>}
         <ul className="divide-y divide-line border-t border-line">
           {data.attention.map((a, i) => (
-            <li key={i} className="flex items-center gap-3 px-5 py-3.5">
+            <li key={i} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3.5 sm:px-5">
               <span className={`size-2 shrink-0 rounded-full ${DOT[a.tone]}`} aria-hidden />
-              <span className="flex-1 text-sm">{a.text}</span>
+              <span className="min-w-0 flex-1 basis-48 text-sm">{a.text}</span>
               <Link href={a.href} className="btn-line px-3 py-1 text-xs">{a.action}</Link>
             </li>
           ))}
@@ -64,8 +64,8 @@ function Overview() {
           <h2 className="px-5 pt-5 pb-3 text-lg font-bold">Tool seat requests</h2>
           <ul className="divide-y divide-line border-t border-line">
             {seats.data.map((r) => (
-              <li key={`${r.toolId}-${r.memberId}`} className="flex items-center gap-3 px-5 py-3">
-                <span className="flex-1 text-sm">
+              <li key={`${r.toolId}-${r.memberId}`} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:px-5">
+                <span className="min-w-0 flex-1 basis-48 text-sm">
                   <strong>{r.member.name}</strong> asked for a <strong>{r.tool.name}</strong> seat
                 </span>
                 <button

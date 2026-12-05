@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/components/AuthProvider";
 import { Avatar, ErrorBox, Loading, Logo } from "@/components/ui";
 import { STAGES } from "@/lib/format";
@@ -21,18 +21,22 @@ export function useLoginRedirect() {
 
 export function AppShell({ children }: { children: ReactNode }) {
   const { session, error, refresh } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
   useLoginRedirect();
 
   return (
-    <div className="flex min-h-screen bg-paper">
+    <div className="flex min-h-screen flex-col bg-paper lg:flex-row">
+      <MobileBar onMenu={() => setMenuOpen(true)} logo={<Logo href="/" />} />
       {session ? (
-        <Suspense fallback={<aside className="w-64 shrink-0 bg-white" />}>
-          <Sidebar session={session} />
+        <Suspense fallback={<aside className="hidden w-64 shrink-0 bg-white lg:block" />}>
+          <Drawer open={menuOpen} onClose={() => setMenuOpen(false)}>
+            <Sidebar session={session} />
+          </Drawer>
         </Suspense>
       ) : (
-        <aside className="w-64 shrink-0 border-r border-line bg-white" />
+        <aside className="hidden w-64 shrink-0 border-r border-line bg-white lg:block" />
       )}
-      <main className="min-w-0 flex-1 px-5 py-6 sm:px-8 lg:px-10">
+      <main className="min-w-0 flex-1 px-4 py-5 sm:px-8 sm:py-6 lg:px-10">
         {error && session === undefined ? <ErrorBox error={error} onRetry={() => void refresh()} /> : children}
       </main>
     </div>
@@ -43,6 +47,68 @@ export function AppShell({ children }: { children: ReactNode }) {
 export function Authed({ children }: { children: ReactNode }) {
   const { session } = useAuth();
   return session ? <>{children}</> : <Loading />;
+}
+
+/** Top bar shown below the lg breakpoint, where the sidebar becomes a drawer. */
+export function MobileBar({ onMenu, logo, dark }: { onMenu: () => void; logo: ReactNode; dark?: boolean }) {
+  return (
+    <header
+      className={`sticky top-0 z-30 flex h-14 items-center justify-between px-4 lg:hidden ${
+        dark ? "bg-ink text-white" : "border-b border-line bg-white"
+      }`}
+    >
+      {logo}
+      <button
+        onClick={onMenu}
+        aria-label="Open menu"
+        className={`-mr-2 flex size-10 items-center justify-center rounded-lg ${dark ? "hover:bg-white/10" : "hover:bg-paper"}`}
+      >
+        <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+          <path d="M3 5h14M3 10h14M3 15h14" />
+        </svg>
+      </button>
+    </header>
+  );
+}
+
+/**
+ * Wraps a sidebar: a sticky column on lg screens, a slide-in panel with a backdrop below that.
+ * Following any link inside closes it.
+ */
+export function Drawer({ open, onClose, children }: { open: boolean; onClose: () => void; children: ReactNode }) {
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
+    document.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [open]);
+
+  return (
+    <>
+      <div
+        onClick={onClose}
+        aria-hidden
+        className={`fixed inset-0 z-40 bg-ink/50 transition-opacity lg:hidden ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      />
+      <div
+        onClick={(e) => (e.target as HTMLElement).closest("a") && onClose()}
+        className={`fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] transition-transform lg:sticky lg:top-0 lg:z-auto lg:h-screen lg:w-64 lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:transition-none ${
+          open ? "translate-x-0 shadow-2xl lg:shadow-none" : "-translate-x-full"
+        }`}
+      >
+        {children}
+      </div>
+    </>
+  );
 }
 
 const NAV = [
@@ -66,7 +132,7 @@ function Sidebar({ session }: { session: Session }) {
     }`;
 
   return (
-    <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-r border-line bg-white px-3 py-5">
+    <aside className="flex h-full w-full flex-col border-r border-line bg-white px-3 py-5 lg:h-screen">
       <div className="px-3">
         <Logo href="/" />
       </div>

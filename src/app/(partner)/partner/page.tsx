@@ -138,7 +138,7 @@ function Report() {
         </section>
         <section className="card overflow-hidden">
           <h2 className="px-5 pt-5 pb-3 font-bold">Startups</h2>
-          <table className="w-full text-sm">
+          <div className="overflow-x-auto"><table className="w-full text-sm">
             <thead>
               <tr>
                 <th className="th">Startup</th>
@@ -165,7 +165,7 @@ function Report() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </section>
       </div>
 

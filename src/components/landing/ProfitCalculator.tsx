@@ -18,7 +18,7 @@ export function ProfitCalculator() {
     <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
       <div>
         {/* The split itself, as one bar with 2px gaps between parts. */}
-        <div className="flex h-14 gap-0.5 overflow-hidden rounded-xl" role="img" aria-label="40% team, 30% all members, 30% growth">
+        <div className="flex h-12 gap-0.5 overflow-hidden rounded-xl sm:h-14" role="img" aria-label="40% team, 30% all members, 30% growth">
           {parts.map((p) => (
             <div
               key={p.key}
@@ -44,7 +44,7 @@ export function ProfitCalculator() {
         </ul>
       </div>
 
-      <div className="card p-6">
+      <div className="card p-5 sm:p-6">
         <p className="eyebrow">Profit calculator</p>
         <div className="mt-5 space-y-5">
           <Slider label="Monthly revenue" value={revenue} max={50000} onChange={setRevenue} />
@@ -54,14 +54,14 @@ export function ProfitCalculator() {
           <span className="text-sm text-muted">Profit</span>
           <span className="font-mono text-2xl font-semibold">{eur(profit)}</span>
         </div>
-        <dl className="mt-4 grid grid-cols-3 gap-2">
+        <dl className="mt-4 grid grid-cols-3 gap-1.5 sm:gap-2">
           {parts.map((p) => (
-            <div key={p.key} className="rounded-xl bg-paper p-3">
-              <dt className="flex items-center gap-1.5 text-xs text-muted">
+            <div key={p.key} className="min-w-0 rounded-xl bg-paper p-2.5 sm:p-3">
+              <dt className="flex items-center gap-1.5 text-[11px] text-muted sm:text-xs">
                 <span className={`size-2 rounded-sm ${p.tone}`} aria-hidden />
                 {p.label.replace("To ", "")}
               </dt>
-              <dd className="mt-1 font-mono text-lg font-semibold">{eur(profit * p.share)}</dd>
+              <dd className="mt-1 truncate font-mono text-sm font-semibold sm:text-lg">{eur(profit * p.share)}</dd>
             </div>
           ))}
         </dl>

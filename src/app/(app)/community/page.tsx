@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 import { useSession } from "@/components/AuthProvider";
 import { Avatar, Empty, ErrorBox, Field, Loading, Modal, PageHeader, Pills, Tabs } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
 import { ago, ALL_SKILLS, longDate, pct, pts } from "@/lib/format";
-import { useNow, useQueryParam, useResource } from "@/lib/hooks";
+import { useNow, usePaged, useQueryParam, useResource } from "@/lib/hooks";
 import type { Activity } from "@/lib/types";
 import { Documents, Marketplace, ToolsLibrary } from "./Library";
 
@@ -67,8 +68,8 @@ const KIND_TAG: Record<Activity["kind"], string> = { milestone: "MS", member: "M
 function ActivityFeed() {
   const [kind, setKind] = useState("");
   const now = useNow();
-  const fetcher = useCallback(() => api.activity(kind || undefined), [kind]);
-  const { data, error, reload } = useResource(fetcher);
+  const fetcher = useCallback((offset: number, limit: number) => api.activity(kind || undefined, offset, limit), [kind]);
+  const { data, error, reload, loader } = usePaged(fetcher);
   return (
     <>
       <Pills
@@ -99,13 +100,14 @@ function ActivityFeed() {
           </div>
         ))}
       </div>
+      <LoadMore {...loader} noun="updates" />
     </>
   );
 }
 
 function Proposals({ onChange }: { onChange: () => void }) {
   const me = useSession();
-  const { data, error, reload } = useResource(api.proposals);
+  const { data, error, reload, loader, extra } = usePaged(api.proposals, 10);
   const [open, setOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -136,13 +138,13 @@ function Proposals({ onChange }: { onChange: () => void }) {
     <>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted">
-          Votes are weighted by lifetime points; your vote counts <strong className="text-ink">{pct(data.yourWeight)}</strong> of all points.
+          Votes are weighted by lifetime points; your vote counts <strong className="text-ink">{pct(extra?.yourWeight ?? 0)}</strong> of all points.
         </p>
         {me.role !== "observer" && <button onClick={() => setOpen(true)} className="btn-dark">+ New proposal</button>}
       </div>
       {actionError && <div className="mb-3"><ErrorBox error={actionError} /></div>}
       <div className="space-y-3">
-        {data.proposals.map((p) => (
+        {data.map((p) => (
           <article key={p.id} className="card p-6">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-lg font-bold">{p.title}</h3>
@@ -175,6 +177,7 @@ function Proposals({ onChange }: { onChange: () => void }) {
           </article>
         ))}
       </div>
+      <LoadMore {...loader} noun="proposals" />
       <Modal open={open} onClose={() => setOpen(false)} title="New proposal">
         <form onSubmit={create} className="space-y-4">
           <Field label="Title"><input name="title" required maxLength={120} className="input" /></Field>
@@ -195,8 +198,8 @@ function Help({ onChange }: { onChange: () => void }) {
   const me = useSession();
   const now = useNow();
   const [matches, setMatches] = useState(false);
-  const fetcher = useCallback(() => api.help(matches), [matches]);
-  const { data, error, reload } = useResource(fetcher);
+  const fetcher = useCallback((offset: number, limit: number) => api.help(matches, offset, limit), [matches]);
+  const { data, error, reload, loader } = usePaged(fetcher, 12);
   const [open, setOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const act = (fn: () => Promise<unknown>) => {
@@ -261,6 +264,7 @@ function Help({ onChange }: { onChange: () => void }) {
           </article>
         ))}
       </div>
+      <LoadMore {...loader} noun="help requests" />
       <Modal open={open} onClose={() => setOpen(false)} title="Ask for help">
         <form onSubmit={ask} className="space-y-4">
           <Field label="Startup">
@@ -290,7 +294,7 @@ function Help({ onChange }: { onChange: () => void }) {
 function KudosTab() {
   const me = useSession();
   const now = useNow();
-  const { data, error, reload } = useResource(api.kudos);
+  const { data, error, reload, loader, extra } = usePaged(api.kudos, 12);
   const members = useResource(useCallback(() => api.members({ status: "current" }), []));
   const [open, setOpen] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
@@ -316,7 +320,7 @@ function KudosTab() {
       </div>
       {actionError && <div className="mb-3"><ErrorBox error={actionError} /></div>}
       <div className="grid gap-3 md:grid-cols-2">
-        {data.kudos.map((k) => (
+        {data.map((k) => (
           <article key={k.id} className="card flex flex-col p-5">
             <p className="text-sm font-semibold">
               {k.from.name} <span className="text-muted">→</span> {k.to.name}
@@ -338,6 +342,7 @@ function KudosTab() {
           </article>
         ))}
       </div>
+      <LoadMore {...loader} noun="kudos" />
       <Modal open={open} onClose={() => setOpen(false)} title="Give kudos">
         <form onSubmit={give} className="space-y-4">
           <Field label="To">
@@ -348,7 +353,7 @@ function KudosTab() {
           <Field label="Message"><textarea name="message" required rows={3} maxLength={280} className="input" /></Field>
           <Field label="Tag">
             <select name="tag" className="input">
-              {data.tags.map((t) => <option key={t}>{t}</option>)}
+              {(extra?.tags ?? []).map((t) => <option key={t}>{t}</option>)}
             </select>
           </Field>
           <button className="btn-dark w-full">Send kudos</button>

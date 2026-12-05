@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 import { useSession } from "@/components/AuthProvider";
 import { Empty, ErrorBox, Field, Loading, Modal, PageHeader, StageBadge } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
 import { eur, mult, num, pct, pts, shortDate, SPLIT, today } from "@/lib/format";
-import { useResource } from "@/lib/hooks";
+import { usePaged, useResource } from "@/lib/hooks";
 import type { Expense, LogKind, Wallet } from "@/lib/types";
 import { PointsChart } from "./PointsChart";
 
@@ -252,12 +253,12 @@ function Ledger({ stakes }: { stakes: Wallet["stakes"] }) {
   const [kind, setKind] = useState("");
   const params = { q: q.trim() || undefined, project: project || undefined, kind: kind || undefined };
   const fetcher = useCallback(
-    () => api.ledger({ q: q.trim() || undefined, project: project || undefined, kind: kind || undefined }),
+    (offset: number, limit: number) => api.ledger({ q: q.trim() || undefined, project: project || undefined, kind: kind || undefined }, offset, limit),
     [q, project, kind],
   );
-  const { data, error } = useResource(fetcher);
-  const [showAll, setShowAll] = useState(false);
-  const entries = data ? (showAll ? data.entries : data.entries.slice(0, 10)) : [];
+  const { data, error, loader, total, extra } = usePaged(fetcher);
+  const entries = data ?? [];
+  const totals = extra?.totals ?? { hours: 0, points: 0 };
 
   return (
     <section className="card overflow-hidden">
@@ -311,15 +312,11 @@ function Ledger({ stakes }: { stakes: Wallet["stakes"] }) {
               ))}
             </tbody>
           </table>
+          <LoadMore {...loader} noun="entries" className="border-t border-line" />
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line px-5 py-3">
             <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
-              {entries.length} of {data.entries.length} entries shown · {num(data.totals.hours)}h → +{pts(data.totals.points)} pts approved
+              {entries.length} of {total} entries shown · {num(totals.hours)}h → +{pts(totals.points)} pts approved
             </p>
-            {data.entries.length > 10 && (
-              <button onClick={() => setShowAll((v) => !v)} className="text-xs font-semibold underline-offset-4 hover:underline">
-                {showAll ? "Show fewer" : `Show all ${data.entries.length}`}
-              </button>
-            )}
           </div>
         </div>
       )}
@@ -336,7 +333,7 @@ const EXPENSE_STATUS: Record<Expense["status"], [string, string]> = {
 
 function Expenses() {
   const me = useSession();
-  const { data, error, reload } = useResource(api.expenses);
+  const { data, error, reload, loader } = usePaged(api.expenses, 10);
   const [open, setOpen] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -395,6 +392,7 @@ function Expenses() {
             ))}
           </tbody>
         </table>
+        <LoadMore {...loader} noun="claims" />
         </div>
       )}
       <Modal open={open} onClose={() => setOpen(false)} title="Claim an expense">

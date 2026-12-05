@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { AdminOnly, useAdminCounts } from "@/components/admin/AdminShell";
 import { Empty, ErrorBox, Loading, PageHeader } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
 import { shortDate } from "@/lib/format";
-import { useResource } from "@/lib/hooks";
+import { usePaged } from "@/lib/hooks";
 import type { Proof } from "@/lib/types";
 
 export default function Page() {
@@ -24,7 +25,7 @@ const STATUS: Record<Proof["status"], [string, string]> = {
 };
 
 function Proofs() {
-  const { data, error, reload } = useResource(api.proofs);
+  const { data, error, reload, loader } = usePaged(api.proofs);
   const { reload: reloadCounts } = useAdminCounts();
   const [sendingBack, setSendingBack] = useState<string | null>(null);
   const [note, setNote] = useState("");
@@ -96,6 +97,7 @@ function Proofs() {
           </article>
         ))}
       </div>
+      <LoadMore {...loader} noun="proofs" />
     </div>
   );
 }

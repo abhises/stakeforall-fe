@@ -5,8 +5,9 @@ import { useCallback, useState } from "react";
 import { Authed } from "@/components/app/AppShell";
 import { useSession } from "@/components/AuthProvider";
 import { Avatar, Empty, ErrorBox, Field, Loading, Modal, PageHeader, Pills } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
-import { useResource } from "@/lib/hooks";
+import { usePaged } from "@/lib/hooks";
 import type { CoopEvent, EventKind } from "@/lib/types";
 
 export default function Page() {
@@ -32,8 +33,8 @@ function Events() {
   const [when, setWhen] = useState<"upcoming" | "past">("upcoming");
   const [kind, setKind] = useState<"all" | EventKind>("all");
   const [creating, setCreating] = useState(false);
-  const fetcher = useCallback(() => api.events(when, kind === "all" ? undefined : kind), [when, kind]);
-  const { data, error, reload, setData } = useResource(fetcher);
+  const fetcher = useCallback((offset: number, limit: number) => api.events(when, kind === "all" ? undefined : kind, offset, limit), [when, kind]);
+  const { data, error, reload, setData, loader } = usePaged(fetcher, 10);
   const [actionError, setActionError] = useState<string | null>(null);
 
   const rsvp = (e: CoopEvent, change: { going?: boolean; remind?: boolean }) => {
@@ -119,6 +120,7 @@ function Events() {
           </article>
         ))}
       </div>
+      <LoadMore {...loader} noun="events" />
       <CreateEvent open={creating} onClose={() => setCreating(false)} onCreated={() => void reload()} />
     </div>
   );

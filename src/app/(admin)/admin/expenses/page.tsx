@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useState } from "react";
 import { AdminOnly, useAdminCounts } from "@/components/admin/AdminShell";
 import { Empty, ErrorBox, Loading, PageHeader } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
 import { eur, shortDate } from "@/lib/format";
-import { useResource } from "@/lib/hooks";
+import { usePaged } from "@/lib/hooks";
 
 export default function Page() {
   return (
@@ -24,7 +25,7 @@ const STATUS = {
 } as const;
 
 function Expenses() {
-  const { data, error, reload } = useResource(api.adminExpenses);
+  const { data, error, reload, loader } = usePaged(api.adminExpenses);
   const { reload: reloadCounts } = useAdminCounts();
   const [actionError, setActionError] = useState<string | null>(null);
   const decide = (slug: string, id: string, status: "approved" | "paid" | "rejected") => {
@@ -90,6 +91,7 @@ function Expenses() {
                 ))}
               </tbody>
             </table>
+            <LoadMore {...loader} noun="claims" />
           </div>
         )}
       </section>

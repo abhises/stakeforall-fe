@@ -4,9 +4,10 @@ import { Authed } from "@/components/app/AppShell";
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { Avatar, Empty, ErrorBox, Loading, Modal, PageHeader, Segments, Tabs } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
 import { ago } from "@/lib/format";
-import { useNow, useQueryParam, useResource } from "@/lib/hooks";
+import { useNow, usePaged, useQueryParam } from "@/lib/hooks";
 import type { Pitch } from "@/lib/types";
 import { PitchForm } from "./PitchForm";
 
@@ -22,7 +23,7 @@ export default function Page() {
 
 function PitchesPage() {
   const [tab, setTab] = useQueryParam("tab", "board");
-  const [sort, setSort] = useState("votes");
+  const [sort, setSort] = useState("new");
   const [newOpen, setNewOpen] = useState(false);
 
   return (
@@ -56,9 +57,9 @@ function PitchesPage() {
               A pitch becomes a project once <strong className="text-ink">5 people</strong> covering at least <strong className="text-ink">2 skills</strong> say they&apos;re interested.
             </p>
             <select value={sort} onChange={(e) => setSort(e.target.value)} className="input w-40 bg-white py-1.5" aria-label="Sort">
+              <option value="new">Newest</option>
               <option value="votes">Most votes</option>
               <option value="interest">Most interest</option>
-              <option value="new">Newest</option>
             </select>
           </div>
           <PitchList sort={sort} matched={tab === "matched"} />
@@ -72,8 +73,8 @@ function PitchesPage() {
 }
 
 function PitchList({ sort, matched }: { sort: string; matched: boolean }) {
-  const fetcher = useCallback(() => api.pitches(sort, matched), [sort, matched]);
-  const { data, error, reload } = useResource(fetcher);
+  const fetcher = useCallback((offset: number, limit: number) => api.pitches(sort, matched, offset, limit), [sort, matched]);
+  const { data, error, reload, loader } = usePaged(fetcher, 10);
   const now = useNow();
   const [actionError, setActionError] = useState<string | null>(null);
   const act = (fn: () => Promise<unknown>) => {
@@ -90,6 +91,7 @@ function PitchList({ sort, matched }: { sort: string; matched: boolean }) {
       {data.map((p) => (
         <PitchCard key={p.id} p={p} now={now} onVote={() => act(() => api.votePitch(p.id))} onInterest={() => act(() => api.interest(p.id))} />
       ))}
+      <LoadMore {...loader} noun="pitches" />
     </div>
   );
 }

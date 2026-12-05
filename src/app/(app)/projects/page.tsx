@@ -3,8 +3,9 @@
 import { Authed } from "@/components/app/AppShell";
 import Link from "next/link";
 import { ErrorBox, Loading, PageHeader, StageBadge } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
-import { useResource } from "@/lib/hooks";
+import { usePaged } from "@/lib/hooks";
 
 export default function Page() {
   return (
@@ -15,7 +16,7 @@ export default function Page() {
 }
 
 function ProjectsPage() {
-  const { data, error, reload } = useResource(api.projects);
+  const { data, error, reload, loader } = usePaged(api.projects, 12);
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader eyebrow="Startups" title="All projects" actions={<Link href="/pitches" className="btn-dark">Pitch board</Link>} />
@@ -36,6 +37,7 @@ function ProjectsPage() {
           </Link>
         ))}
       </div>
+      <LoadMore {...loader} noun="startups" />
     </div>
   );
 }

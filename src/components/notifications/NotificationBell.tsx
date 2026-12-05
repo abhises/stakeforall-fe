@@ -3,7 +3,8 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { AppNotification, NotificationKind } from "@/lib/types";
-import { Loading, Spinner } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
+import { Loading } from "@/components/ui";
 import { useNotifications } from "./NotificationsProvider";
 
 /** Bell with the unread count. Renders nothing outside a logged-in session. */
@@ -97,6 +98,7 @@ export function NotificationPanel() {
   const n = useNotifications();
   const router = useRouter();
   const panel = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLUListElement>(null);
   const [filter, setFilter] = useState<"all" | "unread">("all");
   const open = !!n?.open;
   const setOpen = n?.setOpen;
@@ -198,7 +200,7 @@ export function NotificationPanel() {
 
       {n.error && <p className="mx-4 mb-2 rounded-lg bg-alert px-3 py-2 text-xs text-alert-ink">{n.error}</p>}
 
-      <ul className="flex-1 divide-y divide-line overflow-y-auto border-t border-line">
+      <ul ref={scroller} className="flex-1 divide-y divide-line overflow-y-auto border-t border-line">
         {!n.loaded && (
           <li>
             <Loading />
@@ -265,17 +267,9 @@ export function NotificationPanel() {
             </span>
           </li>
         ))}
-        {n.hasMore && filter === "all" && (
-          <li className="p-3 text-center">
-            <button type="button" onClick={() => void n.loadMore()} disabled={n.loadingMore} className="btn-line w-full py-2 text-xs">
-              {n.loadingMore ? (
-                <>
-                  <Spinner size="sm" /> Loading…
-                </>
-              ) : (
-                "Show older"
-              )}
-            </button>
+        {filter === "all" && n.loaded && n.items.length > 0 && (
+          <li>
+            <LoadMore hasMore={n.hasMore} more={n.loadMore} shown={n.items.length} loading={n.loadingMore} root={scroller} noun="notifications" />
           </li>
         )}
       </ul>

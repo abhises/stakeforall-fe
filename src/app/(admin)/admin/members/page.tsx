@@ -4,9 +4,10 @@ import { useCallback, useState } from "react";
 import { AdminOnly } from "@/components/admin/AdminShell";
 import { useSession } from "@/components/AuthProvider";
 import { Avatar, ErrorBox, Loading, PageHeader } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
 import { num } from "@/lib/format";
-import { useResource } from "@/lib/hooks";
+import { usePaged } from "@/lib/hooks";
 
 export default function Page() {
   return (
@@ -19,8 +20,8 @@ export default function Page() {
 function Members() {
   const me = useSession();
   const [q, setQ] = useState("");
-  const fetcher = useCallback(() => api.adminMembers(q.trim() || undefined), [q]);
-  const { data, error, reload } = useResource(fetcher);
+  const fetcher = useCallback((offset: number, limit: number) => api.adminMembers(q.trim() || undefined, offset, limit), [q]);
+  const { data, error, reload, loader, total } = usePaged(fetcher);
   const [actionError, setActionError] = useState<string | null>(null);
   const act = (fn: () => Promise<unknown>) => {
     setActionError(null);
@@ -34,7 +35,7 @@ function Members() {
       <section className="card overflow-hidden">
         <div className="flex flex-wrap items-end justify-between gap-3 px-5 pt-5 pb-4">
           <div>
-            <h2 className="text-lg font-bold">All members · {data?.length ?? "…"}</h2>
+            <h2 className="text-lg font-bold">All members · {data ? total : "…"}</h2>
             <p className="text-sm text-muted">Change a role to change what that person can do. See Roles &amp; permissions.</p>
           </div>
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by name or skill" className="input w-full sm:w-64" aria-label="Search members" />
@@ -99,6 +100,7 @@ function Members() {
                 ))}
               </tbody>
             </table>
+            <LoadMore {...loader} noun="members" />
           </div>
         )}
       </section>

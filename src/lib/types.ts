@@ -487,3 +487,10 @@ export interface NotificationPage {
   nextCursor: string | null;
   unread: number;
 }
+
+/** One page of a list from the API. `nextOffset` is null on the last page. */
+export interface Page<T> {
+  items: T[];
+  total: number;
+  nextOffset: number | null;
+}

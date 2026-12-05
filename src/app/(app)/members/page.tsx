@@ -4,9 +4,10 @@ import { Authed } from "@/components/app/AppShell";
 import { useCallback, useState } from "react";
 import { useAuth, useSession } from "@/components/AuthProvider";
 import { Avatar, Empty, ErrorBox, Loading, PageHeader, Tabs } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
 import { pts } from "@/lib/format";
-import { useQueryParam, useResource } from "@/lib/hooks";
+import { usePaged, useQueryParam, useResource } from "@/lib/hooks";
 import type { MemberCard } from "@/lib/types";
 
 type Tab = "directory" | "gaps" | "availability";
@@ -48,10 +49,15 @@ function Directory() {
   const [open, setOpen] = useState(false);
   const filters = useResource(api.memberFilters);
   const fetcher = useCallback(
-    () => api.members({ q: q.trim() || undefined, skill: skill || undefined, language: language || undefined, status, open: open ? "true" : undefined }),
+    (offset: number, limit: number) =>
+      api.memberDirectory(
+        { q: q.trim() || undefined, skill: skill || undefined, language: language || undefined, status, open: open ? "true" : undefined },
+        offset,
+        limit,
+      ),
     [q, skill, language, status, open],
   );
-  const { data, error, reload } = useResource(fetcher);
+  const { data, error, reload, loader, total, extra } = usePaged(fetcher, 12);
 
   return (
     <>
@@ -78,16 +84,17 @@ function Directory() {
         </label>
         {data && (
           <span className="ml-auto font-mono text-xs text-muted">
-            {data.members.length} OF {data.total}
+            {total} OF {extra?.overall ?? total}
           </span>
         )}
       </div>
       {error && <ErrorBox error={error} onRetry={() => void reload()} />}
       {!data && !error && <Loading />}
-      {data && data.members.length === 0 && <Empty>No members match these filters.</Empty>}
+      {data && data.length === 0 && <Empty>No members match these filters.</Empty>}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {data?.members.map((m) => <MemberTile key={m.id} m={m} />)}
+        {data?.map((m) => <MemberTile key={m.id} m={m} />)}
       </div>
+      <LoadMore {...loader} noun="members" />
     </>
   );
 }

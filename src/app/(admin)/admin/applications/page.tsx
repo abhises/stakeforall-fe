@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { AdminOnly, useAdminCounts } from "@/components/admin/AdminShell";
 import { useAuth } from "@/components/AuthProvider";
 import { Avatar, Empty, ErrorBox, Loading, PageHeader } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api } from "@/lib/api";
 import { shortDate } from "@/lib/format";
-import { useResource } from "@/lib/hooks";
+import { usePaged } from "@/lib/hooks";
 
 export default function Page() {
   return (
@@ -27,7 +28,12 @@ const initialsOf = (name: string) =>
 function Applications() {
   const { refresh } = useAuth();
   const { reload: reloadCounts } = useAdminCounts();
-  const { data, error, reload } = useResource(api.applications);
+  // Waiting and handled applications page separately, newest first.
+  const waiting = usePaged(useCallback((offset: number, limit: number) => api.applications("pending", offset, limit), []));
+  const done = usePaged(useCallback((offset: number, limit: number) => api.applications("handled", offset, limit), []));
+  const data = waiting.data;
+  const error = waiting.error ?? done.error;
+  const reload = () => Promise.all([waiting.reload(), done.reload()]);
   const [approved, setApproved] = useState<{ name: string; email: string; tempPassword: string } | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
@@ -39,8 +45,8 @@ function Applications() {
     );
   };
 
-  const pending = data?.filter((a) => a.status === "pending") ?? [];
-  const handled = data?.filter((a) => a.status !== "pending") ?? [];
+  const pending = waiting.data ?? [];
+  const handled = done.data ?? [];
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -91,9 +97,10 @@ function Applications() {
           </article>
         ))}
       </div>
+      <LoadMore {...waiting.loader} noun="waiting applications" />
       {handled.length > 0 && (
         <details className="mt-8">
-          <summary className="cursor-pointer text-sm font-semibold text-muted">Handled applications · {handled.length}</summary>
+          <summary className="cursor-pointer text-sm font-semibold text-muted">Handled applications · {done.total}</summary>
           <ul className="mt-3 space-y-2">
             {handled.map((a) => (
               <li key={a.id} className="flex items-center justify-between rounded-xl bg-white px-4 py-2.5 text-sm ring-1 ring-line">
@@ -104,6 +111,7 @@ function Applications() {
               </li>
             ))}
           </ul>
+          <LoadMore {...done.loader} noun="handled applications" />
         </details>
       )}
     </div>

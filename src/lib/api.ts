@@ -1,6 +1,7 @@
 import type {
   Activity,
   NotificationPage,
+  Page,
   AdminExpense,
   AdminMember,
   AdminOverview,
@@ -82,6 +83,9 @@ const post = <T>(path: string, data?: unknown) =>
 const patch = <T>(path: string, data: unknown) => request<T>(path, { method: "PATCH", body: JSON.stringify(data) });
 const put = <T>(path: string, data: unknown) => request<T>(path, { method: "PUT", body: JSON.stringify(data) });
 const del = (path: string) => request<void>(path, { method: "DELETE" });
+/** offset/limit query fields for paged lists. */
+const pg = (offset: number, limit: number) => ({ offset: String(offset), limit: String(limit) });
+
 const qs = (params: Record<string, string | undefined>) => {
   const s = new URLSearchParams(Object.entries(params).filter((e): e is [string, string] => !!e[1])).toString();
   return s ? `?${s}` : "";
@@ -99,7 +103,7 @@ export const api = {
   me: () => request<Session>("/auth/me"),
 
   // projects
-  projects: () => request<ProjectListItem[]>("/projects"),
+  projects: (offset = 0, limit = 20) => request<Page<ProjectListItem>>(`/projects${qs(pg(offset, limit))}`),
   project: (slug: string) => request<ProjectDetail>(`/projects/${slug}`),
   joinProject: (slug: string, weeklyHours: number) => post<ProjectDetail>(`/projects/${slug}/join`, { weeklyHours }),
   leaveProject: (slug: string) => post<ProjectDetail>(`/projects/${slug}/leave`),
@@ -120,6 +124,9 @@ export const api = {
   // members
   members: (params: { q?: string; skill?: string; language?: string; status?: string; open?: string }) =>
     request<{ members: MemberCard[]; total: number }>(`/members${qs(params)}`),
+  /** The directory, one page at a time, newest members first. `overall` counts everyone in that status. */
+  memberDirectory: (params: { q?: string; skill?: string; language?: string; status?: string; open?: string }, offset = 0, limit = 20) =>
+    request<Page<MemberCard> & { overall: number }>(`/members${qs({ ...params, ...pg(offset, limit) })}`),
   memberFilters: () => request<{ skills: string[]; languages: string[] }>("/members/filters"),
   skillGaps: () =>
     request<{ skill: string; wantedBy: string[]; members: number; freeHours: number; gap: number }[]>("/members/skill-gaps"),
@@ -130,14 +137,15 @@ export const api = {
   // wallet
   wallet: () => request<Wallet>("/wallet"),
   capTable: (slug: string) => request<CapTable>(`/wallet/cap-table/${slug}`),
-  ledger: (params: { q?: string; project?: string; kind?: string }) =>
-    request<{ entries: LedgerEntry[]; totals: { hours: number; points: number } }>(`/wallet/ledger${qs(params)}`),
+  ledger: (params: { q?: string; project?: string; kind?: string }, offset = 0, limit = 20) =>
+    request<Page<LedgerEntry> & { totals: { hours: number; points: number } }>(`/wallet/ledger${qs({ ...params, ...pg(offset, limit) })}`),
   ledgerCsvUrl: (params: { q?: string; project?: string; kind?: string }) =>
     `${API_URL}/wallet/ledger${qs({ ...params, format: "csv" })}`,
-  expenses: () => request<Expense[]>("/wallet/expenses"),
+  expenses: (offset = 0, limit = 20) => request<Page<Expense>>(`/wallet/expenses${qs(pg(offset, limit))}`),
 
   // pitches
-  pitches: (sort: string, matched: boolean) => request<Pitch[]>(`/pitches${qs({ sort, matched: matched ? "true" : undefined })}`),
+  pitches: (sort: string, matched: boolean, offset = 0, limit = 20) =>
+    request<Page<Pitch>>(`/pitches${qs({ sort, matched: matched ? "true" : undefined, ...pg(offset, limit) })}`),
   pitch: (id: string) => request<PitchDetail>(`/pitches/${id}`),
   createPitch: (data: { title: string; summary: string; body: string; needs: string[]; mySkill: string }) =>
     post<{ id: string }>("/pitches", data),
@@ -149,20 +157,22 @@ export const api = {
 
   // community
   communityCounts: () => request<{ proposals: number; help: number }>("/community/counts"),
-  activity: (kind?: string) => request<Activity[]>(`/community/activity${qs({ kind })}`),
-  proposals: () => request<{ yourWeight: number; proposals: Proposal[] }>("/community/proposals"),
+  activity: (kind?: string, offset = 0, limit = 20) => request<Page<Activity>>(`/community/activity${qs({ kind, ...pg(offset, limit) })}`),
+  proposals: (offset = 0, limit = 20) => request<Page<Proposal> & { yourWeight: number }>(`/community/proposals${qs(pg(offset, limit))}`),
   createProposal: (data: { title: string; body: string; days: number }) => post<{ id: string }>("/community/proposals", data),
   voteProposal: (id: string, inFavour: boolean) => post<unknown>(`/community/proposals/${id}/votes`, { inFavour }),
-  help: (matches: boolean) => request<HelpRequest[]>(`/community/help${qs({ matches: matches ? "true" : undefined })}`),
+  help: (matches: boolean, offset = 0, limit = 20) =>
+    request<Page<HelpRequest>>(`/community/help${qs({ matches: matches ? "true" : undefined, ...pg(offset, limit) })}`),
   askHelp: (data: { project: string; skill: string; title: string; hours: number }) => post<{ id: string }>("/community/help", data),
   takeHelp: (id: string) => post<unknown>(`/community/help/${id}/take`),
   finishHelp: (id: string) => post<unknown>(`/community/help/${id}/done`),
-  kudos: () => request<{ tags: string[]; kudos: Kudos[] }>("/community/kudos"),
+  kudos: (offset = 0, limit = 20) => request<Page<Kudos> & { tags: string[] }>(`/community/kudos${qs(pg(offset, limit))}`),
   giveKudos: (data: { toId: string; message: string; tag: string }) => post<unknown>("/community/kudos", data),
   plusOne: (id: string) => post<{ plusOned: boolean }>(`/community/kudos/${id}/plus-one`),
 
   // admin
-  applications: () => request<Application[]>("/admin/applications"),
+  applications: (status: "pending" | "handled" | "all", offset = 0, limit = 20) =>
+    request<Page<Application>>(`/admin/applications${qs({ status, ...pg(offset, limit) })}`),
   approveApplication: (id: string) => post<{ memberId: string; email: string; tempPassword: string }>(`/admin/applications/${id}/approve`),
   declineApplication: (id: string) => post<Application>(`/admin/applications/${id}/decline`),
   adminOverview: () => request<AdminOverview>("/admin/overview"),
@@ -171,14 +181,14 @@ export const api = {
   markAllNotificationsRead: () => post<{ unread: number }>("/notifications/read-all"),
   deleteNotification: (id: string) => request<{ unread: number }>(`/notifications/${encodeURIComponent(id)}`, { method: "DELETE" }),
   adminCounts: () => request<{ applications: number; proofs: number; expenses: number }>("/admin/counts"),
-  adminMembers: (q?: string) => request<AdminMember[]>(`/admin/members${qs({ q })}`),
+  adminMembers: (q?: string, offset = 0, limit = 20) => request<Page<AdminMember>>(`/admin/members${qs({ q, ...pg(offset, limit) })}`),
   updateMember: (id: string, data: { role?: string; suspended?: boolean }) => patch<void>(`/admin/members/${id}`, data),
-  proofs: () => request<Proof[]>("/admin/proofs"),
+  proofs: (offset = 0, limit = 20) => request<Page<Proof>>(`/admin/proofs${qs(pg(offset, limit))}`),
   decideProof: (id: string, decision: "confirm" | "send_back", note = "") => post<unknown>(`/admin/proofs/${id}/decision`, { decision, note }),
-  adminExpenses: () => request<AdminExpense[]>("/admin/expenses"),
+  adminExpenses: (offset = 0, limit = 20) => request<Page<AdminExpense>>(`/admin/expenses${qs(pg(offset, limit))}`),
   decideExpense: (slug: string, id: string, status: "approved" | "paid" | "rejected") =>
     post<unknown>(`/projects/${slug}/expenses/${id}/status`, { status }),
-  adminStartups: () => request<AdminStartup[]>("/admin/startups"),
+  adminStartups: (offset = 0, limit = 20) => request<Page<AdminStartup>>(`/admin/startups${qs(pg(offset, limit))}`),
   createStartup: (data: { name: string; slug: string; tagline: string; leadId: string; milestoneType: string; milestoneTitle: string }) =>
     post<{ slug: string }>("/admin/startups", data),
   updateStartup: (slug: string, data: { isPublic?: boolean; investorCode?: string }) => patch<void>(`/admin/startups/${slug}`, data),
@@ -224,7 +234,8 @@ export const api = {
   partnerSettings: (monthlyReport: boolean) => patch<void>("/partner/settings", { monthlyReport }),
 
   // events
-  events: (when: string, kind?: string) => request<CoopEvent[]>(`/events${qs({ when, kind })}`),
+  events: (when: string, kind?: string, offset = 0, limit = 20) =>
+    request<Page<CoopEvent>>(`/events${qs({ when, kind, ...pg(offset, limit) })}`),
   createEvent: (data: { title: string; kind: string; description: string; location: string; startsAt: string; endsAt: string }) =>
     post<{ id: string }>("/events", data),
   rsvp: (id: string, data: { going?: boolean; remind?: boolean }) => post<unknown>(`/events/${id}/rsvp`, data),

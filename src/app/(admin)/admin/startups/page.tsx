@@ -4,9 +4,10 @@ import Link from "next/link";
 import { useCallback, useMemo, useState, type FormEvent } from "react";
 import { AdminOnly } from "@/components/admin/AdminShell";
 import { ErrorBox, Field, Loading, Modal, PageHeader } from "@/components/ui";
+import { LoadMore } from "@/components/InfiniteList";
 import { api, fieldErrors } from "@/lib/api";
 import { MILESTONE_TYPES, STAGES } from "@/lib/format";
-import { useResource } from "@/lib/hooks";
+import { usePaged, useResource } from "@/lib/hooks";
 import type { AdminStartup, MemberCard, Stage } from "@/lib/types";
 
 export default function Page() {
@@ -20,7 +21,7 @@ export default function Page() {
 const healthTone = (score: number) => (score >= 80 ? "bg-lime" : score >= 65 ? "bg-lime-soft" : "bg-alert text-alert-ink");
 
 function Startups() {
-  const { data, error, reload } = useResource(api.adminStartups);
+  const { data, error, reload, loader } = usePaged(api.adminStartups);
   const [actionError, setActionError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [sprintFor, setSprintFor] = useState<AdminStartup | null>(null);
@@ -117,6 +118,7 @@ function Startups() {
               ))}
             </tbody>
           </table>
+          <LoadMore {...loader} noun="startups" />
         </section>
       )}
 

@@ -63,7 +63,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
 /** Admin pages render once the admin session has loaded. */
 export function AdminOnly({ children }: { children: ReactNode }) {
   const { session } = useAuth();
-  return session?.role === "admin" ? <>{children}</> : <Loading />;
+  return session?.role === "admin" ? <>{children}</> : <Loading fullPage />;
 }
 
 function AdminSidebar({ counts }: { counts: Counts | null }) {

@@ -47,7 +47,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 /** Pages render their content only once the session has loaded. */
 export function Authed({ children }: { children: ReactNode }) {
   const { session } = useAuth();
-  return session ? <>{children}</> : <Loading />;
+  return session ? <>{children}</> : <Loading fullPage />;
 }
 
 /** Top bar shown below the lg breakpoint, where the sidebar becomes a drawer. */

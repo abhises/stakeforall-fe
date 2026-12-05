@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { AppNotification, NotificationKind } from "@/lib/types";
+import { Loading, Spinner } from "@/components/ui";
 import { useNotifications } from "./NotificationsProvider";
 
 /** Bell with the unread count. Renders nothing outside a logged-in session. */
@@ -198,7 +199,11 @@ export function NotificationPanel() {
       {n.error && <p className="mx-4 mb-2 rounded-lg bg-alert px-3 py-2 text-xs text-alert-ink">{n.error}</p>}
 
       <ul className="flex-1 divide-y divide-line overflow-y-auto border-t border-line">
-        {!n.loaded && <li className="px-4 py-10 text-center font-mono text-xs uppercase tracking-wider text-muted">Loading…</li>}
+        {!n.loaded && (
+          <li>
+            <Loading />
+          </li>
+        )}
         {n.loaded && shown.length === 0 && (
           <li className="px-4 py-12 text-center text-sm text-muted">
             {filter === "unread" ? "You're all caught up." : "No notifications yet. They'll show up here as things happen."}
@@ -263,7 +268,13 @@ export function NotificationPanel() {
         {n.hasMore && filter === "all" && (
           <li className="p-3 text-center">
             <button type="button" onClick={() => void n.loadMore()} disabled={n.loadingMore} className="btn-line w-full py-2 text-xs">
-              {n.loadingMore ? "Loading…" : "Show older"}
+              {n.loadingMore ? (
+                <>
+                  <Spinner size="sm" /> Loading…
+                </>
+              ) : (
+                "Show older"
+              )}
             </button>
           </li>
         )}

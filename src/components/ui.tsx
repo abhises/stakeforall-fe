@@ -115,8 +115,27 @@ export function PageHeader({ eyebrow, title, actions }: { eyebrow: string; title
   );
 }
 
-export function Loading({ label = "Loading…" }: { label?: string }) {
-  return <p className="py-10 text-center font-mono text-xs uppercase tracking-wider text-muted">{label}</p>;
+/** A spinning ring (Tailwind's animate-spin). Decorative: wrap it in something with role="status" for screen readers. */
+export function Spinner({ size = "md", dark }: { size?: "sm" | "md" | "lg"; dark?: boolean }) {
+  const sizes = { sm: "size-4 border-2", md: "size-8 border-[3px]", lg: "size-12 border-4" };
+  return (
+    <span
+      aria-hidden
+      className={`inline-block shrink-0 animate-spin rounded-full motion-reduce:animate-[spin_1.5s_linear_infinite] ${sizes[size]} ${
+        dark ? "border-white/20 border-t-lime" : "border-line border-t-ink"
+      }`}
+    />
+  );
+}
+
+/** Shown while a page or section loads its data. */
+export function Loading({ label = "Loading…", fullPage }: { label?: string; fullPage?: boolean }) {
+  return (
+    <div role="status" aria-live="polite" className={`flex flex-col items-center justify-center gap-3 ${fullPage ? "min-h-[60vh]" : "py-12"}`}>
+      <Spinner size={fullPage ? "lg" : "md"} />
+      <span className="font-mono text-[11px] uppercase tracking-wider text-muted">{label}</span>
+    </div>
+  );
 }
 
 export function ErrorBox({ error, onRetry }: { error: string; onRetry?: () => void }) {

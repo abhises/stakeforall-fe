@@ -1,5 +1,6 @@
 import type {
   Activity,
+  NotificationPage,
   AdminExpense,
   AdminMember,
   AdminOverview,
@@ -165,6 +166,10 @@ export const api = {
   approveApplication: (id: string) => post<{ memberId: string; email: string; tempPassword: string }>(`/admin/applications/${id}/approve`),
   declineApplication: (id: string) => post<Application>(`/admin/applications/${id}/decline`),
   adminOverview: () => request<AdminOverview>("/admin/overview"),
+  notifications: (cursor?: string) => request<NotificationPage>(`/notifications${qs({ cursor })}`),
+  markNotificationRead: (id: string, read = true) => post<{ unread: number }>(`/notifications/${encodeURIComponent(id)}/read`, { read }),
+  markAllNotificationsRead: () => post<{ unread: number }>("/notifications/read-all"),
+  deleteNotification: (id: string) => request<{ unread: number }>(`/notifications/${encodeURIComponent(id)}`, { method: "DELETE" }),
   adminCounts: () => request<{ applications: number; proofs: number; expenses: number }>("/admin/counts"),
   adminMembers: (q?: string) => request<AdminMember[]>(`/admin/members${qs({ q })}`),
   updateMember: (id: string, data: { role?: string; suspended?: boolean }) => patch<void>(`/admin/members/${id}`, data),

@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { createContext, Suspense, useCallback, useContext, useState, type ReactNode } from "react";
 import { Drawer, MobileBar, useLoginRedirect } from "@/components/app/AppShell";
 import { useAuth } from "@/components/AuthProvider";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { Avatar, ErrorBox, Loading } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useResource } from "@/lib/hooks";
@@ -73,8 +74,9 @@ function AdminSidebar({ counts }: { counts: Counts | null }) {
 
   return (
     <aside className="flex h-full w-full flex-col bg-ink px-3 py-5 text-white lg:h-screen">
-      <div className="px-3">
+      <div className="flex items-center justify-between pr-1 pl-3">
         <AdminLogo />
+        <NotificationBell dark className="hidden lg:flex" />
       </div>
       <nav className="mt-8 flex-1 space-y-1 overflow-y-auto">
         {NAV.map((n) => {

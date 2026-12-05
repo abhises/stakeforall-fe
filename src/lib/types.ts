@@ -455,3 +455,35 @@ export interface SearchHit {
   detail: string;
   href: string;
 }
+
+export type NotificationKind =
+  | "hours"
+  | "expense"
+  | "task"
+  | "kudos"
+  | "help"
+  | "pitch"
+  | "startup"
+  | "application"
+  | "milestone"
+  | "tool"
+  | "review"
+  | "account";
+
+export interface AppNotification {
+  id: string;
+  kind: NotificationKind;
+  title: string;
+  body: string | null;
+  /** In-app link opened on click. */
+  href: string | null;
+  read: boolean;
+  createdAt: string;
+  actor: { id: string; name: string; initials: string } | null;
+}
+
+export interface NotificationPage {
+  items: AppNotification[];
+  nextCursor: string | null;
+  unread: number;
+}

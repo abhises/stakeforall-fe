@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useAuth } from "@/components/AuthProvider";
+import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { Avatar, ErrorBox, Loading, Logo } from "@/components/ui";
 import { STAGES } from "@/lib/format";
 import type { Session } from "@/lib/types";
@@ -58,15 +59,18 @@ export function MobileBar({ onMenu, logo, dark }: { onMenu: () => void; logo: Re
       }`}
     >
       {logo}
-      <button
-        onClick={onMenu}
-        aria-label="Open menu"
-        className={`-mr-2 flex size-10 items-center justify-center rounded-lg ${dark ? "hover:bg-white/10" : "hover:bg-paper"}`}
-      >
-        <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
-          <path d="M3 5h14M3 10h14M3 15h14" />
-        </svg>
-      </button>
+      <span className="flex items-center gap-1">
+        <NotificationBell dark={dark} />
+        <button
+          onClick={onMenu}
+          aria-label="Open menu"
+          className={`-mr-2 flex size-10 items-center justify-center rounded-lg ${dark ? "hover:bg-white/10" : "hover:bg-paper"}`}
+        >
+          <svg viewBox="0 0 20 20" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden>
+            <path d="M3 5h14M3 10h14M3 15h14" />
+          </svg>
+        </button>
+      </span>
     </header>
   );
 }
@@ -133,8 +137,9 @@ function Sidebar({ session }: { session: Session }) {
 
   return (
     <aside className="flex h-full w-full flex-col border-r border-line bg-white px-3 py-5 lg:h-screen">
-      <div className="px-3">
+      <div className="flex items-center justify-between pr-1 pl-3">
         <Logo href="/" />
+        <NotificationBell className="hidden lg:flex" />
       </div>
 
       <nav className="mt-8 flex-1 space-y-1 overflow-y-auto">

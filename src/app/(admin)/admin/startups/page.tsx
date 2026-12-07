@@ -82,7 +82,7 @@ function Startups() {
                   </td>
                   <td className="td">
                     {s.milestone}
-                    {s.sprintWeek && <span className="block text-xs text-muted">Week {s.sprintWeek} of 8</span>}
+                    {s.sprintWeek && <span className="block text-xs text-muted">Week {s.sprintWeek} of 26</span>}
                     {s.voteOutcome && <span className="block text-xs text-alert-ink">Vote leaning: {s.voteOutcome}</span>}
                   </td>
                   <td className="td text-right font-mono">{s.teamSize}</td>
@@ -344,7 +344,7 @@ function StartSprint({ startup, onClose, onDone }: { startup: AdminStartup | nul
         }}
         className="space-y-3"
       >
-        <p className="text-sm text-muted">The new sprint runs 8 weeks. Its tasks start empty.</p>
+        <p className="text-sm text-muted">The new sprint runs 6 months. Its tasks start empty.</p>
         <Field label="Milestone for this sprint"><input name="milestone" required maxLength={200} className="input" /></Field>
         {error && <ErrorBox error={error} />}
         <div className="flex justify-end gap-2">

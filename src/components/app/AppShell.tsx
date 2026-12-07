@@ -117,11 +117,9 @@ export function Drawer({ open, onClose, children }: { open: boolean; onClose: ()
 
 const NAV = [
   { href: "/members", label: "Members" },
-  { href: "/wallet", label: "Wallet" },
   { href: "/pitches", label: "Pitch board" },
-  { href: "/community", label: "Community" },
-  { href: "/events", label: "Events" },
-  { href: "/search", label: "Search" },
+  { href: "/help", label: "Help requests" },
+  { href: "/profile", label: "My profile" },
 ];
 
 function Sidebar({ session }: { session: Session }) {
@@ -199,11 +197,13 @@ function Sidebar({ session }: { session: Session }) {
           </Link>
         )}
         <div className="flex items-center gap-3 px-1">
-          <Avatar initials={session.initials} dark />
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">{session.name}</p>
-            <p className="truncate text-xs text-muted">{session.roleLabel}</p>
-          </div>
+          <Link href="/profile" className="flex min-w-0 flex-1 items-center gap-3 rounded-lg hover:opacity-80" title="Edit your profile">
+            <Avatar initials={session.initials} src={session.avatarUrl} dark />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold">{session.name}</p>
+              <p className="truncate text-xs text-muted">{session.roleLabel} · Edit profile</p>
+            </div>
+          </Link>
           <button
             onClick={() => logout().then(() => router.replace("/login"))}
             className="text-xs font-medium text-muted hover:text-ink"

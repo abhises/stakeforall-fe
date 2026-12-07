@@ -5,8 +5,6 @@ import { ErrorBox } from "@/components/ui";
 import { api } from "@/lib/api";
 import { ALL_SKILLS, MAIN_SKILLS } from "@/lib/format";
 
-const HOURS = ["5–10 hours", "10–20 hours", "20–30 hours", "Full-time"];
-
 export function JoinForm() {
   const [kind, setKind] = useState<"member" | "startup">("member");
   const [skills, setSkills] = useState<string[]>([]);
@@ -29,7 +27,6 @@ export function JoinForm() {
         name: String(form.get("name")),
         email: String(form.get("email")),
         skills,
-        hoursPerWeek: String(form.get("hours")),
         idea: String(form.get("idea") ?? ""),
       });
       setDone(String(form.get("name")).split(" ")[0] ?? "");
@@ -111,17 +108,8 @@ export function JoinForm() {
       </fieldset>
 
       <label className="mt-5 block">
-        <span className="label">Hours per week</span>
-        <select name="hours" className="input" defaultValue={HOURS[0]}>
-          {HOURS.map((h) => (
-            <option key={h}>{h}</option>
-          ))}
-        </select>
-      </label>
-
-      <label className="mt-5 block">
         <span className="label">
-          {kind === "member" ? "Your idea or startup (optional)" : "Your startup: what it does and where it's stuck"}
+          {kind === "member" ? "Any comments (optional)" : "Your startup: what it does and where it's stuck"}
         </span>
         <textarea name="idea" rows={3} maxLength={2000} required={kind === "startup"} className="input" />
       </label>

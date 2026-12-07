@@ -1,25 +1,26 @@
 import Link from "next/link";
 import { JoinForm } from "@/components/landing/JoinForm";
 import { ProfitCalculator } from "@/components/landing/ProfitCalculator";
+import { SiteHeader } from "@/components/public/SiteHeader";
 import { Logo } from "@/components/ui";
 
 const STAGES = [
-  { n: "01", title: "Pitch", tag: "5–8 people", text: "Anyone pitches an idea. Once 5 people with at least 2 different skills say they're in, it becomes a startup." },
-  { n: "02", title: "Sprint", tag: "8 weeks", text: "The team works toward one clear milestone, like the first paying customer or 1,000 signups." },
+  { n: "01", title: "Pitch", tag: "5–8 people", text: "Anyone can pitch an idea. Once 5 people with at least 2 different skills say they're in, it becomes a project." },
+  { n: "02", title: "Sprint", tag: "6 months", text: "The team works toward one clear milestone, like the first paying customer or 1,000 signups." },
   { n: "03", title: "Continue or stop", tag: "Vote", text: "Hit the milestone and the startup continues. Miss it and the team votes. Stopping early is a win too." },
   { n: "04", title: "Own company", tag: "Spin-out", text: "Startups that work become their own company. Profit keeps flowing back to the team and every member." },
 ];
 
-const SKILLS = ["Development", "Design", "Marketing", "Sales", "Writing", "Finance", "SEO", "Copywriting", "UX research", "Data & analytics", "Legal", "Product management", "Video & motion", "Customer support"];
+const SKILLS = ["Development", "Marketing", "Sales", "Writing", "Finance", "SEO", "Copywriting", "UX research", "Data & analytics", "Legal", "Product management", "Video & motion", "Customer support"];
 
 const FAQ = [
   {
     q: "Do I get paid?",
-    a: "Not a salary. You earn points for every hour you put in, and points become a share of profit from every startup on the platform. You invoice payouts through your own company.",
+    a: "No salary or contract upfront. You earn points for every hour you put in, and those points become a share of the profit from every startup on the platform. Once profits reach a set threshold, you get paid as a contractor. When a startup grows into a fully fledged company, contract discussions will start.",
   },
   {
     q: "How much time does it take?",
-    a: "At least 5 hours a week per startup, on up to 4 startups at a time. Most members keep a day job.",
+    a: "We ask for at least 5 hours a week per startup, on up to 4 startups at a time. You join as a member, not an employee: there's no contract and no contractual obligations. You simply choose the startups you want to contribute to.",
   },
   {
     q: "What if I leave?",
@@ -34,28 +35,7 @@ const FAQ = [
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-30 bg-ink/95 backdrop-blur">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:gap-6 sm:px-6 sm:py-4">
-          <Logo dark />
-          <div className="hidden items-center gap-7 text-sm text-white/70 md:flex">
-            <a href="#how" className="hover:text-white">How it works</a>
-            <a href="#profit" className="hover:text-white">Profit</a>
-            <a href="#faq" className="hover:text-white">FAQ</a>
-          </div>
-          <div className="flex items-center gap-2">
-            <Link href="/login" className="btn rounded-lg px-3 py-1.5 text-white ring-1 ring-white/30 hover:bg-white/10">
-              <span className="sm:hidden">Log in</span>
-              <span className="hidden sm:inline">Member login</span>
-            </Link>
-            <a href="#join" className="btn-lime rounded-lg px-3 py-1.5">Join</a>
-          </div>
-        </nav>
-        <div className="flex justify-center gap-6 border-t border-white/10 px-4 py-2 text-xs text-white/70 md:hidden">
-          <a href="#how" className="hover:text-white">How it works</a>
-          <a href="#profit" className="hover:text-white">Profit</a>
-          <a href="#faq" className="hover:text-white">FAQ</a>
-        </div>
-      </header>
+      <SiteHeader />
 
       <main>
         {/* Hero */}
@@ -76,7 +56,7 @@ export default function Home() {
               <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t sm:mt-12 sm:gap-6 border-white/15 pt-6">
                 {[
                   ["5 h", "a week per startup"],
-                  ["8 weeks", "per sprint"],
+                  ["6 months", "to test potential"],
                   ["70%", "of profit to members"],
                 ].map(([v, l]) => (
                   <div key={l}>
@@ -94,9 +74,9 @@ export default function Home() {
               <p className="text-sm text-white/60">lifetime points</p>
               <ul className="mt-6 divide-y divide-white/10">
                 {[
-                  ["K", "Kettlebase", "+620"],
-                  ["N", "Northlane", "+540"],
-                  ["P", "Pebblepay", "+410"],
+                  ["S", "SerpSupport", "+620"],
+                  ["A", "Adplaylist", "+540"],
+                  ["F", "Finloa", "+410"],
                 ].map(([i, name, p]) => (
                   <li key={name} className="flex items-center gap-3 py-3">
                     <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-sm font-semibold">{i}</span>
@@ -117,7 +97,7 @@ export default function Home() {
           <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 sm:px-6 sm:py-10 md:flex-row md:items-center md:justify-between">
             <p className="text-2xl font-bold sm:text-3xl">Try fast. Fail cheap. Grow together.</p>
             <p className="max-w-md text-ink/75">
-              So we don&apos;t bet everything on one startup. We run many small, cheap experiments and keep the ones that work.
+              So we don&apos;t bet everything on one startup. We run many experiments and keep the startups that work.
             </p>
           </div>
         </section>
@@ -130,7 +110,7 @@ export default function Home() {
             {[
               ["Skills go to waste", "Plenty of people have a few hours a week and real skills, but no team to build with."],
               ["One bet, all in", "Founders put years into a single idea. If it fails, they walk away with nothing."],
-              ["No team, no launch", "Good ideas stall because nobody can cover design, code, sales and marketing alone."],
+              ["No team, no launch", "Good ideas stall because nobody can cover coding, sales, marketing, support and operations alone."],
             ].map(([t, d]) => (
               <div key={t} className="rounded-2xl bg-paper p-6">
                 <h3 className="text-lg font-bold">{t}</h3>
@@ -204,7 +184,7 @@ export default function Home() {
               <p className="section-label">Who joins</p>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">Everyone has a skill.</h2>
               <p className="mt-4 max-w-lg text-muted">
-                Developers and designers, yes. But startups also need writers, marketers, salespeople, accountants and people who just get things done.
+                Skills matter, but drive matters as well. We&apos;re looking for people who get things done and want to grow.
               </p>
               <ul className="mt-8 flex flex-wrap gap-2">
                 {SKILLS.map((s) => (
@@ -229,21 +209,25 @@ export default function Home() {
 
         {/* Points */}
         <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
-          <div className="rounded-3xl bg-ink p-6 text-white sm:p-12">
-            <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">Point system · proposal, open for discussion</p>
-            <h2 className="mt-4 text-3xl font-bold sm:text-4xl">Every hour counts. Fairly.</h2>
-            <div className="mt-8 grid items-center gap-2 text-center sm:mt-10 sm:gap-3 sm:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr]">
-              <Term title="Points" sub="what you earn" lime />
-              <Op>=</Op>
-              <Term title="Hours" sub="logged and approved" />
-              <Op>×</Op>
-              <Term title="Skill" sub="×1.0–2.0, peer-reviewed" />
-              <Op>×</Op>
-              <Term title="Tenure" sub="×1.0–1.5, grows every 6 active months" />
+          <div className="grid gap-10 rounded-3xl bg-ink p-6 text-white sm:p-12 lg:grid-cols-2 lg:gap-0">
+            <div className="lg:pr-12">
+              <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">Point system</p>
+              <h2 className="mt-4 text-3xl font-bold sm:text-4xl">Every hour counts. Fairly.</h2>
+              <div className="mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-center sm:mt-10 sm:gap-3">
+                <Term title="Points" sub="what you earn" lime />
+                <Op>=</Op>
+                <Term title="Hours" sub="logged and approved" />
+              </div>
+              <p className="mt-8 max-w-md text-white/60">
+                Leave anytime and keep your points. They keep earning you a share of profit from every startup on the platform.
+              </p>
             </div>
-            <p className="mt-8 max-w-2xl text-white/60">
-              Leave anytime and keep your points. They keep earning you a share of profit from every startup on the platform.
-            </p>
+            <figure className="flex flex-col justify-center border-t border-white/10 pt-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+              <span className="font-serif text-7xl leading-none text-lime" aria-hidden>&ldquo;</span>
+              <blockquote className="mt-2 text-3xl leading-tight font-semibold sm:text-4xl">
+                Every hour of every human being is <span className="text-lime">the same.</span>
+              </blockquote>
+            </figure>
           </div>
         </section>
 
@@ -308,6 +292,7 @@ export default function Home() {
             <span>Helsinki region · Europe</span>
           </div>
           <div className="flex gap-5">
+            <Link href="/about" className="hover:text-white">About us</Link>
             <a href="#join" className="hover:text-white">Contact</a>
             <Link href="/login" className="hover:text-white">Member login</Link>
           </div>

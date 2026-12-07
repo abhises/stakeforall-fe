@@ -47,7 +47,7 @@ export function PitchForm({ startup }: { startup?: boolean }) {
       <Field label="One-line summary">
         <input name="summary" required maxLength={200} className="input" placeholder={startup ? "What it does today" : "Who it's for and what it does"} />
       </Field>
-      <Field label={startup ? "Where it is now and what it needs" : "The full pitch"} hint="Customers, why now, and a first milestone you could hit in 8 weeks.">
+      <Field label={startup ? "Where it is now and what it needs" : "The full pitch"} hint="Customers, why now, and a first milestone you could hit in 6 months.">
         <textarea name="body" rows={5} maxLength={5000} className="input" />
       </Field>
       <fieldset>

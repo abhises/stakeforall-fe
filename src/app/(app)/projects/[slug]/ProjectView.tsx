@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 import { useAuth, useSession } from "@/components/AuthProvider";
-import { Avatar, ErrorBox, Field, Loading, Modal, StageBadge } from "@/components/ui";
+import { Avatar, ErrorBox, Field, Loading, Modal } from "@/components/ui";
 import { api } from "@/lib/api";
-import { eur, longDate, num, pct, pts, shortDate, today } from "@/lib/format";
-import { useNow, useResource } from "@/lib/hooks";
+import { longDate, num, pct, shortDate, today } from "@/lib/format";
+import { useResource } from "@/lib/hooks";
 import type { ProjectDetail, Stage, TaskStatus } from "@/lib/types";
 
 const NEXT_STAGES: Record<Stage, { stage: Stage; label: string }[]> = {
@@ -31,11 +31,11 @@ const STATUS_STYLE: Record<TaskStatus, string> = {
   missed: "bg-alert text-alert-ink",
   todo: "bg-paper text-muted",
 };
+const STATUS_LABEL: Record<TaskStatus, string> = { todo: "To do", done: "Done", missed: "Dropped" };
 
 export function ProjectView({ slug }: { slug: string }) {
   const me = useSession();
   const { refresh: refreshSession } = useAuth();
-  const now = useNow();
   const fetcher = useCallback(() => api.project(slug), [slug]);
   const { data: p, setData, error, reload } = useResource(fetcher);
   const [logOpen, setLogOpen] = useState(false);
@@ -56,7 +56,6 @@ export function ProjectView({ slug }: { slug: string }) {
   if (error) return <ErrorBox error={error} onRetry={() => void reload()} />;
   if (!p) return <Loading />;
 
-  const ended = now !== null && new Date(p.milestoneDeadline).getTime() < now;
   const canJoin = !p.viewer.onTeam && (p.stage === "sprint" || p.stage === "continuing") && me.role !== "observer";
 
   return (
@@ -74,7 +73,7 @@ export function ProjectView({ slug }: { slug: string }) {
           <a href={`/s/${slug}`} target="_blank" rel="noopener" className="btn-line">Public page</a>
           {p.viewer.onTeam && p.stage !== "stopped" && (
             <button onClick={() => setLogOpen(true)} className="btn-dark">
-              + Log hours
+              + Add hours
             </button>
           )}
           {canJoin && <JoinButton onJoin={(h) => run(() => api.joinProject(slug, h), true)} />}
@@ -93,8 +92,6 @@ export function ProjectView({ slug }: { slug: string }) {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-3xl font-bold">{p.name}</h1>
-            <StageBadge stage={p.stage} />
-            {p.broughtIn && <span className="chip">Brought in</span>}
             {p.viewer.onTeam && (
               <span className="font-mono text-[10px] uppercase tracking-wider text-lime-deep">
                 {p.viewer.isLead ? "You lead this team" : "You're on this team"}
@@ -102,10 +99,6 @@ export function ProjectView({ slug }: { slug: string }) {
             )}
           </div>
           <p className="mt-1 text-muted">{p.tagline}</p>
-        </div>
-        <div className="text-right">
-          <p className="font-mono text-4xl font-semibold">{p.health.score}</p>
-          <p className={`text-sm font-medium ${p.health.score < 50 ? "text-alert-ink" : "text-muted"}`}>{p.health.label}</p>
         </div>
       </section>
 
@@ -115,7 +108,8 @@ export function ProjectView({ slug }: { slug: string }) {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="space-y-6">
-          <Tasks p={p} meId={me.id} ended={ended} run={run} />
+          <Tasks p={p} meId={me.id} canEdit={p.viewer.onTeam || me.role === "admin"} run={run} />
+          <WorkLog p={p} canLog={p.viewer.onTeam && p.stage !== "stopped"} onLog={() => setLogOpen(true)} />
           {p.viewer.isLead && p.pendingLogs.length > 0 && (
             <section className="card overflow-hidden">
               <h2 className="px-5 pt-5 pb-3 text-lg font-bold">Hours waiting for your approval</h2>
@@ -126,7 +120,6 @@ export function ProjectView({ slug }: { slug: string }) {
                     <th className="th">Who</th>
                     <th className="th">What</th>
                     <th className="th text-right">Hours</th>
-                    <th className="th text-right">Points</th>
                     <th className="th" />
                   </tr>
                 </thead>
@@ -135,12 +128,8 @@ export function ProjectView({ slug }: { slug: string }) {
                     <tr key={l.id}>
                       <td className="td font-mono text-xs">{shortDate(l.date)}</td>
                       <td className="td">{l.memberName}</td>
-                      <td className="td">
-                        {l.note}
-                        <span className="block text-xs text-muted">{l.skill}</span>
-                      </td>
+                      <td className="td">{l.note}</td>
                       <td className="td text-right font-mono">{l.hours}</td>
-                      <td className="td text-right font-mono">{pts(l.points)}</td>
                       <td className="td text-right whitespace-nowrap">
                         <button onClick={() => run(() => api.decideLog(slug, l.id, true))} className="btn-lime px-3 py-1 text-xs">
                           Approve
@@ -164,39 +153,24 @@ export function ProjectView({ slug }: { slug: string }) {
           <div className="card p-5">
             <p className="eyebrow">Hours worked</p>
             <p className="mt-1 font-mono text-3xl font-semibold">{num(p.hoursWorked)}h</p>
-            <p className="mt-1 text-xs text-muted">{pts(p.totalPoints)} points earned by the team</p>
-          </div>
-          <div className="card p-5">
-            <p className="eyebrow">Shared budget</p>
-            <p className="mt-1 font-mono text-3xl font-semibold">{eur(p.budgetCents / 100)} <span className="text-sm text-muted">left</span></p>
-            {p.budgetCents === 0 && (
-              <p className="mt-1 text-xs text-muted">Unlocks when {p.name} hits its first milestone.</p>
-            )}
-            {p.lastMonthProfitCents > 0 && (
-              <p className="mt-3 border-t border-line pt-3 text-sm">
-                Last month&apos;s profit <span className="font-mono font-semibold">{eur(p.lastMonthProfitCents / 100)}</span>
-                <Link href="/wallet" className="mt-1 block text-xs font-semibold underline underline-offset-4">
-                  See your payout →
-                </Link>
-              </p>
-            )}
+            <p className="mt-1 text-xs text-muted">Approved hours on {p.name} · 1 hour = 1 point</p>
           </div>
           <div className="card p-5">
             <div className="flex items-baseline justify-between">
-              <p className="eyebrow">Team · {p.team.length}</p>
+              <p className="eyebrow">People · {p.team.length}</p>
               <p className="font-mono text-[11px] text-muted">{p.teamWeeklyHours} H/WK</p>
             </div>
             <ul className="mt-3 space-y-3">
               {p.team.map((t) => (
                 <li key={t.memberId} className="flex items-center gap-3">
-                  <Avatar initials={t.initials} size="sm" dark={t.memberId === me.id} />
+                  <Avatar initials={t.initials} src={t.avatarUrl} size="sm" dark={t.memberId === me.id} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-medium">
-                      {t.name}
+                      <Link href={`/members/${t.memberId}`} className="hover:underline">{t.name}</Link>
                       {t.isLead && <span className="ml-1.5 chip py-0 text-[10px]">Lead</span>}
                     </p>
                     <p className="truncate text-xs text-muted">
-                      {t.skill} · {pct(t.share, 0)} of team points
+                      {t.skill ? `${t.skill} · ` : ""}{pct(t.share, 0)} of the hours
                     </p>
                   </div>
                   <span className="font-mono text-xs text-muted">{t.weeklyHours}h</span>
@@ -219,7 +193,6 @@ export function ProjectView({ slug }: { slug: string }) {
         <LogHoursForm
           slug={slug}
           isLead={p.viewer.isLead}
-          skills={me.skills.map((s) => s.skill)}
           onDone={() => {
             setLogOpen(false);
             void reload();
@@ -284,93 +257,159 @@ function VoteBanner({ p, canVote, onVote }: { p: ProjectDetail; canVote: boolean
 function Tasks({
   p,
   meId,
-  ended,
+  canEdit,
   run,
 }: {
   p: ProjectDetail;
   meId: string;
-  ended: boolean;
+  canEdit: boolean;
   run: (fn: () => Promise<unknown>) => Promise<void>;
 }) {
   const [title, setTitle] = useState("");
-  const [owner, setOwner] = useState("");
+  const [owner, setOwner] = useState(meId);
+  const [estimate, setEstimate] = useState("");
+  const open = p.tasks.filter((t) => t.status === "todo").length;
+  const ownerChoices = p.team.map((m) => ({ id: m.memberId, name: m.memberId === meId ? `${m.name} (me)` : m.name }));
+
   return (
     <section className="card overflow-hidden">
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-5 pt-5 pb-3">
-        <div>
-          <p className="eyebrow">
-            Sprint {p.sprintNumber} milestone · {ended ? "ended" : "ends"} {shortDate(p.milestoneDeadline)}
-          </p>
-          <h2 className="mt-1 text-xl font-bold">{p.milestoneTitle}</h2>
-          <p className="text-xs text-muted">{p.milestoneLabel}</p>
-        </div>
-        <span className="font-mono text-xs text-muted">
-          {p.tasksDone}/{p.tasks.length} DONE
-        </span>
+        <h2 className="text-xl font-bold">Tasks</h2>
+        <span className="font-mono text-xs text-muted">{open} OPEN · {p.tasks.length - open} CLOSED</span>
       </div>
       <div className="overflow-x-auto"><table className="w-full text-sm">
         <thead>
           <tr>
             <th className="th">Task</th>
-            <th className="th">Owner</th>
-            <th className="th w-32">Status</th>
+            <th className="th">Reported by</th>
+            <th className="th">Doing it</th>
+            <th className="th text-right">Approx.</th>
+            <th className="th w-28">Status</th>
+            {canEdit && <th className="th w-8" />}
           </tr>
         </thead>
         <tbody>
-          {p.tasks.map((t) => {
-            const canEdit = !p.tasksLocked && (p.viewer.isLead || t.owner?.id === meId);
-            return (
-              <tr key={t.id}>
-                <td className="td font-medium">{t.title}</td>
-                <td className="td text-muted">{t.owner?.name ?? "Anyone"}</td>
-                <td className="td">
-                  {canEdit ? (
-                    <select
-                      value={t.status}
-                      onChange={(e) => run(() => api.setTask(p.slug, t.id, e.target.value))}
-                      className={`rounded-md px-2 py-0.5 text-xs font-semibold capitalize outline-none ${STATUS_STYLE[t.status]}`}
-                    >
-                      <option value="todo">To do</option>
-                      <option value="done">Done</option>
-                      <option value="missed">Missed</option>
-                    </select>
+          {p.tasks.map((t) => (
+            <tr key={t.id}>
+              <td className="td font-medium">{t.title}</td>
+              <td className="td text-muted">{t.reporter?.id === meId ? "You" : (t.reporter?.name ?? "–")}</td>
+              <td className="td">
+                {canEdit ? (
+                  !t.owner && t.status === "todo" && p.viewer.onTeam ? (
+                    <button onClick={() => run(() => api.updateTask(p.slug, t.id, { ownerId: meId }))} className="btn-lime px-2.5 py-1 text-xs">
+                      I&apos;ll do it
+                    </button>
                   ) : (
-                    <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[t.status]}`}>
-                      {t.status === "todo" ? "To do" : t.status === "done" ? "Done" : "Missed"}
-                    </span>
+                    <select
+                      value={t.owner?.id ?? ""}
+                      onChange={(e) => run(() => api.updateTask(p.slug, t.id, { ownerId: e.target.value || null }))}
+                      aria-label="Who is doing it"
+                      className="max-w-40 rounded-md bg-transparent py-0.5 text-sm outline-none hover:bg-paper"
+                    >
+                      <option value="">Nobody yet</option>
+                      {ownerChoices.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+                    </select>
+                  )
+                ) : (
+                  <span className="text-muted">{t.owner?.name ?? "Nobody yet"}</span>
+                )}
+              </td>
+              <td className="td text-right font-mono text-muted">{t.estimateHours ? `${t.estimateHours}h` : "–"}</td>
+              <td className="td">
+                {canEdit ? (
+                  <select
+                    value={t.status}
+                    onChange={(e) => run(() => api.updateTask(p.slug, t.id, { status: e.target.value }))}
+                    aria-label="Status"
+                    className={`rounded-md px-2 py-0.5 text-xs font-semibold outline-none ${STATUS_STYLE[t.status]}`}
+                  >
+                    {(Object.keys(STATUS_LABEL) as TaskStatus[]).map((st) => <option key={st} value={st}>{STATUS_LABEL[st]}</option>)}
+                  </select>
+                ) : (
+                  <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${STATUS_STYLE[t.status]}`}>{STATUS_LABEL[t.status]}</span>
+                )}
+              </td>
+              {canEdit && (
+                <td className="td text-right">
+                  {(t.reporter?.id === meId || p.viewer.isLead) && (
+                    <button
+                      onClick={() => run(() => api.deleteTask(p.slug, t.id))}
+                      aria-label={`Remove task ${t.title}`}
+                      title="Remove task"
+                      className="px-1 text-muted hover:text-ink"
+                    >
+                      ×
+                    </button>
                   )}
                 </td>
-              </tr>
-            );
-          })}
+              )}
+            </tr>
+          ))}
           {p.tasks.length === 0 && (
             <tr>
-              <td colSpan={3} className="td text-center text-muted">No tasks yet.</td>
+              <td colSpan={canEdit ? 6 : 5} className="td text-center text-muted">No tasks yet.{canEdit && " Add the first one below."}</td>
             </tr>
           )}
         </tbody>
       </table></div>
-      {p.tasksLocked ? (
-        <p className="border-t border-line px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-muted">Locked while members vote</p>
+      {canEdit && (
+        <form
+          onSubmit={(e: FormEvent) => {
+            e.preventDefault();
+            void run(() => api.addTask(p.slug, { title, ownerId: owner || null, estimateHours: estimate ? Number(estimate) : null })).then(() => {
+              setTitle("");
+              setEstimate("");
+            });
+          }}
+          className="flex flex-wrap gap-2 border-t border-line px-5 py-3"
+        >
+          <input value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} placeholder="What needs doing?" className="input min-w-48 flex-1 py-1.5" />
+          <select value={owner} onChange={(e) => setOwner(e.target.value)} className="input w-44 py-1.5" aria-label="Who does it">
+            <option value="">Nobody yet</option>
+            {ownerChoices.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
+          </select>
+          <span className="flex items-center gap-1">
+            <input
+              value={estimate}
+              onChange={(e) => setEstimate(e.target.value)}
+              type="number"
+              min={0.5}
+              max={500}
+              step={0.5}
+              placeholder="~h"
+              aria-label="Approximate hours"
+              className="input w-20 py-1.5"
+            />
+          </span>
+          <button className="btn-dark py-1.5">Add task</button>
+        </form>
+      )}
+    </section>
+  );
+}
+
+function WorkLog({ p, canLog, onLog }: { p: ProjectDetail; canLog: boolean; onLog: () => void }) {
+  return (
+    <section className="card overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5 pb-3">
+        <h2 className="text-xl font-bold">What people did</h2>
+        {canLog && <button onClick={onLog} className="btn-line py-1.5">+ Add hours</button>}
+      </div>
+      {p.workLog.length === 0 ? (
+        <p className="border-t border-line px-5 py-6 text-center text-sm text-muted">No hours logged yet.</p>
       ) : (
-        p.viewer.isLead && (
-          <form
-            onSubmit={(e: FormEvent) => {
-              e.preventDefault();
-              void run(() => api.addTask(p.slug, title, owner || null)).then(() => setTitle(""));
-            }}
-            className="flex flex-wrap gap-2 border-t border-line px-5 py-3"
-          >
-            <input value={title} onChange={(e) => setTitle(e.target.value)} required maxLength={200} placeholder="New task" className="input min-w-48 flex-1 py-1.5" />
-            <select value={owner} onChange={(e) => setOwner(e.target.value)} className="input w-44 py-1.5" aria-label="Owner">
-              <option value="">Anyone</option>
-              {p.team.map((m) => (
-                <option key={m.memberId} value={m.memberId}>{m.name}</option>
-              ))}
-            </select>
-            <button className="btn-dark py-1.5">Add</button>
-          </form>
-        )
+        <ul className="divide-y divide-line border-t border-line">
+          {p.workLog.map((l) => (
+            <li key={l.id} className="flex items-start gap-4 px-5 py-3 text-sm">
+              <span className="w-14 shrink-0 font-mono text-xs text-muted">{shortDate(l.date)}</span>
+              <div className="min-w-0 flex-1">
+                <span className="font-medium">{l.memberName}</span> <span className="text-muted">·</span> {l.note}
+                {l.pending && <span className="ml-2 rounded bg-paper px-1.5 py-0.5 font-mono text-[10px] uppercase text-muted">Waiting for approval</span>}
+              </div>
+              <span className="shrink-0 font-mono">{l.hours}h</span>
+            </li>
+          ))}
+        </ul>
       )}
     </section>
   );
@@ -407,7 +446,7 @@ function StageControl({ p, onChange }: { p: ProjectDetail; onChange: (stage: Sta
   );
 }
 
-function LogHoursForm({ slug, isLead, skills, onDone }: { slug: string; isLead: boolean; skills: string[]; onDone: () => void }) {
+function LogHoursForm({ slug, isLead, onDone }: { slug: string; isLead: boolean; onDone: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -419,7 +458,6 @@ function LogHoursForm({ slug, isLead, skills, onDone }: { slug: string; isLead: 
       await api.logHours(slug, {
         hours: Number(f.get("hours")),
         date: String(f.get("date")),
-        skill: String(f.get("skill")),
         note: String(f.get("note")),
       });
       onDone();
@@ -439,20 +477,13 @@ function LogHoursForm({ slug, isLead, skills, onDone }: { slug: string; isLead: 
           <input name="date" type="date" defaultValue={today()} max={today()} required className="input" />
         </Field>
       </div>
-      <Field label="Skill used" hint="Points use your level in this skill.">
-        <select name="skill" className="input">
-          {skills.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </Field>
       <Field label="What did you do?">
-        <input name="note" required maxLength={500} className="input" placeholder="e.g. Customer interviews" />
+        <textarea name="note" required maxLength={300} rows={3} className="input" placeholder="e.g. Called 5 sports clubs about the beta" />
       </Field>
-      <p className="text-xs text-muted">{isLead ? "As the lead, your hours are approved right away." : "Your lead approves the hours before they count."}</p>
+      <p className="text-xs text-muted">{isLead ? "As the lead, your hours count right away." : "Your lead approves the hours before they count."}</p>
       {error && <ErrorBox error={error} />}
-      <button disabled={busy || skills.length === 0} className="btn-dark w-full">
-        {busy ? "Saving…" : "Log hours"}
+      <button disabled={busy} className="btn-dark w-full">
+        {busy ? "Saving…" : "Add hours"}
       </button>
     </form>
   );

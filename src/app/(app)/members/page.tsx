@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Authed } from "@/components/app/AppShell";
 import { useCallback, useState } from "react";
 import { useAuth, useSession } from "@/components/AuthProvider";
@@ -101,11 +102,13 @@ function Directory() {
 
 function MemberTile({ m }: { m: MemberCard }) {
   return (
-    <article className="card flex flex-col p-5">
+    <article className="card relative flex flex-col p-5 transition-shadow hover:shadow-md">
       <div className="flex items-center gap-3">
-        <Avatar initials={m.initials} size="lg" dark={m.role === "admin"} />
+        <Avatar initials={m.initials} src={m.avatarUrl} size="lg" dark={m.role === "admin"} />
         <div className="min-w-0">
-          <h3 className="truncate font-bold">{m.name}</h3>
+          <h3 className="truncate font-bold">
+            <Link href={`/members/${m.id}`} className="after:absolute after:inset-0">{m.name}</Link>
+          </h3>
           <p className="truncate text-xs text-muted">
             {m.headline}
             {m.leadOn.length > 0 && `, lead on ${m.leadOn.join(", ")}`}
@@ -114,7 +117,7 @@ function MemberTile({ m }: { m: MemberCard }) {
       </div>
       <ul className="mt-4 flex flex-wrap gap-1.5">
         {m.skills.slice(0, 3).map((s) => (
-          <li key={s.skill} className="chip" title={`${s.level} · ×${s.multiplier}`}>{s.skill}</li>
+          <li key={s.skill} className="chip">{s.skill}</li>
         ))}
         {m.skills.length === 0 && <li className="text-xs text-muted">No skills listed</li>}
       </ul>
@@ -209,7 +212,7 @@ function Availability() {
                 <tr key={m.id}>
                   <td className="td">
                     <span className="flex items-center gap-2">
-                      <Avatar initials={m.initials} size="sm" /> {m.name}
+                      <Avatar initials={m.initials} src={m.avatarUrl} size="sm" /> {m.name}
                     </span>
                   </td>
                   <td className="td text-muted">{m.skills[0]?.skill ?? "–"}</td>

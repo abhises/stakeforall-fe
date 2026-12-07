@@ -93,8 +93,10 @@ const qs = (params: Record<string, string | undefined>) => {
 
 export const api = {
   // public
+  publicTeam: () =>
+    request<{ id: string; name: string; initials: string; funTitle: string; linkedinUrl: string | null; avatarUrl: string | null }[]>("/public/team"),
   stats: () => request<{ startups: number; inSprint: number; companies: number; members: number }>("/public/stats"),
-  apply: (data: { kind: "member" | "startup"; name: string; email: string; skills: string[]; hoursPerWeek: string; idea: string }) =>
+  apply: (data: { kind: "member" | "startup"; name: string; email: string; skills: string[]; idea: string }) =>
     post<{ id: string }>("/public/applications", data),
 
   // auth
@@ -110,9 +112,12 @@ export const api = {
   setStage: (slug: string, stage: string, milestoneTitle?: string) =>
     post<ProjectDetail>(`/projects/${slug}/stage`, { stage, milestoneTitle }),
   voteContinuation: (slug: string, cont: boolean) => post<ProjectDetail>(`/projects/${slug}/continuation-votes`, { continue: cont }),
-  addTask: (slug: string, title: string, ownerId: string | null) => post<ProjectDetail>(`/projects/${slug}/tasks`, { title, ownerId }),
-  setTask: (slug: string, taskId: string, status: string) => patch<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, { status }),
-  logHours: (slug: string, data: { hours: number; date: string; note: string; skill: string }) =>
+  addTask: (slug: string, data: { title: string; ownerId: string | null; estimateHours: number | null }) =>
+    post<ProjectDetail>(`/projects/${slug}/tasks`, data),
+  updateTask: (slug: string, taskId: string, data: { status?: string; ownerId?: string | null; estimateHours?: number | null }) =>
+    patch<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, data),
+  deleteTask: (slug: string, taskId: string) => request<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, { method: "DELETE" }),
+  logHours: (slug: string, data: { hours: number; date: string; note: string; skill?: string }) =>
     post<unknown>(`/projects/${slug}/timelogs`, data),
   decideLog: (slug: string, logId: string, approve: boolean) =>
     post<ProjectDetail>(`/projects/${slug}/timelogs/${logId}/decision`, { approve }),
@@ -122,6 +127,7 @@ export const api = {
     request<Payout>(`/projects/${slug}/payout${profit === undefined ? "" : `?profit=${profit}`}`),
 
   // members
+  member: (id: string) => request<MemberCard & { kudos: { id: string; message: string; tag: string; createdAt: string; from: { name: string } }[] }>(`/members/${id}`),
   members: (params: { q?: string; skill?: string; language?: string; status?: string; open?: string }) =>
     request<{ members: MemberCard[]; total: number }>(`/members${qs(params)}`),
   /** The directory, one page at a time, newest members first. `overall` counts everyone in that status. */
@@ -131,7 +137,31 @@ export const api = {
   skillGaps: () =>
     request<{ skill: string; wantedBy: string[]; members: number; freeHours: number; gap: number }[]>("/members/skill-gaps"),
   availability: () => request<MemberCard[]>("/members/availability"),
-  updateMe: (data: { freeHours: number }) => patch<void>("/members/me", data),
+  updateMe: (data: {
+    name?: string;
+    headline?: string;
+    bio?: string;
+    funTitle?: string;
+    linkedinUrl?: string;
+    showOnAbout?: boolean;
+    freeHours?: number;
+    languages?: string[];
+    skills?: string[];
+  }) =>
+    patch<void>("/members/me", data),
+  /** Upload a profile picture (already resized in the browser). */
+  uploadAvatar: async (image: Blob) => {
+    let res: Response;
+    try {
+      res = await fetch(`${API_URL}/members/me/avatar`, { method: "PUT", credentials: "include", headers: { "content-type": image.type }, body: image });
+    } catch {
+      throw new ApiError(0, "Can't reach the server. Is stakeforall-be running?");
+    }
+    const body = await res.json().catch(() => null);
+    if (!res.ok) throw new ApiError(res.status, body?.error ?? `Upload failed (${res.status})`, {});
+    return body as { avatarUrl: string };
+  },
+  removeAvatar: () => del("/members/me/avatar"),
   review: (memberId: string, skill: string, level: string) => post<unknown>(`/members/${memberId}/reviews`, { skill, level }),
 
   // wallet

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import { API_URL } from "@/lib/api";
 import { STAGES } from "@/lib/format";
 import type { Stage } from "@/lib/types";
 
@@ -9,26 +10,36 @@ export function Logo({ dark, href = "/" }: { dark?: boolean; href?: string }) {
   return (
     <Link
       href={href}
-      className={`inline-flex items-center gap-2 text-lg font-bold tracking-tight ${dark ? "text-white" : "text-ink"}`}
+      className={`inline-flex items-center text-lg font-bold tracking-tight ${dark ? "text-white" : "text-ink"}`}
     >
-      <span className="size-2.5 rounded-[3px] bg-lime" aria-hidden />
       stakeforall
     </Link>
   );
 }
 
+/** Full URL of a member picture from the API's avatarUrl path. */
+export const avatarSrc = (path: string | null | undefined) => (path ? `${API_URL}${path}` : null);
+
 export function Avatar({
   initials,
+  src,
   size = "md",
   dark,
   title,
 }: {
   initials: string;
-  size?: "sm" | "md" | "lg";
+  /** The member's avatarUrl from the API; initials show when there is none. */
+  src?: string | null;
+  size?: "sm" | "md" | "lg" | "xl";
   dark?: boolean;
   title?: string;
 }) {
-  const sizes = { sm: "size-7 text-[10px]", md: "size-9 text-xs", lg: "size-12 text-base" };
+  const sizes = { sm: "size-7 text-[10px]", md: "size-9 text-xs", lg: "size-12 text-base", xl: "size-24 text-2xl" };
+  const url = avatarSrc(src);
+  if (url) {
+    // eslint-disable-next-line @next/next/no-img-element -- served by our API with the session cookie
+    return <img src={url} alt={title ?? ""} title={title} className={`shrink-0 rounded-full object-cover ${sizes[size]}`} />;
+  }
   return (
     <span
       title={title}

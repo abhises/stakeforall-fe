@@ -2,9 +2,9 @@ import type { SkillLevel, Stage } from "./types";
 
 export const SKILL_LEVELS: Record<SkillLevel, { label: string; multiplier: number }> = {
   starter: { label: "Starter", multiplier: 1.0 },
-  skilled: { label: "Skilled", multiplier: 1.25 },
-  senior: { label: "Senior", multiplier: 1.5 },
-  expert: { label: "Expert", multiplier: 2.0 },
+  skilled: { label: "Skilled", multiplier: 1.0 },
+  senior: { label: "Senior", multiplier: 1.0 },
+  expert: { label: "Expert", multiplier: 1.0 },
 };
 
 /** Same split as the API's rules (stakeforall-be/src/config/rules.ts). */
@@ -13,13 +13,13 @@ export const SPLIT = { team: 0.4, allMembers: 0.3, growth: 0.3 };
 /** The skills offered on the join form and in pitches (mirrors the API's list). */
 export const ALL_SKILLS = [
   "Development", "Frontend development", "Backend development", "Mobile development", "DevOps & cloud",
-  "QA & testing", "AI & machine learning", "Data engineering", "Data & analytics", "Design", "UI design",
+  "QA & testing", "AI & machine learning", "Data engineering", "Data & analytics",
   "UX research", "Brand & identity", "Video & motion", "Photography", "Marketing", "Performance marketing",
   "SEO", "Social media", "Email marketing", "Community building", "Sales", "Business development",
   "Customer support", "Writing", "Copywriting", "Content creation", "Translation & localization", "Finance",
   "Accounting", "Fundraising", "Legal", "Product management", "Project management", "Operations", "HR & recruiting",
 ];
-export const MAIN_SKILLS = ["Development", "Design", "Marketing", "Sales", "Writing", "Finance"];
+export const MAIN_SKILLS = ["Development", "Marketing", "Sales", "Writing", "Finance"];
 
 export const STAGES: Record<Stage, { label: string; tone: string; dot: string }> = {
   sprint: { label: "Sprint", tone: "bg-lime-soft text-ink", dot: "bg-lime-deep" },

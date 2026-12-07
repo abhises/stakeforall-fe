@@ -19,6 +19,12 @@ export interface MemberCard {
   name: string;
   initials: string;
   headline: string;
+  bio: string;
+  funTitle: string;
+  linkedinUrl: string;
+  showOnAbout: boolean;
+  /** API path of the profile picture, or null. Use avatarSrc() to get a URL. */
+  avatarUrl: string | null;
   role: Role;
   roleLabel: string;
   leadOn: string[];
@@ -69,7 +75,16 @@ export interface ProjectDetail {
   budgetCents: number;
   lastMonthProfitCents: number;
   health: { score: number; label: string };
-  tasks: { id: string; title: string; status: TaskStatus; owner: { id: string; name: string } | null }[];
+  tasks: {
+    id: string;
+    title: string;
+    status: TaskStatus;
+    owner: { id: string; name: string } | null;
+    reporter: { id: string; name: string } | null;
+    estimateHours: number | null;
+    createdAt: string;
+  }[];
+  workLog: { id: string; memberId: string; memberName: string; date: string; hours: number; note: string; pending: boolean }[];
   tasksDone: number;
   tasksLocked: boolean;
   hoursWorked: number;
@@ -78,6 +93,7 @@ export interface ProjectDetail {
     memberId: string;
     name: string;
     initials: string;
+    avatarUrl: string | null;
     skill: string;
     isLead: boolean;
     weeklyHours: number;

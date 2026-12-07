@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useT } from "@/i18n/client";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { API_URL } from "@/lib/api";
 import { STAGES } from "@/lib/format";
@@ -140,22 +141,24 @@ export function Spinner({ size = "md", dark }: { size?: "sm" | "md" | "lg"; dark
 }
 
 /** Shown while a page or section loads its data. */
-export function Loading({ label = "Loading…", fullPage }: { label?: string; fullPage?: boolean }) {
+export function Loading({ label, fullPage }: { label?: string; fullPage?: boolean }) {
+  const t = useT();
   return (
     <div role="status" aria-live="polite" className={`flex flex-col items-center justify-center gap-3 ${fullPage ? "min-h-[60vh]" : "py-12"}`}>
       <Spinner size={fullPage ? "lg" : "md"} />
-      <span className="font-mono text-[11px] uppercase tracking-wider text-muted">{label}</span>
+      <span className="font-mono text-[11px] uppercase tracking-wider text-muted">{label ?? t("Loading…")}</span>
     </div>
   );
 }
 
 export function ErrorBox({ error, onRetry }: { error: string; onRetry?: () => void }) {
+  const t = useT();
   return (
     <div role="alert" className="rounded-xl bg-alert px-4 py-3 text-sm text-alert-ink">
       {error}
       {onRetry && (
         <button onClick={onRetry} className="ml-3 font-semibold underline">
-          Try again
+          {t("Try again")}
         </button>
       )}
     </div>
@@ -238,15 +241,16 @@ export function Field({ label, children, hint, error }: { label: string; childre
 /** Password field with an eye button that shows or hides what was typed. */
 export function PasswordInput({ className = "", ...props }: Omit<ComponentProps<"input">, "type">) {
   const [shown, setShown] = useState(false);
+  const t = useT();
   return (
     <div className="relative">
       <input {...props} type={shown ? "text" : "password"} className={`input pr-11 ${className}`} />
       <button
         type="button"
         onClick={() => setShown((s) => !s)}
-        aria-label={shown ? "Hide password" : "Show password"}
+        aria-label={shown ? t("Hide password") : t("Show password")}
         aria-pressed={shown}
-        title={shown ? "Hide password" : "Show password"}
+        title={shown ? t("Hide password") : t("Show password")}
         className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-r-xl text-muted hover:text-ink focus-visible:text-ink focus-visible:outline-none"
       >
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>

@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/extract-texts.mjs && next dev",
+    "build": "node scripts/extract-texts.mjs && next build",
+    "texts": "node scripts/extract-texts.mjs --check",
     "start": "next start",
     "lint": "eslint"
   },

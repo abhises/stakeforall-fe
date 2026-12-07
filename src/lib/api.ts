@@ -1,5 +1,7 @@
 import type {
-  AdminBlog,
+  AdminBlogMeta,
+  AdminBlogPost,
+  AdminBlogRow,
   BlogCard,
   BlogPostFull,
   BlogPostInput,
@@ -265,14 +267,22 @@ export const api = {
 
   // public startup page & investor room (no login)
   publicStartups: () => request<PublicProjectCard[]>("/public/startups"),
-  blog: () => request<{ categories: string[]; posts: BlogCard[] }>("/public/blog"),
-  blogPost: (slug: string) => request<BlogPostFull>(`/public/blog/${encodeURIComponent(slug)}`),
+  blog: (lang: string) => request<{ categories: string[]; posts: BlogCard[] }>(`/public/blog${qs({ lang })}`),
+  blogPost: (slug: string, lang: string) => request<BlogPostFull>(`/public/blog/${encodeURIComponent(slug)}${qs({ lang })}`),
   subscribe: (email: string) => post<void>("/public/blog/subscribe", { email }),
   investorInterest: (data: { name: string; email: string; amount?: number; startup: string; message: string }) =>
     post<{ ok: true }>("/public/investor-interest", data),
-  adminBlog: () => request<AdminBlog>("/admin/blog"),
+  adminBlogMeta: () => request<AdminBlogMeta>("/admin/blog/meta"),
+  adminBlogPosts: (params: { page: number; pageSize: number; q: string; status: string; category: string }) =>
+    request<{ items: AdminBlogRow[]; total: number; page: number; pageSize: number }>(
+      `/admin/blog${qs({ ...params, page: String(params.page), pageSize: String(params.pageSize) })}`,
+    ),
+  adminBlogPost: (id: string) => request<AdminBlogPost>(`/admin/blog/${id}`),
   saveBlogPost: (id: string | null, data: BlogPostInput) =>
-    id ? request<{ id: string }>(`/admin/blog/${id}`, { method: "PUT", body: JSON.stringify(data) }) : post<{ id: string }>("/admin/blog", data),
+    id ? request<AdminBlogPost>(`/admin/blog/${id}`, { method: "PUT", body: JSON.stringify(data) }) : post<AdminBlogPost>("/admin/blog", data),
+  siteTexts: () => request<{ data: Record<string, Record<string, string>> }>("/admin/texts"),
+  saveSiteTexts: (changes: { key: string; locale: string; text: string | null }[]) =>
+    request<{ data: Record<string, Record<string, string>> }>("/admin/texts", { method: "PUT", body: JSON.stringify({ changes }) }),
   deleteBlogPost: (id: string) => del(`/admin/blog/${id}`),
   publicStartup: (slug: string) => request<PublicStartup>(`/public/startups/${slug}`),
   applyForRole: (slug: string, data: { roleId: string; name: string; email: string; note: string }) =>

@@ -2,6 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { ErrorBox } from "@/components/ui";
+import { useT } from "@/i18n/client";
+import { dateFormat, msg, type Locale } from "@/i18n/config";
 import { api } from "@/lib/api";
 
 export const COVER_BG: Record<string, string> = {
@@ -13,40 +15,14 @@ export const COVER_BG: Record<string, string> = {
   gray: "bg-[#eceef1]",
 };
 
-export const postDate = (iso: string | null) =>
-  iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : "Draft";
+/** Blog categories (the API's BLOG_CATEGORIES), marked so they can be translated. */
+export const CATEGORY_LABELS = [msg("Sprints"), msg("How it works"), msg("Member stories"), msg("AI & tools")];
 
-/** Post text: blank lines split blocks, "## " is a heading, lines starting "- " are a list. Rendered as text, never HTML. */
-export function PostBody({ body }: { body: string }) {
-  const blocks = body.replace(/\r\n/g, "\n").split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
-  return (
-    <div className="space-y-5 text-[17px] leading-relaxed text-ink/85">
-      {blocks.map((b, i) => {
-        if (b.startsWith("## ")) return <h2 key={i} className="pt-4 text-2xl font-bold text-ink">{b.slice(3)}</h2>;
-        const lines = b.split("\n");
-        if (lines.every((l) => l.trim().startsWith("- ")))
-          return (
-            <ul key={i} className="list-disc space-y-1.5 pl-6">
-              {lines.map((l, j) => <li key={j}>{l.trim().slice(2)}</li>)}
-            </ul>
-          );
-        return (
-          <p key={i}>
-            {lines.map((l, j) => (
-              <span key={j}>
-                {j > 0 && <br />}
-                {l}
-              </span>
-            ))}
-          </p>
-        );
-      })}
-    </div>
-  );
-}
+export const postDate = (iso: string | null, locale: Locale = "en") => (iso ? dateFormat(locale, iso) : "Draft");
 
 /** "One email when a sprint ends." */
 export function SubscribeBand() {
+  const t = useT();
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,17 +45,17 @@ export function SubscribeBand() {
     <section className="bg-lime">
       <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center">
         <div>
-          <h2 className="text-3xl font-bold sm:text-5xl">One email when a sprint ends.</h2>
-          <p className="mt-3 text-ink/80">What we tried, what we learned, what&apos;s next. No spam.</p>
+          <h2 className="text-3xl font-bold sm:text-5xl">{t("One email when a sprint ends.")}</h2>
+          <p className="mt-3 text-ink/80">{t("What we tried, what we learned, what's next. No spam.")}</p>
         </div>
         {done ? (
-          <p className="rounded-2xl bg-white/60 p-5 font-semibold">Thanks! You&apos;ll hear from us when the next sprint ends.</p>
+          <p className="rounded-2xl bg-white/60 p-5 font-semibold">{t("Thanks! You'll hear from us when the next sprint ends.")}</p>
         ) : (
           <form onSubmit={submit} className="w-full">
-            <label htmlFor="subscribe-email" className="label">Email</label>
+            <label htmlFor="subscribe-email" className="label">{t("Email")}</label>
             <div className="flex gap-2">
               <input id="subscribe-email" name="email" type="email" required maxLength={200} autoComplete="email" className="input py-3" />
-              <button disabled={busy} className="btn-dark shrink-0 px-5">{busy ? "…" : "Subscribe"}</button>
+              <button disabled={busy} className="btn-dark shrink-0 px-5">{busy ? "…" : t("Subscribe")}</button>
             </div>
             {error && <div className="mt-3"><ErrorBox error={error} /></div>}
           </form>

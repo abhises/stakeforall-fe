@@ -1,27 +1,34 @@
+"use client";
+
 import Link from "next/link";
 import { Logo } from "@/components/ui";
+import { useT } from "@/i18n/client";
+import { msg } from "@/i18n/config";
+import { LanguageSwitch } from "./LanguageSwitch";
 
 const LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/our-projects", label: "Our projects" },
-  { href: "/investors", label: "Investors" },
-  { href: "/blog", label: "Blog" },
-  { href: "/about", label: "About us" },
-  { href: "/login", label: "Member login" },
+  { href: "/", label: msg("Home") },
+  { href: "/our-projects", label: msg("Our projects") },
+  { href: "/investors", label: msg("Investors") },
+  { href: "/blog", label: msg("Blog") },
+  { href: "/about", label: msg("About us") },
+  { href: "/login", label: msg("Member login") },
 ];
 
 /** The black footer of the public website. */
 export function SiteFooter() {
+  const t = useT();
   return (
     <footer className="bg-ink text-white/60">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-8 text-sm sm:px-6">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Logo dark />
-          <span>stakeforall.com · Helsinki region · Europe</span>
+          <span>{t("stakeforall.com · Helsinki region · Europe")}</span>
+          <LanguageSwitch />
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-2">
           {LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="underline-offset-4 hover:text-white hover:underline">{l.label}</Link>
+            <Link key={l.href} href={l.href} className="underline-offset-4 hover:text-white hover:underline">{t(l.label)}</Link>
           ))}
         </div>
       </div>

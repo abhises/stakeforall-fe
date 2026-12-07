@@ -1,0 +1,1618 @@
+{
+ "sections": [
+  {
+   "id": "header-footer",
+   "label": "Header & footer",
+   "path": "/",
+   "texts": [
+    {
+     "key": "a8m26iy9ol",
+     "en": "Stakeforall – Profit from every startup you help build"
+    },
+    {
+     "key": "1avj9k91k54",
+     "en": "A startup cooperative. Bring your skills, build startups with a team, and get paid out from every project on the platform."
+    },
+    {
+     "key": "zeyjjvfzdc",
+     "en": "Home"
+    },
+    {
+     "key": "1xshx0s60gp",
+     "en": "Our projects"
+    },
+    {
+     "key": "1z1f2d93k5o",
+     "en": "Investors"
+    },
+    {
+     "key": "1vpohsrxvqg",
+     "en": "Blog"
+    },
+    {
+     "key": "2asykd4ppp8",
+     "en": "About us"
+    },
+    {
+     "key": "26u9talbll3",
+     "en": "Member login"
+    },
+    {
+     "key": "yvmudu15ft",
+     "en": "stakeforall.com · Helsinki region · Europe"
+    },
+    {
+     "key": "visyw5i5pw",
+     "en": "How it works"
+    },
+    {
+     "key": "9yb7v40pyt",
+     "en": "Log in"
+    },
+    {
+     "key": "1po0pzswkmy",
+     "en": "Join"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "label": "Home",
+   "path": "/",
+   "texts": [
+    {
+     "key": "1l4xaeoediu",
+     "en": "Pitch"
+    },
+    {
+     "key": "8jvknyzgpi",
+     "en": "5–8 people"
+    },
+    {
+     "key": "1uwjh165vxp",
+     "en": "Anyone can pitch an idea. Once 5 people with at least 2 different skills say they're in, it becomes a project."
+    },
+    {
+     "key": "h72mvwse7x",
+     "en": "Sprint"
+    },
+    {
+     "key": "27ydqprfjbm",
+     "en": "6 months"
+    },
+    {
+     "key": "2der1bmr4b2",
+     "en": "The team works toward one clear milestone, like the first paying customer or 1,000 signups."
+    },
+    {
+     "key": "1eh5q1d3hub",
+     "en": "Continue or stop"
+    },
+    {
+     "key": "22qxalkg5b0",
+     "en": "Vote"
+    },
+    {
+     "key": "rn336akc2j",
+     "en": "Hit the milestone and the startup continues. Miss it and the team votes. Stopping early is a win too."
+    },
+    {
+     "key": "zlbp1fm8cr",
+     "en": "Own company"
+    },
+    {
+     "key": "7zi59vw4i3",
+     "en": "Spin-out"
+    },
+    {
+     "key": "1a74a1yxo1u",
+     "en": "Startups that work become their own company. Profit keeps flowing back to the team and every member."
+    },
+    {
+     "key": "1qxz4ytnb4l",
+     "en": "Development"
+    },
+    {
+     "key": "lcv745iu4k",
+     "en": "Marketing"
+    },
+    {
+     "key": "8y3smk8ime",
+     "en": "Sales"
+    },
+    {
+     "key": "1vbg5cotadm",
+     "en": "Writing"
+    },
+    {
+     "key": "6k0y50c09r",
+     "en": "Finance"
+    },
+    {
+     "key": "1j3uhkk8gtd",
+     "en": "SEO"
+    },
+    {
+     "key": "nychojk3ng",
+     "en": "Copywriting"
+    },
+    {
+     "key": "1l88gv4mdqk",
+     "en": "UX research"
+    },
+    {
+     "key": "dzqhau3oug",
+     "en": "Data & analytics"
+    },
+    {
+     "key": "kzj71rk3ub",
+     "en": "Legal"
+    },
+    {
+     "key": "1odwg3mjpqs",
+     "en": "Product management"
+    },
+    {
+     "key": "1gxrhwszmsb",
+     "en": "Video & motion"
+    },
+    {
+     "key": "lyob1c47l8",
+     "en": "Customer support"
+    },
+    {
+     "key": "1juzhg8qrr1",
+     "en": "Do I get paid?"
+    },
+    {
+     "key": "169jaml1xbw",
+     "en": "No salary or contract upfront. You earn points for every hour you put in, and those points become a share of the profit from every startup on the platform. Once profits reach a set threshold, you get paid as a contractor. When a startup grows into a fully fledged company, contract discussions will start."
+    },
+    {
+     "key": "1742l992de5",
+     "en": "How much time does it take?"
+    },
+    {
+     "key": "14buazfa4ac",
+     "en": "We ask for at least 5 hours a week per startup, on up to 4 startups at a time. You join as a member, not an employee: there's no contract and no contractual obligations. You simply choose the startups you want to contribute to."
+    },
+    {
+     "key": "2466rwnwtv3",
+     "en": "What if I leave?"
+    },
+    {
+     "key": "260sg30zs75",
+     "en": "Leave a startup, or the cooperative, whenever you like. You keep the points you earned, and the profit share that comes with them."
+    },
+    {
+     "key": "az4n7k6p44",
+     "en": "How is profit shared?"
+    },
+    {
+     "key": "7q5c03n4a5",
+     "en": "40% goes to the team that built the startup, by points earned on it. 30% goes to all members, by lifetime points. 30% funds growth and new startups."
+    },
+    {
+     "key": "26md23ki3dp",
+     "en": "A startup cooperative"
+    },
+    {
+     "key": "4s1t5degli",
+     "en": "Profit from every startup you help build."
+    },
+    {
+     "key": "1slcs6j5h9b",
+     "en": "Bring your skills for a few hours a week. Build startups with a team. Share the profit from all of them, not just your own."
+    },
+    {
+     "key": "1jsxlu3ay7y",
+     "en": "Join Stakeforall"
+    },
+    {
+     "key": "kkck0ryml3",
+     "en": "a week per startup"
+    },
+    {
+     "key": "lbynthniuw",
+     "en": "to test potential"
+    },
+    {
+     "key": "r1n5j2cr5q",
+     "en": "of profit to members"
+    },
+    {
+     "key": "24iv6bockma",
+     "en": "Example member · your portfolio"
+    },
+    {
+     "key": "195x3bohgkg",
+     "en": "lifetime points"
+    },
+    {
+     "key": "1l6kmhuqa0r",
+     "en": "{p} pts"
+    },
+    {
+     "key": "1v7ghoqhpsp",
+     "en": "+ 3 more startups you share in through the member pool"
+    },
+    {
+     "key": "13zbtdt89mz",
+     "en": "Try fast. Fail cheap. Grow together."
+    },
+    {
+     "key": "1wv0mtxyh73",
+     "en": "So we don't bet everything on one startup. We run many experiments and keep the startups that work."
+    },
+    {
+     "key": "2cn0rg9s9y0",
+     "en": "The problem"
+    },
+    {
+     "key": "14i98jnaj32",
+     "en": "Talent sits idle. Good ideas die alone."
+    },
+    {
+     "key": "1cdli0mtmx0",
+     "en": "Skills go to waste"
+    },
+    {
+     "key": "10ph7m2fa1r",
+     "en": "Plenty of people have a few hours a week and real skills, but no team to build with."
+    },
+    {
+     "key": "k88qqou5nf",
+     "en": "One bet, all in"
+    },
+    {
+     "key": "c5s2knznij",
+     "en": "Founders put years into a single idea. If it fails, they walk away with nothing."
+    },
+    {
+     "key": "t62ybtopuz",
+     "en": "No team, no launch"
+    },
+    {
+     "key": "9dgmjkqts7",
+     "en": "Good ideas stall because nobody can cover coding, sales, marketing, support and operations alone."
+    },
+    {
+     "key": "1qww7ep1y0f",
+     "en": "Even with venture funding, around"
+    },
+    {
+     "key": "116d2j7r96l",
+     "en": "75% of startups"
+    },
+    {
+     "key": "1s6wzs62yun",
+     "en": "never return their investors’ money."
+    },
+    {
+     "key": "239wih46t24",
+     "en": "Shikhar Ghosh, Harvard Business School"
+    },
+    {
+     "key": "1cspvhuyhcb",
+     "en": "The idea"
+    },
+    {
+     "key": "12idv49uj36",
+     "en": "Don't bet on one startup. Profit from all of them."
+    },
+    {
+     "key": "1tnt95gsk6s",
+     "en": "Solo founder"
+    },
+    {
+     "key": "nou0598wme",
+     "en": "1 bet"
+    },
+    {
+     "key": "dxruuo0ib8",
+     "en": "All your time, money and luck rides on a single idea."
+    },
+    {
+     "key": "1gnxc0zhsa0",
+     "en": "Stakeforall member"
+    },
+    {
+     "key": "3jseaqlxe6",
+     "en": "Every bet"
+    },
+    {
+     "key": "1lr6jmbve69",
+     "en": "You work on a few startups and share in the profit of every one on the platform."
+    },
+    {
+     "key": "19un2s5j940",
+     "en": "From pitch to company in four stages"
+    },
+    {
+     "key": "1vkmlgrauqf",
+     "en": "Who joins"
+    },
+    {
+     "key": "1z3xsor380e",
+     "en": "Everyone has a skill."
+    },
+    {
+     "key": "t1a8su9t96",
+     "en": "Skills matter, but drive matters as well. We're looking for people who get things done and want to grow."
+    },
+    {
+     "key": "10y8z0u86eb",
+     "en": "minimum per week, per startup"
+    },
+    {
+     "key": "2eny62v7t5q",
+     "en": "startups at most at the same time"
+    },
+    {
+     "key": "i24aio340y",
+     "en": "salary at the start. You earn points instead."
+    },
+    {
+     "key": "1jqz5jnhut6",
+     "en": "Point system"
+    },
+    {
+     "key": "zo2bn5kg9m",
+     "en": "Every hour counts. Fairly."
+    },
+    {
+     "key": "1bgxdg13432",
+     "en": "Points"
+    },
+    {
+     "key": "2df81r85txd",
+     "en": "what you earn"
+    },
+    {
+     "key": "xibrexj61f",
+     "en": "Hours"
+    },
+    {
+     "key": "137efod89ok",
+     "en": "logged and approved"
+    },
+    {
+     "key": "1jxlfkt0pz1",
+     "en": "Leave anytime and keep your points. They keep earning you a share of profit from every startup on the platform."
+    },
+    {
+     "key": "2a0ufq2648m",
+     "en": "Every hour of every human being is"
+    },
+    {
+     "key": "dk44ffebu7",
+     "en": "the same."
+    },
+    {
+     "key": "21nsoqe5bgm",
+     "en": "How profit is shared"
+    },
+    {
+     "key": "17445oh18s7",
+     "en": "40% to the team. 30% to everyone. 30% to growth."
+    },
+    {
+     "key": "3zp8vaxs81",
+     "en": "Already have a startup?"
+    },
+    {
+     "key": "ga3wv057ub",
+     "en": "Short on time or people? Hand it over and still profit from it."
+    },
+    {
+     "key": "1tfw3f2z8vo",
+     "en": "Bring your startup"
+    },
+    {
+     "key": "2dkinyqq296",
+     "en": "FAQ"
+    },
+    {
+     "key": "joag97z3cj",
+     "en": "Straight answers."
+    },
+    {
+     "key": "1eiz43ym065",
+     "en": "Skills in. Profit out."
+    },
+    {
+     "key": "236acoxlk1s",
+     "en": "Tell us what you're good at. An admin reviews every application and sends you a login."
+    },
+    {
+     "key": "23q0ju2cowi",
+     "en": "Thanks, {name}."
+    },
+    {
+     "key": "1gectj4jrrc",
+     "en": "Thanks."
+    },
+    {
+     "key": "j3ezflmcw3",
+     "en": "We got your application. An admin will look at it and email you a login within a few days."
+    },
+    {
+     "key": "276v7pc5pto",
+     "en": "Join as a member"
+    },
+    {
+     "key": "v2pqxg1ywh",
+     "en": "Bring my startup"
+    },
+    {
+     "key": "1lu0hry8mji",
+     "en": "Name"
+    },
+    {
+     "key": "27w7c7ziekl",
+     "en": "Your name"
+    },
+    {
+     "key": "lbix1neom1",
+     "en": "Email"
+    },
+    {
+     "key": "18aqn14ym0h",
+     "en": "you@example.com"
+    },
+    {
+     "key": "ogro2g4qjs",
+     "en": "Your skills"
+    },
+    {
+     "key": "1glmn2m7fzo",
+     "en": "Skills your startup needs"
+    },
+    {
+     "key": "1zh6m5iuavt",
+     "en": "Fewer skills"
+    },
+    {
+     "key": "2224qlmx23p",
+     "en": "More skills"
+    },
+    {
+     "key": "wbh25nmsd5",
+     "en": "Any comments (optional)"
+    },
+    {
+     "key": "lhat2l0ka0",
+     "en": "Your startup: what it does and where it's stuck"
+    },
+    {
+     "key": "ufw35n7hpm",
+     "en": "Website or demo link (optional)"
+    },
+    {
+     "key": "gmo2ppfcvq",
+     "en": "yourstartup.com"
+    },
+    {
+     "key": "19hojri8dq3",
+     "en": "Sending…"
+    },
+    {
+     "key": "69dfxxlrqy",
+     "en": "To the team"
+    },
+    {
+     "key": "1qif9fc7sr1",
+     "en": "Team"
+    },
+    {
+     "key": "2f6mc2ht7ww",
+     "en": "by points earned on that startup"
+    },
+    {
+     "key": "10vqsyzbcdk",
+     "en": "To all members"
+    },
+    {
+     "key": "v670x48ter",
+     "en": "All members"
+    },
+    {
+     "key": "153ii5nn0pq",
+     "en": "by lifetime points on the platform"
+    },
+    {
+     "key": "1yfxu9b4yml",
+     "en": "To growth"
+    },
+    {
+     "key": "1o11s769ywi",
+     "en": "Growth"
+    },
+    {
+     "key": "1nrj9oyb0k0",
+     "en": "budgets for new startups"
+    },
+    {
+     "key": "x2fk6v96qz",
+     "en": "40% team, 30% all members, 30% growth"
+    },
+    {
+     "key": "134ljt777zr",
+     "en": "Profit calculator"
+    },
+    {
+     "key": "lmx0khivic",
+     "en": "Monthly revenue"
+    },
+    {
+     "key": "1ru60fur4mh",
+     "en": "Monthly costs"
+    },
+    {
+     "key": "1wps4mfw68b",
+     "en": "Profit"
+    }
+   ]
+  },
+  {
+   "id": "about",
+   "label": "About us",
+   "path": "/about",
+   "texts": [
+    {
+     "key": "165xwqk7mw5",
+     "en": "Nobody should build a startup alone. Meet the people behind Stakeforall."
+    },
+    {
+     "key": "25iikxxb18p",
+     "en": "Learning never stops"
+    },
+    {
+     "key": "13u2ey3sre7",
+     "en": "New tools come out every month. Courses teach you the theory, but you only really learn by building something real with other people."
+    },
+    {
+     "key": "1rxzgdo9j5a",
+     "en": "Job searching is hard"
+    },
+    {
+     "key": "aimgirzzfl",
+     "en": "Applying for jobs can take months. Meanwhile your skills get rusty and there is a gap on your CV. Here you keep working on real products and have something to show."
+    },
+    {
+     "key": "17s7xdsv0vk",
+     "en": "Building alone is lonely"
+    },
+    {
+     "key": "29wh8yjy7l3",
+     "en": "Most founders start alone and do everything themselves. Without a team you lose speed, motivation and the people who tell you the truth."
+    },
+    {
+     "key": "fdcj5b3j0a",
+     "en": "Most startups fail"
+    },
+    {
+     "key": "nza7op3h8p",
+     "en": "Even with venture funding, around 75% of startups never return their investors’ money. Betting everything on one idea is a big risk."
+    },
+    {
+     "key": "2fxozdav72q",
+     "en": "Side projects die quietly"
+    },
+    {
+     "key": "18t603z3vqu",
+     "en": "Without deadlines or teammates, side projects get pushed to “next weekend” until they’re forgotten. A team keeps the work moving."
+    },
+    {
+     "key": "evnk764nkk",
+     "en": "Experience is locked behind experience"
+    },
+    {
+     "key": "1ua0pl1fkqx",
+     "en": "Juniors need experience to get hired, and they need to be hired to get experience. Real startup work breaks that loop."
+    },
+    {
+     "key": "30g4bi2k52",
+     "en": "Your network is too small"
+    },
+    {
+     "key": "23siaduyzia",
+     "en": "Most people only know people in their own field. A developer rarely meets a growth marketer, and a marketer rarely meets a salesperson. Startups need all of them."
+    },
+    {
+     "key": "okziahfz9m",
+     "en": "Freelancing doesn’t build anything lasting"
+    },
+    {
+     "key": "2etu9bv7i45",
+     "en": "You get paid per project, and then the project ends. You never share in the value you helped create."
+    },
+    {
+     "key": "m14peh8kfc",
+     "en": "Nobody should build a startup alone."
+    },
+    {
+     "key": "yzd3pb4q98",
+     "en": "We're people who like to learn, build and try things. Some of us are between jobs, some work full time, some just want to keep their skills sharp. Together we test many startup ideas, so no one has to bet everything on one."
+    },
+    {
+     "key": "clb9o1xq2m",
+     "en": "Why we started"
+    },
+    {
+     "key": "1e9as7trnro",
+     "en": "Problems we all know too well."
+    },
+    {
+     "key": "r3caobk2oe",
+     "en": "What changed"
+    },
+    {
+     "key": "vulhng7n44",
+     "en": "AI made small teams fast."
+    },
+    {
+     "key": "bs7ro2qlzg",
+     "en": "A prototype that took months now takes days. A landing page takes an afternoon. With AI, a small team can test an idea in weeks, and every member learns the tools that employers ask for today."
+    },
+    {
+     "key": "2bpxvod2vjt",
+     "en": "Our fallback"
+    },
+    {
+     "key": "1x6k2ut83yh",
+     "en": "When a startup fails, you don't start from zero."
+    },
+    {
+     "key": "1sl4vum8hgp",
+     "en": "Most startups fail. That's normal. Here, a stopped project still leaves you with new skills, real work for your portfolio, a team that knows you, and your points. You keep profiting from the startups that do work, and you can join a new project any time."
+    },
+    {
+     "key": "2cykdse3erz",
+     "en": "Try fast. Fail cheap."
+    },
+    {
+     "key": "20mha2iw9h5",
+     "en": "Grow together."
+    },
+    {
+     "key": "262ait7giaf",
+     "en": "The team"
+    },
+    {
+     "key": "239vtd0xl3c",
+     "en": "1 member"
+    },
+    {
+     "key": "gbud1lb1zw",
+     "en": "{n} members"
+    },
+    {
+     "key": "232k2gbb1kx",
+     "en": "The people behind the startups."
+    },
+    {
+     "key": "1nwt0yl64q7",
+     "en": "Official titles are boring, so everyone picked their own."
+    },
+    {
+     "key": "zbmrbxwt4j",
+     "en": "Future legend"
+    },
+    {
+     "key": "vu7dglr796",
+     "en": "You?"
+    },
+    {
+     "key": "1gyvdh0aapy",
+     "en": "Bring a skill and a few hours a week. Pick your own title."
+    },
+    {
+     "key": "109h8mj8b7z",
+     "en": "Join us"
+    },
+    {
+     "key": "9w3ytoqqrg",
+     "en": "Couldn't load the team right now."
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "label": "Our projects",
+   "path": "/our-projects",
+   "texts": [
+    {
+     "key": "1p0xji0ppon",
+     "en": "The startups Stakeforall members are building right now. Follow along, join a team, or back one as an investor."
+    },
+    {
+     "key": "1h2ukd1l6gq",
+     "en": "Got an idea for the next one?"
+    },
+    {
+     "key": "y2tx81pn4v",
+     "en": "Join and pitch it to all members. The best ideas get a team and a sprint."
+    },
+    {
+     "key": "1lsyvpsroer",
+     "en": "Join and pitch"
+    },
+    {
+     "key": "2bqqk8sqxw5",
+     "en": "Invest in a project"
+    },
+    {
+     "key": "2bwsdl9him1",
+     "en": "All"
+    },
+    {
+     "key": "fvin5sejms",
+     "en": "In sprint"
+    },
+    {
+     "key": "1quidwq1q4y",
+     "en": "Up for vote"
+    },
+    {
+     "key": "knbk2vg0ay",
+     "en": "Live projects"
+    },
+    {
+     "key": "3269tr9n30",
+     "en": "People on teams"
+    },
+    {
+     "key": "ja6i378n0i",
+     "en": "Open roles"
+    },
+    {
+     "key": "grw57fhv3d",
+     "en": "What we're building right now."
+    },
+    {
+     "key": "n0hyoqhbtb",
+     "en": "Every project starts as a pitch, gets a small team and one 6-month sprint to prove itself. Follow along, join a team, or back one as an investor."
+    },
+    {
+     "key": "2ctf801376z",
+     "en": "Filter projects"
+    },
+    {
+     "key": "jvdict1jaz",
+     "en": "The first teams are forming now."
+    },
+    {
+     "key": "16kkvgv6kbn",
+     "en": "No projects here right now."
+    },
+    {
+     "key": "1tbyy4bzgsp",
+     "en": "Projects show up here as soon as a pitch gets its team. Join to pitch one or to join a team."
+    },
+    {
+     "key": "1zouuhp1tqv",
+     "en": "Try another filter."
+    },
+    {
+     "key": "1gqadf0mjfb",
+     "en": "Team of {n}"
+    },
+    {
+     "key": "tjgkfgwu4p",
+     "en": "Milestone: {milestone}"
+    },
+    {
+     "key": "zp2j8kgtxg",
+     "en": "View project"
+    },
+    {
+     "key": "og5xhoonh4",
+     "en": "1 open role"
+    },
+    {
+     "key": "a2w0288tq1",
+     "en": "{n} open roles"
+    },
+    {
+     "key": "g1n01gco9v",
+     "en": "Milestone hit"
+    },
+    {
+     "key": "14yguwuxykc",
+     "en": "Stopped"
+    },
+    {
+     "key": "ouv2f4dn5k",
+     "en": "Sprint {n} · week {week} of {weeks}"
+    },
+    {
+     "key": "ywzg5fbm8d",
+     "en": "Sprint {n} ended · members vote"
+    },
+    {
+     "key": "1wywuqcvxyr",
+     "en": "Sprint {n} · milestone hit"
+    },
+    {
+     "key": "1p31loc72dr",
+     "en": "Runs as its own company"
+    }
+   ]
+  },
+  {
+   "id": "investors",
+   "label": "Investors",
+   "path": "/investors",
+   "texts": [
+    {
+     "key": "1vsfq67xc9c",
+     "en": "{n} pts"
+    },
+    {
+     "key": "4pbyz52ky4",
+     "en": "Example calculator"
+    },
+    {
+     "key": "1mdtvwkxpqv",
+     "en": "What could your points be worth?"
+    },
+    {
+     "key": "1xo2um5hjzi",
+     "en": "You invest"
+    },
+    {
+     "key": "1nsdx2iu9nb",
+     "en": "Team's points from hours"
+    },
+    {
+     "key": "25yaby8ygan",
+     "en": "Yearly profit of the startup"
+    },
+    {
+     "key": "12bbv5nyzgl",
+     "en": "Your points"
+    },
+    {
+     "key": "1py0oxz915a",
+     "en": "Your share of the team pool"
+    },
+    {
+     "key": "9n9mfj88bd",
+     "en": "Team pool (40% of profit)"
+    },
+    {
+     "key": "1gojdi06b25",
+     "en": "Your estimated yearly payout"
+    },
+    {
+     "key": "18rz1hcwdbm",
+     "en": "An example, not a promise. This shows the 40% project pool only. Like hours, your points also count in the 30% shared across all startups. Most startups make no profit, and you can lose what you invest."
+    },
+    {
+     "key": "1vwbbrllehv",
+     "en": "Back the teams, share the profit. Every euro you invest earns one point, just like an hour of work."
+    },
+    {
+     "key": "fbls2x45d6",
+     "en": "Pick a startup"
+    },
+    {
+     "key": "agbwczc5mg",
+     "en": "Browse the teams. Each one shows what it's building, its milestone and how far the sprint is."
+    },
+    {
+     "key": "bzoe4coyls",
+     "en": "Invest"
+    },
+    {
+     "key": "164ab3ypmd",
+     "en": "Tell us which team and how much you have in mind. Nothing is binding until you sign the investor agreement."
+    },
+    {
+     "key": "2cyp8yln1y9",
+     "en": "Earn points"
+    },
+    {
+     "key": "ohvdf4msyg",
+     "en": "€1 = 1 point in that startup. You can follow the team's progress in your investor account."
+    },
+    {
+     "key": "xc4ucl9b7q",
+     "en": "Get paid out"
+    },
+    {
+     "key": "1twj9bcdobd",
+     "en": "When the startup makes a profit, it is paid out by points. Your share grows with your input."
+    },
+    {
+     "key": "t691a7goz6",
+     "en": "What do I get for my money?"
+    },
+    {
+     "key": "1fufgbxpp7d",
+     "en": "Points: one point for every euro. Just like hours, they count in the startup you back (its 40% project share) and in every other startup on the platform (the 30% shared by all)."
+    },
+    {
+     "key": "2c1d77okct5",
+     "en": "When do I get paid?"
+    },
+    {
+     "key": "1xwdirqryuc",
+     "en": "Only when the startup makes a profit. Profit is revenue minus costs, and it is shared 40% to the project team and its investors, 30% to all members and 30% to growth."
+    },
+    {
+     "key": "2estxv01xwa",
+     "en": "Can I lose my money?"
+    },
+    {
+     "key": "2eplxrv85el",
+     "en": "Yes. Most startups fail, and if a project stops, there may be nothing to pay out. Only invest money you can afford to lose. However, just like hours, your investment goes into all projects: your points also count in the 30% of profit shared across every startup on the platform, so one failed project does not mean you get nothing."
+    },
+    {
+     "key": "1bezcjh0q9o",
+     "en": "Who can invest?"
+    },
+    {
+     "key": "1t1rbtocwco",
+     "en": "Anyone over 18 who signs the investor agreement. Members can invest too, on top of the points they earn with hours."
+    },
+    {
+     "key": "mr6vafko1k",
+     "en": "Is this final?"
+    },
+    {
+     "key": "ps0hv4k0fk",
+     "en": "No. The investor terms are still being worked out with legal advisers. Pledges are not binding until you sign the agreement."
+    },
+    {
+     "key": "2fkt55owhz5",
+     "en": "Back the teams. Share the profit."
+    },
+    {
+     "key": "vavdya8odn",
+     "en": "Members put in hours. Investors put in money. Both earn points the same way, and points decide how profit is paid out."
+    },
+    {
+     "key": "24tow8rnj9n",
+     "en": "See the teams"
+    },
+    {
+     "key": "b667zc05f2",
+     "en": "The rate"
+    },
+    {
+     "key": "2gmhv4nfd22",
+     "en": "1 pt"
+    },
+    {
+     "key": "992rhhshhn",
+     "en": "Every euro you invest earns one point in that startup, just like an hour of work earns a point for a member."
+    },
+    {
+     "key": "1jsauir2iu6",
+     "en": "Four steps from euro to payout."
+    },
+    {
+     "key": "19ni5vw0uik",
+     "en": "Investor FAQ"
+    },
+    {
+     "key": "v4ikg4bbh9",
+     "en": "Good to know before you invest."
+    },
+    {
+     "key": "2esba1b5odn",
+     "en": "Teams you can back"
+    },
+    {
+     "key": "dcgpji7kjc",
+     "en": "Startups building right now."
+    },
+    {
+     "key": "1whs68zj5do",
+     "en": "See all projects"
+    },
+    {
+     "key": "7v1a4ra658",
+     "en": "Leave your details below and we'll tell you when the first startups are ready for investors."
+    },
+    {
+     "key": "18hjvpnjs0p",
+     "en": "Working towards: {milestone}"
+    },
+    {
+     "key": "rng2vtv2jl",
+     "en": "Invest in {name}"
+    },
+    {
+     "key": "wecp6wcyer",
+     "en": "View"
+    },
+    {
+     "key": "q7ms2bti3l",
+     "en": "Interested in investing?"
+    },
+    {
+     "key": "1bkizgpq9cx",
+     "en": "Tell us which team and roughly how much. We'll reply by email with the details. Nothing is binding until you sign the investor agreement."
+    },
+    {
+     "key": "p1mm1zv04k",
+     "en": "Thanks, we got it."
+    },
+    {
+     "key": "16s45j9pkm7",
+     "en": "We'll get back to you by email soon."
+    },
+    {
+     "key": "263ec9awt88",
+     "en": "Startup"
+    },
+    {
+     "key": "1gycg7wcjnp",
+     "en": "Any / not sure yet"
+    },
+    {
+     "key": "nt84glu3cl",
+     "en": "Amount in mind (optional)"
+    },
+    {
+     "key": "1be7etk61yn",
+     "en": "€1,000"
+    },
+    {
+     "key": "mel1mqm82v",
+     "en": "Anything else? (optional)"
+    },
+    {
+     "key": "subxkmgqqw",
+     "en": "Send"
+    }
+   ]
+  },
+  {
+   "id": "blog",
+   "label": "Blog",
+   "path": "/blog",
+   "texts": [
+    {
+     "key": "wod31pu4e6",
+     "en": "All posts"
+    },
+    {
+     "key": "1ln3gb2qzvo",
+     "en": "{n} min read"
+    },
+    {
+     "key": "g30hc94hs4",
+     "en": "Filter posts"
+    },
+    {
+     "key": "1sjjs4f50pc",
+     "en": "No posts in this category yet."
+    },
+    {
+     "key": "22setma1u17",
+     "en": "The first posts are on their way."
+    },
+    {
+     "key": "1v1zoq5epuv",
+     "en": "Subscribe below to get one email when a sprint ends."
+    },
+    {
+     "key": "1oyv9hwd7yp",
+     "en": "Featured"
+    },
+    {
+     "key": "1tc71mv5oqv",
+     "en": "Read the post"
+    },
+    {
+     "key": "1851xrayw6m",
+     "en": "Read"
+    },
+    {
+     "key": "1zsc1g9syzq",
+     "en": "Notes from the build: what we learn while testing startups in 6-month sprints."
+    },
+    {
+     "key": "10c9zd9cdsa",
+     "en": "Notes from the build."
+    },
+    {
+     "key": "75lf6xfu6o",
+     "en": "What we learn while testing startups in 6-month sprints: what worked, what failed, and what we'd do differently."
+    },
+    {
+     "key": "n9u34ib5cd",
+     "en": "Sprints"
+    },
+    {
+     "key": "lyyza1b5py",
+     "en": "Member stories"
+    },
+    {
+     "key": "28b9r2lboz6",
+     "en": "AI & tools"
+    },
+    {
+     "key": "skwh96gdya",
+     "en": "One email when a sprint ends."
+    },
+    {
+     "key": "ti42ypag3u",
+     "en": "What we tried, what we learned, what's next. No spam."
+    },
+    {
+     "key": "18i5foo3w6c",
+     "en": "Thanks! You'll hear from us when the next sprint ends."
+    },
+    {
+     "key": "ap2ysrtngy",
+     "en": "Subscribe"
+    },
+    {
+     "key": "kaoivk2m4j",
+     "en": "On this page"
+    }
+   ]
+  },
+  {
+   "id": "startup",
+   "label": "Startup pages",
+   "path": null,
+   "texts": [
+    {
+     "key": "27fws5hbzqg",
+     "en": "Switch startup"
+    },
+    {
+     "key": "q4rwk5vcq6",
+     "en": "Public page"
+    },
+    {
+     "key": "shntg5pj6i",
+     "en": "{name} investor room"
+    },
+    {
+     "key": "2akegtj5o5e",
+     "en": "Numbers, cap table and documents for invited investors. Ask the team for the access code."
+    },
+    {
+     "key": "okygmowzuh",
+     "en": "Access code"
+    },
+    {
+     "key": "ypngyiylgi",
+     "en": "Opening…"
+    },
+    {
+     "key": "196p4f3drv2",
+     "en": "Open the room"
+    },
+    {
+     "key": "1tyanis5gmq",
+     "en": "Investor room"
+    },
+    {
+     "key": "1p1k1lsmde",
+     "en": "Lock the room"
+    },
+    {
+     "key": "758xbovi0w",
+     "en": "Profit last month"
+    },
+    {
+     "key": "196wicd60gv",
+     "en": "Budget left"
+    },
+    {
+     "key": "1nn4pv4msd8",
+     "en": "Hours built"
+    },
+    {
+     "key": "q6zu5juugs",
+     "en": "{n} people"
+    },
+    {
+     "key": "1dhsocv7gka",
+     "en": "Hours per month"
+    },
+    {
+     "key": "qk7kbu60jk",
+     "en": "Approved hours per month"
+    },
+    {
+     "key": "w1pbu052l9",
+     "en": "Cap table"
+    },
+    {
+     "key": "1xf4swunelg",
+     "en": "All Stakeforall members"
+    },
+    {
+     "key": "famwjultyn",
+     "en": "Growth fund"
+    },
+    {
+     "key": "zk6xrtcjf0",
+     "en": "Milestones hit"
+    },
+    {
+     "key": "2b78xmopd1s",
+     "en": "None confirmed yet."
+    },
+    {
+     "key": "1b06gr9dn3j",
+     "en": "Documents"
+    },
+    {
+     "key": "1kdxkrg6ifw",
+     "en": "Open"
+    },
+    {
+     "key": "r382yefj90",
+     "en": "No documents shared yet."
+    },
+    {
+     "key": "1v6d7jp1sis",
+     "en": "Hit"
+    },
+    {
+     "key": "2fdl9b0anh9",
+     "en": "In progress"
+    },
+    {
+     "key": "1tldj63yn65",
+     "en": "Next"
+    },
+    {
+     "key": "3nm5m8xvdw",
+     "en": "Now"
+    },
+    {
+     "key": "1l5i2qjr26g",
+     "en": "Later"
+    },
+    {
+     "key": "lvgjthngnh",
+     "en": "This startup page isn't public."
+    },
+    {
+     "key": "1e1b5l0oyr2",
+     "en": "Go to Stakeforall"
+    },
+    {
+     "key": "18jkpyg3ibg",
+     "en": "Its own company"
+    },
+    {
+     "key": "r32xpa73ht",
+     "en": "Sprint {n}"
+    },
+    {
+     "key": "1xdeyn110ca",
+     "en": "See open roles"
+    },
+    {
+     "key": "1ulehnfazae",
+     "en": "Link copied ✓"
+    },
+    {
+     "key": "1doigz6f5qv",
+     "en": "Share page"
+    },
+    {
+     "key": "crhf2ur8cj",
+     "en": "Next milestone"
+    },
+    {
+     "key": "1vfgoihdt4o",
+     "en": "What we're building"
+    },
+    {
+     "key": "x66113wm18",
+     "en": "Milestones"
+    },
+    {
+     "key": "dk80xrneeu",
+     "en": "by {date}"
+    },
+    {
+     "key": "1y7k9cizpbo",
+     "en": "Roadmap"
+    },
+    {
+     "key": "1vaesl6x3ia",
+     "en": "Paid in points and a share of the profit. Work from anywhere."
+    },
+    {
+     "key": "1btdgn2vdxx",
+     "en": "Apply"
+    },
+    {
+     "key": "hufdgf4x2w",
+     "en": "{name} is built on Stakeforall: {pct}% owned by the people who build it"
+    },
+    {
+     "key": "1v1av49zfmg",
+     "en": "Apply: {role}"
+    },
+    {
+     "key": "1iigyikojze",
+     "en": "Thanks! An admin reviews applications within a few days and emails you."
+    },
+    {
+     "key": "2g3n3sx5zqi",
+     "en": "Close"
+    },
+    {
+     "key": "1g237w2xx59",
+     "en": "Why you? (optional)"
+    },
+    {
+     "key": "h26762k9mo",
+     "en": "Cancel"
+    },
+    {
+     "key": "15tl0gvkvc5",
+     "en": "Send application"
+    }
+   ]
+  },
+  {
+   "id": "login",
+   "label": "Login & passwords",
+   "path": "/login",
+   "texts": [
+    {
+     "key": "l6tomtjm74",
+     "en": "If {email} belongs to a member, a link to choose a new password is on its way. It works for 2 hours. Check your spam folder if you don't see it in a few minutes."
+    },
+    {
+     "key": "1o4gayfp2bf",
+     "en": "Send me a link"
+    },
+    {
+     "key": "m9zwofzjmj",
+     "en": "Forgot password"
+    },
+    {
+     "key": "1mwfrc7ay4y",
+     "en": "Forgot your password?"
+    },
+    {
+     "key": "1dymzpvzl31",
+     "en": "Enter your email and we'll send you a link to choose a new one."
+    },
+    {
+     "key": "scbzi0rkin",
+     "en": "Password"
+    },
+    {
+     "key": "jxlz9ngxv8",
+     "en": "Forgot password?"
+    },
+    {
+     "key": "ok6f4ogqmg",
+     "en": "Keep me signed in"
+    },
+    {
+     "key": "1ahsgus7uod",
+     "en": "Logging in…"
+    },
+    {
+     "key": "2815cvyz82c",
+     "en": "Not a member yet?"
+    },
+    {
+     "key": "vofkk5oykq",
+     "en": "Startups"
+    },
+    {
+     "key": "okqhtw0vxv",
+     "en": "Companies"
+    },
+    {
+     "key": "1zimz4rfpm5",
+     "en": "Platform this sprint"
+    },
+    {
+     "key": "1qirit326p2",
+     "en": "Back to site"
+    },
+    {
+     "key": "1uh6v6secdy",
+     "en": "Track your startups, milestones and points."
+    },
+    {
+     "key": "1lnhq8l9zsw",
+     "en": "Helsinki region · Europe"
+    },
+    {
+     "key": "m1zm6vqpym",
+     "en": "Many startups. One shared upside."
+    },
+    {
+     "key": "1s9w0lqevig",
+     "en": "Set your password"
+    },
+    {
+     "key": "1cbz7swj0bv",
+     "en": "This link is incomplete. Open it again from your email."
+    },
+    {
+     "key": "1438bmk9y7e",
+     "en": "The two passwords don't match"
+    },
+    {
+     "key": "1i6w34py31h",
+     "en": "This link doesn't work"
+    },
+    {
+     "key": "14253kyhwzk",
+     "en": "Send me a new link"
+    },
+    {
+     "key": "f2ge3nqit4",
+     "en": "Welcome, {name}!"
+    },
+    {
+     "key": "padtd3sd3c",
+     "en": "Choose a new password"
+    },
+    {
+     "key": "1fyzqiyp3r8",
+     "en": "Set a password for {email}. You'll use it with this email to log in."
+    },
+    {
+     "key": "1zlffls4tiu",
+     "en": "For {email}."
+    },
+    {
+     "key": "2199v6nknj9",
+     "en": "New password"
+    },
+    {
+     "key": "8990f8kebq",
+     "en": "At least 8 characters."
+    },
+    {
+     "key": "1hwdiji8l2y",
+     "en": "Type it again"
+    },
+    {
+     "key": "fatz8fe4dc",
+     "en": "Saving…"
+    },
+    {
+     "key": "udolr7vrzt",
+     "en": "Set password and log in"
+    },
+    {
+     "key": "qsqlcquiu3",
+     "en": "Save and log in"
+    },
+    {
+     "key": "231ywgjqskj",
+     "en": "Back to login"
+    }
+   ]
+  },
+  {
+   "id": "shared",
+   "label": "Shared bits",
+   "path": null,
+   "texts": [
+    {
+     "key": "2bsv1jtn5ww",
+     "en": "Loading…"
+    },
+    {
+     "key": "1z1msoj6rv2",
+     "en": "Try again"
+    },
+    {
+     "key": "bms8bz7h8f",
+     "en": "Hide password"
+    },
+    {
+     "key": "1zppcuxn40x",
+     "en": "Show password"
+    }
+   ]
+  },
+  {
+   "id": "skills",
+   "label": "Skills",
+   "path": "/#join",
+   "texts": [
+    {
+     "key": "1s11o6s5979",
+     "en": "Frontend development"
+    },
+    {
+     "key": "1kjtous3uof",
+     "en": "Backend development"
+    },
+    {
+     "key": "2abijv8jv1f",
+     "en": "Mobile development"
+    },
+    {
+     "key": "a2orfcz9uq",
+     "en": "DevOps & cloud"
+    },
+    {
+     "key": "1g5ki4pjkrn",
+     "en": "QA & testing"
+    },
+    {
+     "key": "1cz5mgpxc1l",
+     "en": "AI & machine learning"
+    },
+    {
+     "key": "1gxed05omxj",
+     "en": "Data engineering"
+    },
+    {
+     "key": "12oi26nq1w7",
+     "en": "Brand & identity"
+    },
+    {
+     "key": "1p2m3l74719",
+     "en": "Photography"
+    },
+    {
+     "key": "h0fm89muda",
+     "en": "Performance marketing"
+    },
+    {
+     "key": "165fnpq0kkc",
+     "en": "Social media"
+    },
+    {
+     "key": "1ainp829yzw",
+     "en": "Email marketing"
+    },
+    {
+     "key": "1gaqva8twlf",
+     "en": "Community building"
+    },
+    {
+     "key": "1zux5sspfkf",
+     "en": "Business development"
+    },
+    {
+     "key": "24q14ablej1",
+     "en": "Content creation"
+    },
+    {
+     "key": "1hb4v1a7yb9",
+     "en": "Translation & localization"
+    },
+    {
+     "key": "1wwkz362fgn",
+     "en": "Accounting"
+    },
+    {
+     "key": "1791lgcpe3k",
+     "en": "Fundraising"
+    },
+    {
+     "key": "cao70pbz8f",
+     "en": "Project management"
+    },
+    {
+     "key": "1w9fxuhwqq1",
+     "en": "Operations"
+    },
+    {
+     "key": "1eq031jaigx",
+     "en": "HR & recruiting"
+    }
+   ]
+  }
+ ]
+}

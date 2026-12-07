@@ -539,25 +539,72 @@ export interface BlogCard {
   readMinutes: number;
 }
 
+/** One block of a blog post, built in the admin post editor (types in components/sections/defs.ts). */
+export interface Section {
+  id: string;
+  type: string;
+  data: Record<string, unknown>;
+  hidden?: boolean;
+}
+
 export interface BlogPostFull extends BlogCard {
-  body: string;
+  sections: Section[];
+  seoTitle: string;
+  seoDescription: string;
+}
+
+/** The text of a post in another language; empty fields show the English text. */
+export interface BlogTranslation {
+  title: string;
+  excerpt: string;
+  sections: Section[];
+  seoTitle: string;
+  seoDescription: string;
 }
 
 export interface BlogPostInput {
   title: string;
   slug: string;
   excerpt: string;
-  body: string;
+  sections: Section[];
+  seoTitle: string;
+  seoDescription: string;
+  translations: Record<string, BlogTranslation>;
   category: string;
   cover: string;
   color: string;
   featured: boolean;
   published: boolean;
+  authorId: string | null;
 }
 
-export interface AdminBlog {
+/** A post as the admin editor loads it. */
+export interface AdminBlogPost extends BlogPostInput {
+  id: string;
+  publishedAt: string | null;
+  updatedAt: string;
+}
+
+/** A row of the admin posts table. */
+export interface AdminBlogRow {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  cover: string;
+  color: string;
+  featured: boolean;
+  published: boolean;
+  publishedAt: string | null;
+  updatedAt: string;
+  author: string | null;
+  /** "en" plus every language with a translated title */
+  languages: string[];
+}
+
+export interface AdminBlogMeta {
   categories: string[];
   colors: string[];
+  authors: { id: string; name: string }[];
   subscribers: number;
-  posts: (BlogCard & { id: string; body: string; published: boolean })[];
 }

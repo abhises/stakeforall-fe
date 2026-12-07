@@ -1,12 +1,17 @@
+"use client";
+
 import Link from "next/link";
 import { Logo } from "@/components/ui";
+import { useT } from "@/i18n/client";
+import { msg } from "@/i18n/config";
+import { LanguageSwitch } from "./LanguageSwitch";
 
 const LINKS = [
-  { href: "/#how", label: "How it works" },
-  { href: "/our-projects", label: "Our projects" },
-  { href: "/investors", label: "Investors" },
-  { href: "/about", label: "About us" },
-  { href: "/blog", label: "Blog" },
+  { href: "/#how", label: msg("How it works") },
+  { href: "/our-projects", label: msg("Our projects") },
+  { href: "/investors", label: msg("Investors") },
+  { href: "/about", label: msg("About us") },
+  { href: "/blog", label: msg("Blog") },
 ];
 
 export type SitePage = "projects" | "investors" | "about" | "blog";
@@ -14,6 +19,7 @@ const PAGE_HREF: Record<SitePage, string> = { projects: "/our-projects", investo
 
 /** The black top bar of the public website. `active` underlines the current page. */
 export function SiteHeader({ active }: { active?: SitePage }) {
+  const t = useT();
   const current = active ? PAGE_HREF[active] : null;
   const cls = (href: string) =>
     href === current ? "text-white underline decoration-lime decoration-2 underline-offset-8" : "hover:text-white";
@@ -24,22 +30,24 @@ export function SiteHeader({ active }: { active?: SitePage }) {
         <div className="hidden items-center gap-7 text-sm text-white/70 lg:flex">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className={cls(l.href)} aria-current={l.href === current ? "page" : undefined}>
-              {l.label}
+              {t(l.label)}
             </Link>
           ))}
         </div>
         <div className="flex items-center gap-2">
+          <LanguageSwitch className="mr-1 hidden sm:flex" />
           <Link href="/login" className="btn rounded-lg px-3 py-1.5 text-white ring-1 ring-white/30 hover:bg-white/10">
-            <span className="sm:hidden">Log in</span>
-            <span className="hidden sm:inline">Member login</span>
+            <span className="sm:hidden">{t("Log in")}</span>
+            <span className="hidden sm:inline">{t("Member login")}</span>
           </Link>
-          <Link href="/#join" className="btn-lime rounded-lg px-3 py-1.5">Join</Link>
+          <Link href="/#join" className="btn-lime rounded-lg px-3 py-1.5">{t("Join")}</Link>
         </div>
       </nav>
       <div className="flex gap-5 overflow-x-auto border-t border-white/10 px-4 py-2 text-xs whitespace-nowrap text-white/70 sm:justify-center lg:hidden">
         {LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className={cls(l.href)}>{l.label}</Link>
+          <Link key={l.href} href={l.href} className={cls(l.href)}>{t(l.label)}</Link>
         ))}
+        <LanguageSwitch className="sm:hidden" />
       </div>
     </header>
   );

@@ -10,14 +10,26 @@ services:
     environment:
       # ~2 GB RAM shared with adplaylist: small heap, hard cap, no extra swap.
       NODE_OPTIONS: --max-old-space-size=160
+      # Edited website texts (Admin → Site texts) are read server-side from the API container, over the API's network.
+      API_INTERNAL_URL: http://api:4000
       MALLOC_ARENA_MAX: "2"
     mem_limit: 256m
     memswap_limit: 256m
     ports:
       - "127.0.0.1:3020:3000"
+    networks:
+      - default
+      - api
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 10s
       retries: 5
       start_period: 30s
+
+networks:
+  # The API's compose network (project "stakeforall"), so this container can reach http://api:4000.
+  # Nothing is published: the API stays reachable only on 127.0.0.1:4020 from the host.
+  api:
+    name: stakeforall_default
+    external: true

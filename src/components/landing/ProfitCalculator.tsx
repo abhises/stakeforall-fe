@@ -1,15 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useT } from "@/i18n/client";
+import { msg } from "@/i18n/config";
 import { eur, SPLIT } from "@/lib/format";
 
 const parts = [
-  { key: "team", label: "To the team", note: "by points earned on that startup", tone: "bg-ink", share: SPLIT.team },
-  { key: "allMembers", label: "To all members", note: "by lifetime points on the platform", tone: "bg-lime", share: SPLIT.allMembers },
-  { key: "growth", label: "To growth", note: "budgets for new startups", tone: "bg-bar", share: SPLIT.growth },
+  { key: "team", label: msg("To the team"), short: msg("Team"), note: msg("by points earned on that startup"), tone: "bg-ink", share: SPLIT.team },
+  { key: "allMembers", label: msg("To all members"), short: msg("All members"), note: msg("by lifetime points on the platform"), tone: "bg-lime", share: SPLIT.allMembers },
+  { key: "growth", label: msg("To growth"), short: msg("Growth"), note: msg("budgets for new startups"), tone: "bg-bar", share: SPLIT.growth },
 ] as const;
 
 export function ProfitCalculator() {
+  const t = useT();
   const [revenue, setRevenue] = useState(15000);
   const [costs, setCosts] = useState(5000);
   const profit = Math.max(0, revenue - costs);
@@ -18,7 +21,7 @@ export function ProfitCalculator() {
     <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
       <div>
         {/* The split itself, as one bar with 2px gaps between parts. */}
-        <div className="flex h-12 gap-0.5 overflow-hidden rounded-xl sm:h-14" role="img" aria-label="40% team, 30% all members, 30% growth">
+        <div className="flex h-12 gap-0.5 overflow-hidden rounded-xl sm:h-14" role="img" aria-label={t("40% team, 30% all members, 30% growth")}>
           {parts.map((p) => (
             <div
               key={p.key}
@@ -35,9 +38,9 @@ export function ProfitCalculator() {
               <span className={`mt-1.5 size-3 shrink-0 rounded-sm ${p.tone}`} aria-hidden />
               <div>
                 <p className="font-semibold">
-                  {p.share * 100}% {p.label.toLowerCase()}
+                  {p.share * 100}% {t(p.label).toLowerCase()}
                 </p>
-                <p className="text-sm text-muted">{p.note}</p>
+                <p className="text-sm text-muted">{t(p.note)}</p>
               </div>
             </li>
           ))}
@@ -45,13 +48,13 @@ export function ProfitCalculator() {
       </div>
 
       <div className="card p-5 sm:p-6">
-        <p className="eyebrow">Profit calculator</p>
+        <p className="eyebrow">{t("Profit calculator")}</p>
         <div className="mt-5 space-y-5">
-          <Slider label="Monthly revenue" value={revenue} max={50000} onChange={setRevenue} />
-          <Slider label="Monthly costs" value={costs} max={30000} onChange={setCosts} />
+          <Slider label={t("Monthly revenue")} value={revenue} max={50000} onChange={setRevenue} />
+          <Slider label={t("Monthly costs")} value={costs} max={30000} onChange={setCosts} />
         </div>
         <div className="mt-6 flex items-baseline justify-between border-t border-line pt-4">
-          <span className="text-sm text-muted">Profit</span>
+          <span className="text-sm text-muted">{t("Profit")}</span>
           <span className="font-mono text-2xl font-semibold">{eur(profit)}</span>
         </div>
         <dl className="mt-4 grid grid-cols-3 gap-1.5 sm:gap-2">
@@ -59,7 +62,7 @@ export function ProfitCalculator() {
             <div key={p.key} className="min-w-0 rounded-xl bg-paper p-2.5 sm:p-3">
               <dt className="flex items-center gap-1.5 text-[11px] text-muted sm:text-xs">
                 <span className={`size-2 rounded-sm ${p.tone}`} aria-hidden />
-                {p.label.replace("To ", "")}
+                {t(p.short)}
               </dt>
               <dd className="mt-1 truncate font-mono text-sm font-semibold sm:text-lg">{eur(profit * p.share)}</dd>
             </div>

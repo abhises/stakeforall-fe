@@ -1,4 +1,9 @@
 import type {
+  AdminBlog,
+  BlogCard,
+  BlogPostFull,
+  BlogPostInput,
+  PublicProjectCard,
   Activity,
   NotificationPage,
   Page,
@@ -259,7 +264,16 @@ export const api = {
   sendProof: (slug: string, data: { kind: string; url: string; note: string }) => post<Proof>(`/projects/${slug}/workspace/proofs`, data),
 
   // public startup page & investor room (no login)
-  publicStartups: () => request<{ slug: string; name: string; tagline: string; stage: string }[]>("/public/startups"),
+  publicStartups: () => request<PublicProjectCard[]>("/public/startups"),
+  blog: () => request<{ categories: string[]; posts: BlogCard[] }>("/public/blog"),
+  blogPost: (slug: string) => request<BlogPostFull>(`/public/blog/${encodeURIComponent(slug)}`),
+  subscribe: (email: string) => post<void>("/public/blog/subscribe", { email }),
+  investorInterest: (data: { name: string; email: string; amount?: number; startup: string; message: string }) =>
+    post<{ ok: true }>("/public/investor-interest", data),
+  adminBlog: () => request<AdminBlog>("/admin/blog"),
+  saveBlogPost: (id: string | null, data: BlogPostInput) =>
+    id ? request<{ id: string }>(`/admin/blog/${id}`, { method: "PUT", body: JSON.stringify(data) }) : post<{ id: string }>("/admin/blog", data),
+  deleteBlogPost: (id: string) => del(`/admin/blog/${id}`),
   publicStartup: (slug: string) => request<PublicStartup>(`/public/startups/${slug}`),
   applyForRole: (slug: string, data: { roleId: string; name: string; email: string; note: string }) =>
     post<unknown>(`/public/startups/${slug}/apply`, data),

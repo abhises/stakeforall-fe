@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader } from "@/components/public/SiteHeader";
-import { Logo } from "@/components/ui";
 import { TeamGrid } from "./TeamGrid";
 
 export const metadata: Metadata = {
@@ -91,16 +91,7 @@ export default function AboutPage() {
         </section>
       </main>
 
-      <footer className="bg-ink text-white/60">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-8 text-sm sm:px-6">
-          <Logo dark />
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            <span>stakeforall.com · Helsinki region · Europe</span>
-            <Link href="/" className="underline underline-offset-4 hover:text-white">Home</Link>
-            <Link href="/login" className="underline underline-offset-4 hover:text-white">Member login</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

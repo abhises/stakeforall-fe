@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { JoinForm } from "@/components/landing/JoinForm";
 import { ProfitCalculator } from "@/components/landing/ProfitCalculator";
+import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader } from "@/components/public/SiteHeader";
-import { Logo } from "@/components/ui";
 
 const STAGES = [
   { n: "01", title: "Pitch", tag: "5–8 people", text: "Anyone can pitch an idea. Once 5 people with at least 2 different skills say they're in, it becomes a project." },
@@ -285,19 +284,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="bg-ink text-white/60">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-8 text-sm sm:px-6">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Logo dark />
-            <span>Helsinki region · Europe</span>
-          </div>
-          <div className="flex gap-5">
-            <Link href="/about" className="hover:text-white">About us</Link>
-            <a href="#join" className="hover:text-white">Contact</a>
-            <Link href="/login" className="hover:text-white">Member login</Link>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }

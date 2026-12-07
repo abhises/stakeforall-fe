@@ -23,6 +23,7 @@ const NAV: { href: string; label: string; count?: keyof Counts }[] = [
   { href: "/admin/proofs", label: "Milestone proofs", count: "proofs" },
   { href: "/admin/expenses", label: "Expense claims", count: "expenses" },
   { href: "/admin/startups", label: "Startups" },
+  { href: "/admin/blog", label: "Blog" },
   { href: "/admin/roles", label: "Roles & permissions" },
 ];
 

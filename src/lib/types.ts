@@ -511,3 +511,53 @@ export interface Page<T> {
   total: number;
   nextOffset: number | null;
 }
+
+export interface PublicProjectCard {
+  slug: string;
+  name: string;
+  tagline: string;
+  description: string;
+  stage: "sprint" | "continuing" | "vote" | "company" | "stopped";
+  sprintNumber: number;
+  sprintWeek: number | null;
+  sprintWeeks: number;
+  milestone: string;
+  teamSize: number;
+  openRoles: number;
+}
+
+export interface BlogCard {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: string;
+  cover: string;
+  color: string;
+  featured: boolean;
+  author: string;
+  publishedAt: string | null;
+  readMinutes: number;
+}
+
+export interface BlogPostFull extends BlogCard {
+  body: string;
+}
+
+export interface BlogPostInput {
+  title: string;
+  slug: string;
+  excerpt: string;
+  body: string;
+  category: string;
+  cover: string;
+  color: string;
+  featured: boolean;
+  published: boolean;
+}
+
+export interface AdminBlog {
+  categories: string[];
+  colors: string[];
+  subscribers: number;
+  posts: (BlogCard & { id: string; body: string; published: boolean })[];
+}

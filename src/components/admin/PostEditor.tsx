@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PostArticle } from "@/app/[lang]/blog/[slug]/PostView";
 import { COVER_BG } from "@/components/public/blog";
 import { starterSections } from "@/components/sections/defs";
+import { SectionsView } from "@/components/sections/SectionsView";
 import { ErrorBox, Loading } from "@/components/ui";
 import { LocaleProvider } from "@/i18n/client";
 import { LOCALE_NAMES, LOCALES, type Locale } from "@/i18n/config";
 import { fileTexts } from "@/i18n/dictionaries";
 import { api } from "@/lib/api";
+import { autoJsonLd, prettyHtml } from "@/lib/postCode";
 import type { AdminBlogMeta, BlogPostFull, BlogPostInput, BlogTranslation, Section } from "@/lib/types";
+import { CodeField } from "./CodeField";
 import { SectionsEditor } from "./SectionsEditor";
 
 const slugify = (s: string) =>
@@ -28,6 +31,9 @@ const BLANK: BlogPostInput = {
   slug: "",
   excerpt: "",
   sections: [],
+  html: "",
+  css: "",
+  jsonLd: "",
   seoTitle: "",
   seoDescription: "",
   translations: {},
@@ -38,17 +44,34 @@ const BLANK: BlogPostInput = {
   published: false,
   authorId: null,
 };
-const EMPTY_TR: BlogTranslation = { title: "", excerpt: "", sections: [], seoTitle: "", seoDescription: "" };
+const EMPTY_TR: BlogTranslation = { title: "", excerpt: "", sections: [], html: "", jsonLd: "", seoTitle: "", seoDescription: "" };
+
+type Tab = "sections" | "html" | "css" | "jsonld" | "preview";
+const TAB_LABELS: Record<Tab, string> = { sections: "Sections", html: "HTML", css: "CSS", jsonld: "JSON-LD", preview: "Preview" };
+
+/** Visible words in HTML, for the "min read" of a hand-written post (the API counts the same way). */
+const htmlWords = (h: string) =>
+  h.replace(/<(style|script)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").split(/\s+/).filter(Boolean).length;
+
+function jsonError(text: string) {
+  if (!text.trim()) return "";
+  try {
+    const v: unknown = JSON.parse(text);
+    return v && typeof v === "object" ? "" : "JSON-LD must be an object or a list of objects.";
+  } catch (e) {
+    return `Not valid JSON: ${(e as Error).message}`;
+  }
+}
 
 /** Words in the visible sections, for the "min read" in the preview (the API counts the same way). */
-function readMinutes(sections: Section[]) {
+function sectionWords(sections: Section[]) {
   let n = 0;
   const count = (v: unknown) => {
     if (typeof v === "string") n += v.trim().split(/\s+/).filter(Boolean).length;
     else if (Array.isArray(v)) v.forEach((r) => Object.values(r as object).forEach(count));
   };
   sections.filter((s) => !s.hidden).forEach((s) => Object.values(s.data ?? {}).forEach(count));
-  return Math.max(1, Math.round(n / 200));
+  return n;
 }
 
 type Msg = { ok: boolean; text: string } | null;
@@ -63,7 +86,13 @@ export function PostEditor({ id }: { id?: string }) {
   const [selected, setSelected] = useState<string | null>(null);
   const [slugTouched, setSlugTouched] = useState(!!id);
   const [split, setSplit] = useState(true);
-  const [view, setView] = useState<"sections" | "preview">("sections");
+  const [tab, setTab] = useState<Tab>("sections");
+  /** The post is written as HTML by hand instead of sections. */
+  const [htmlMode, setHtmlMode] = useState(false);
+  const [confirmSections, setConfirmSections] = useState(false);
+  /** The HTML the sections make, shown read-only in the HTML tab. */
+  const [generated, setGenerated] = useState("");
+  const genRef = useRef<HTMLDivElement>(null);
   const [mobile, setMobile] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -81,6 +110,10 @@ export function PostEditor({ id }: { id?: string }) {
         setForm(rest);
         setPublishedAt(at);
         setSelected(rest.sections[0]?.id ?? null);
+        if (rest.html.trim()) {
+          setHtmlMode(true);
+          setTab("html");
+        }
         setLoaded(true);
       },
       (e: Error) => setMsg({ ok: false, text: e.message }),
@@ -162,8 +195,34 @@ export function PostEditor({ id }: { id?: string }) {
     }
   }
 
-  /** The post as the site shows it in the chosen language (English where there is no translation). */
-  const shown = lang !== "en" && tr.sections.length ? tr.sections : form.sections;
+  /** The sections each language shows (English where there is no translation). */
+  const sectionsFor = (l: Locale) => (l !== "en" && form.translations[l]?.sections?.length ? form.translations[l].sections : form.sections);
+  const shown = sectionsFor(lang);
+  const shownHtml = htmlMode ? (lang !== "en" && tr.html.trim()) || form.html : "";
+
+  /** The HTML the sections make in a language, read from the hidden copy rendered below. */
+  const sectionsHtml = (l: Locale) => prettyHtml(genRef.current?.querySelector(`[data-gen="${l}"]`)?.innerHTML ?? "");
+  const openTab = (t: Tab, l: Locale = lang) => {
+    if (t === "html" && !htmlMode) setGenerated(sectionsHtml(l));
+    setTab(t);
+  };
+  /** "Edit HTML by hand": every language's sections become its HTML. The sections are kept, unused, until switched back. */
+  const toHtmlMode = () => {
+    const translations = Object.fromEntries(
+      Object.entries(form.translations).map(([l, t]) => [l, { ...EMPTY_TR, ...t, html: t.sections?.length ? sectionsHtml(l as Locale) : t.html ?? "" }]),
+    );
+    patch({ html: sectionsHtml("en") || "<p></p>", translations });
+    setHtmlMode(true);
+    setTab("html");
+  };
+  /** Back to the sections: the hand-written HTML of every language is dropped. */
+  const toSectionsMode = () => {
+    const translations = Object.fromEntries(Object.entries(form.translations).map(([l, t]) => [l, { ...EMPTY_TR, ...t, html: "" }]));
+    patch({ html: "", translations });
+    setHtmlMode(false);
+    setConfirmSections(false);
+    setTab("sections");
+  };
   const previewPost: BlogPostFull = {
     slug: form.slug,
     title: (lang !== "en" && tr.title) || form.title,
@@ -174,11 +233,16 @@ export function PostEditor({ id }: { id?: string }) {
     featured: form.featured,
     author: meta?.authors.find((a) => a.id === form.authorId)?.name ?? "Stakeforall",
     publishedAt: publishedAt ?? new Date().toISOString(),
-    readMinutes: readMinutes(shown),
-    sections: shown,
-    seoTitle: "",
-    seoDescription: "",
+    readMinutes: Math.max(1, Math.round((shownHtml ? htmlWords(shownHtml) : sectionWords(shown)) / 200)),
+    sections: shownHtml ? [] : shown,
+    html: shownHtml,
+    css: form.css,
+    jsonLd: "",
+    seoTitle: (lang !== "en" && tr.seoTitle) || form.seoTitle,
+    seoDescription: (lang !== "en" && tr.seoDescription) || form.seoDescription,
   };
+  const jsonLdText = lang === "en" ? form.jsonLd : tr.jsonLd;
+  const setJsonLd = (v: string) => (lang === "en" ? patch({ jsonLd: v }) : patchTr({ jsonLd: v }));
 
   if (!loaded) return msg ? <ErrorBox error={msg.text} /> : <Loading />;
 
@@ -195,6 +259,103 @@ export function PostEditor({ id }: { id?: string }) {
       </div>
     </div>
   );
+
+  function editorPane() {
+    if (tab === "css")
+      return (
+        <>
+          <Hint>
+            Extra CSS for this post, the same in every language. It only reaches the article: <code>.box {"{…}"}</code> applies as{" "}
+            <code>.post-body .box {"{…}"}</code>, and <code>:scope {"{…}"}</code> styles the article itself.
+          </Hint>
+          <CodeField lang="css" label="CSS" value={form.css} placeholder={"/* e.g. */\n.callout { background: #dfee9e; padding: 1rem; border-radius: 1rem; }"} onChange={(v) => patch({ css: v })} />
+        </>
+      );
+    if (tab === "jsonld") {
+      const err = jsonError(jsonLdText);
+      return (
+        <>
+          <Hint>
+            {jsonLdText.trim() ? (
+              <>Structured data for search engines{translating ? ` on ${l2host(lang)}` : ""}. Clear it to go back to the automatic data.</>
+            ) : (
+              <>
+                Empty: the page gets an automatic <code>BlogPosting</code> (title, description, author, date){translating ? ", from this language's text" : ""}.{" "}
+                <button onClick={() => setJsonLd(JSON.stringify(autoJsonLd(previewPost, lang), null, 2))} className="font-semibold underline underline-offset-4">
+                  Start from the automatic data
+                </button>
+              </>
+            )}
+            {err && <span className="mt-1 block font-semibold text-alert-ink">{err}</span>}
+          </Hint>
+          <CodeField lang="json" label="JSON-LD" value={jsonLdText} placeholder={translating ? form.jsonLd : ""} onChange={setJsonLd} />
+        </>
+      );
+    }
+    if (tab === "html" && !htmlMode)
+      return (
+        <>
+          <Hint>
+            <span>This HTML is made from the sections{translating ? ` (${LOCALE_NAMES[lang]})` : ""} and follows them.</span>
+            <button onClick={toHtmlMode} className="btn-dark ml-auto px-3 py-1.5 text-xs">Edit HTML by hand</button>
+          </Hint>
+          <CodeField lang="html" label="HTML (read only)" value={generated} readOnly />
+        </>
+      );
+    if (tab === "html") {
+      const missing = translating && !tr.html.trim();
+      return (
+        <>
+          <Hint>
+            {missing ? (
+              <>
+                <span>No {LOCALE_NAMES[lang]} HTML yet, so {l2host(lang)} shows the English HTML.</span>
+                <button onClick={() => patchTr({ html: form.html })} className="btn-dark ml-auto px-3 py-1.5 text-xs">Start from the English HTML</button>
+              </>
+            ) : (
+              <span>Written by hand{translating ? ` · ${LOCALE_NAMES[lang]}` : ""}. Links to other sites open in a new tab.</span>
+            )}
+            {!translating &&
+              (confirmSections ? (
+                <span className="ml-auto flex items-center gap-1 rounded-lg bg-alert px-2 py-1 text-alert-ink">
+                  Drop the HTML of every language?
+                  <button onClick={toSectionsMode} className="rounded bg-alert-ink px-2 py-0.5 font-semibold text-white">Back to sections</button>
+                  <button onClick={() => setConfirmSections(false)} className="px-2 py-0.5 font-semibold">Keep</button>
+                </span>
+              ) : (
+                <button onClick={() => setConfirmSections(true)} className="btn-line ml-auto px-3 py-1.5 text-xs">Back to sections</button>
+              ))}
+          </Hint>
+          <CodeField
+            lang="html"
+            label="HTML"
+            value={translating ? tr.html : form.html}
+            placeholder={translating ? "Empty: the English HTML is shown" : "<h2>…</h2>\n<p>…</p>"}
+            onChange={(v) => (translating ? patchTr({ html: v }) : patch({ html: v }))}
+          />
+        </>
+      );
+    }
+    return (
+      <>
+        {translating && tr.sections.length === 0 && (
+          <Hint>
+            <span>No {LOCALE_NAMES[lang]} text for the article yet, so the site shows the English sections.</span>
+            <button
+              onClick={() => {
+                patchTr({ sections: structuredClone(form.sections) });
+                setSelected(form.sections[0]?.id ?? null);
+              }}
+              className="btn-dark ml-auto px-3 py-1.5 text-xs"
+            >
+              Start from the English sections
+            </button>
+          </Hint>
+        )}
+        <SectionsEditor sections={sections} onChange={setSections} selected={selected} onSelect={setSelected} fallback={translating ? enById : undefined} />
+      </>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-[1600px]">
@@ -244,6 +405,7 @@ export function PostEditor({ id }: { id?: string }) {
               onClick={() => {
                 setLang(l);
                 setSelected(null);
+                if (tab === "html") openTab("html", l);
               }}
               className={`rounded-full px-4 py-1.5 text-sm font-semibold ring-1 ${lang === l ? "bg-ink text-white ring-ink" : "bg-white ring-line hover:bg-paper"}`}
             >
@@ -337,48 +499,69 @@ export function PostEditor({ id }: { id?: string }) {
           </p>
         </aside>
 
-        {/* Sections and preview */}
+        {/* Sections / HTML / CSS / JSON-LD, and the preview */}
         <div className="min-w-0">
-          <div className="mb-3 flex flex-wrap items-center gap-2">
-            {!split &&
-              (["sections", "preview"] as const).map((v) => (
-                <button key={v} onClick={() => setView(v)} aria-pressed={view === v} className={`rounded-lg px-3 py-1 text-sm font-semibold ${view === v ? "bg-ink text-white" : "ring-1 ring-line"}`}>
-                  {v === "sections" ? "Sections" : "Preview"}
+          <div className="mb-3 flex flex-wrap items-center gap-1 border-b border-line" role="tablist" aria-label="Edit">
+            {(["sections", "html", "css", "jsonld", "preview"] as Tab[])
+              .filter((t) => (t !== "sections" || !htmlMode) && (t !== "preview" || !split))
+              .map((t) => (
+                <button
+                  key={t}
+                  role="tab"
+                  aria-selected={tab === t}
+                  onClick={() => openTab(t)}
+                  className={`-mb-px rounded-t-lg px-4 py-2 text-sm font-semibold ${tab === t ? "bg-ink text-white" : "text-ink/70 hover:text-ink"}`}
+                >
+                  {TAB_LABELS[t]}
                 </button>
               ))}
             <span className="flex-1" />
-            <button onClick={() => setSplit(!split)} className="btn-line px-3 py-1 text-xs">{split ? "Full-width editor" : "Side-by-side preview"}</button>
-            <button onClick={() => setMobile(!mobile)} aria-pressed={mobile} className="btn-line px-3 py-1 text-xs">{mobile ? "Mobile" : "Desktop"} preview</button>
+            <button
+              onClick={() => {
+                setSplit(!split);
+                if (tab === "preview") setTab(htmlMode ? "html" : "sections");
+              }}
+              className="btn-line mb-1 px-3 py-1 text-xs"
+            >
+              {split ? "Full-width editor" : "Side-by-side preview"}
+            </button>
+            <button onClick={() => setMobile(!mobile)} aria-pressed={mobile} className="btn-line mb-1 px-3 py-1 text-xs">{mobile ? "Mobile" : "Desktop"} preview</button>
           </div>
-
-          {translating && tr.sections.length === 0 && (
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-lime-soft/60 p-3 text-sm">
-              <span>No {LOCALE_NAMES[lang]} text for the article yet, so the site shows the English sections.</span>
-              <button
-                onClick={() => {
-                  patchTr({ sections: structuredClone(form.sections) });
-                  setSelected(form.sections[0]?.id ?? null);
-                }}
-                className="btn-dark px-3 py-1.5 text-xs"
-              >
-                Start from the English sections
-              </button>
-            </div>
-          )}
 
           <div className={split ? "grid gap-4 2xl:grid-cols-2" : ""}>
-            {(split || view === "sections") && (
-              <SectionsEditor sections={sections} onChange={setSections} selected={selected} onSelect={setSelected} fallback={translating ? enById : undefined} />
-            )}
-            {(split || view === "preview") && preview}
+            {tab !== "preview" && <div className="min-w-0">{editorPane()}</div>}
+            {(split || tab === "preview") && preview}
           </div>
+          <p className="mt-2 text-xs text-muted">
+            {htmlMode
+              ? "The HTML is the article body, shown under the post header with the site's styles. Scripts, forms and event handlers are removed when saving."
+              : "The site builds the article from the sections."}{" "}
+            Ctrl/⌘+S saves.
+          </p>
         </div>
+
+        {/* The sections of every language, rendered out of sight, so the HTML tab can show the HTML they make. */}
+        {!htmlMode && (
+          <div ref={genRef} hidden aria-hidden>
+            {LOCALES.map((l) => (
+              <div key={l} data-gen={l}>
+                <LocaleProvider locale={l} texts={fileTexts[l]}>
+                  <SectionsView sections={sectionsFor(l)} />
+                </LocaleProvider>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
 const l2host = (l: Locale) => `${l}.stakeforall.com`;
+
+function Hint({ children }: { children: React.ReactNode }) {
+  return <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl bg-lime-soft/50 px-3 py-2 text-sm [&_code]:rounded [&_code]:bg-white/70 [&_code]:px-1 [&_code]:font-mono [&_code]:text-xs">{children}</div>;
+}
 
 function Text({ label, value, placeholder, help, area, onChange }: { label: string; value: string; placeholder?: string; help?: string; area?: boolean; onChange: (v: string) => void }) {
   return (

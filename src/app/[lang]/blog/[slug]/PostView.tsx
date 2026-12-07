@@ -8,6 +8,7 @@ import { ErrorBox, Loading } from "@/components/ui";
 import { useLocale, useT } from "@/i18n/client";
 import { api } from "@/lib/api";
 import { useResource } from "@/lib/hooks";
+import { autoJsonLd, jsonLdScript, scopeCss } from "@/lib/postCode";
 import type { BlogPostFull } from "@/lib/types";
 
 export function PostView({ slug }: { slug: string }) {
@@ -50,9 +51,18 @@ export function PostArticle({ post, selected, preview }: { post: BlogPostFull; s
           <p className="mt-6 text-sm text-ink/70">{post.author} · {postDate(post.publishedAt, locale)}</p>
         </div>
       </header>
-      <div className="px-5 py-12 sm:px-6 sm:py-16">
-        <SectionsView sections={post.sections} selected={selected} />
+      <div className="post-body px-5 py-12 sm:px-6 sm:py-16">
+        {post.css.trim() && <style>{scopeCss(post.css)}</style>}
+        {post.html ? (
+          // Cleaned by the API when saved: no scripts, event handlers or javascript: links.
+          <div className="post-html mx-auto max-w-3xl" dangerouslySetInnerHTML={{ __html: post.html }} />
+        ) : (
+          <SectionsView sections={post.sections} selected={selected} />
+        )}
       </div>
+      {!preview && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(post.jsonLd, autoJsonLd(post, locale)) }} />
+      )}
     </article>
   );
 }

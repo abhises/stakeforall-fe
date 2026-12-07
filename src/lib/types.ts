@@ -549,6 +549,12 @@ export interface Section {
 
 export interface BlogPostFull extends BlogCard {
   sections: Section[];
+  /** Hand-written HTML; when set, shown instead of the sections. */
+  html: string;
+  /** The post's own CSS, limited to the article. */
+  css: string;
+  /** Structured data; empty = automatic BlogPosting. */
+  jsonLd: string;
   seoTitle: string;
   seoDescription: string;
 }
@@ -558,6 +564,8 @@ export interface BlogTranslation {
   title: string;
   excerpt: string;
   sections: Section[];
+  html: string;
+  jsonLd: string;
   seoTitle: string;
   seoDescription: string;
 }
@@ -567,6 +575,9 @@ export interface BlogPostInput {
   slug: string;
   excerpt: string;
   sections: Section[];
+  html: string;
+  css: string;
+  jsonLd: string;
   seoTitle: string;
   seoDescription: string;
   translations: Record<string, BlogTranslation>;

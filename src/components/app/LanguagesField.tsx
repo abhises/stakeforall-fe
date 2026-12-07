@@ -20,20 +20,30 @@ const LEVEL_LABEL: Record<string, string> = Object.fromEntries(LANGUAGE_LEVELS);
 export const languageLabel = (name: string, levels: Record<string, string> | undefined) =>
   levels?.[name] ? `${name} (${LEVEL_LABEL[levels[name]] ?? levels[name]})` : name;
 
-/** Suggestions in the "Add a language" box; any other language can be typed. */
-const COMMON = [
-  "Arabic", "Bengali", "Chinese", "Danish", "Dutch", "English", "Estonian", "Finnish", "French", "German", "Hindi",
-  "Italian", "Japanese", "Korean", "Nepali", "Norwegian", "Polish", "Portuguese", "Russian", "Spanish", "Swedish",
-  "Turkish", "Ukrainian", "Urdu", "Vietnamese",
+/** The "Add a language" dropdown; a missing one can be typed after choosing "Other…". */
+export const LANGUAGES = [
+  "Afrikaans", "Albanian", "Amharic", "Arabic", "Armenian", "Azerbaijani", "Basque", "Belarusian", "Bengali", "Bosnian",
+  "Bulgarian", "Burmese", "Cantonese", "Catalan", "Croatian", "Czech", "Danish", "Dari", "Dutch", "English", "Estonian",
+  "Faroese", "Filipino", "Finnish", "French", "Galician", "Georgian", "German", "Greek", "Gujarati", "Hausa", "Hebrew",
+  "Hindi", "Hungarian", "Icelandic", "Igbo", "Indonesian", "Irish", "Italian", "Japanese", "Kannada", "Kazakh", "Khmer",
+  "Korean", "Kurdish", "Kyrgyz", "Lao", "Latvian", "Lithuanian", "Luxembourgish", "Macedonian", "Malay", "Malayalam",
+  "Maltese", "Mandarin Chinese", "Marathi", "Mongolian", "Nepali", "Northern Sami", "Norwegian", "Pashto", "Persian",
+  "Polish", "Portuguese", "Punjabi", "Romanian", "Russian", "Serbian", "Sinhala", "Slovak", "Slovenian", "Somali",
+  "Spanish", "Swahili", "Swedish", "Tagalog", "Tajik", "Tamil", "Telugu", "Thai", "Tigrinya", "Turkish", "Turkmen",
+  "Ukrainian", "Urdu", "Uzbek", "Vietnamese", "Welsh", "Yoruba", "Zulu",
 ];
+const OTHER = "__other";
 
 const MAX = 8;
 
 /** The member's languages, each with a level, as a list with an "Add a language" row. */
 export function LanguagesField({ value, onChange, suggestions = [] }: { value: SpokenLanguage[]; onChange: (v: SpokenLanguage[]) => void; suggestions?: string[] }) {
-  const [name, setName] = useState("");
+  const [choice, setChoice] = useState("");
+  const [other, setOther] = useState("");
   const [level, setLevel] = useState<LanguageLevel>("professional");
-  const options = [...new Set([...COMMON, ...suggestions])].filter((l) => !value.some((v) => v.name.toLowerCase() === l.toLowerCase())).sort();
+  const taken = (l: string) => value.some((v) => v.name.toLowerCase() === l.toLowerCase());
+  const options = [...new Set([...LANGUAGES, ...suggestions])].filter((l) => !taken(l)).sort((a, b) => a.localeCompare(b));
+  const name = choice === OTHER ? other : choice;
 
   const add = () => {
     const n = name.trim().replace(/\s+/g, " ");
@@ -42,7 +52,9 @@ export function LanguagesField({ value, onChange, suggestions = [] }: { value: S
     const rest = value.filter((v) => v.name.toLowerCase() !== cased.toLowerCase());
     if (rest.length >= MAX) return;
     onChange([...rest, { name: cased, level }]);
-    setName("");
+    setChoice("");
+    setOther("");
+    setLevel("professional");
   };
   const setLevelOf = (i: number, l: LanguageLevel) => onChange(value.map((v, j) => (j === i ? { ...v, level: l } : v)));
 
@@ -69,24 +81,28 @@ export function LanguagesField({ value, onChange, suggestions = [] }: { value: S
       </ul>
       {value.length < MAX ? (
         <div className={`flex flex-wrap gap-2 sm:flex-nowrap ${value.length ? "mt-2" : ""}`}>
-          <input
-            value={name}
-            list="language-options"
-            maxLength={40}
-            placeholder="Add a language"
-            aria-label="Add a language"
-            onChange={(e) => setName(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                e.preventDefault();
-                add();
-              }
-            }}
-            className="input min-w-0 flex-1"
-          />
-          <datalist id="language-options">
-            {options.map((l) => <option key={l} value={l} />)}
-          </datalist>
+          <select value={choice} onChange={(e) => setChoice(e.target.value)} aria-label="Add a language" className="input min-w-0 flex-1">
+            <option value="">Add a language…</option>
+            {options.map((l) => <option key={l} value={l}>{l}</option>)}
+            <option value={OTHER}>Other…</option>
+          </select>
+          {choice === OTHER && (
+            <input
+              value={other}
+              autoFocus
+              maxLength={40}
+              placeholder="Which language?"
+              aria-label="Language name"
+              onChange={(e) => setOther(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  add();
+                }
+              }}
+              className="input min-w-0 flex-1"
+            />
+          )}
           <select value={level} onChange={(e) => setLevel(e.target.value as LanguageLevel)} aria-label="Level" className="input w-auto flex-1 sm:w-44 sm:flex-none">
             {LANGUAGE_LEVELS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
           </select>

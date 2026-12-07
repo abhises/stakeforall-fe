@@ -146,7 +146,8 @@ export const api = {
     request<{ skill: string; wantedBy: string[]; members: number; freeHours: number; gap: number }[]>("/members/skill-gaps"),
   availability: () => request<MemberCard[]>("/members/availability"),
   updateMe: (data: {
-    name?: string;
+    firstName?: string;
+    lastName?: string;
     headline?: string;
     bio?: string;
     funTitle?: string;

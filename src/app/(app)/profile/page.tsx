@@ -93,7 +93,8 @@ function ProfilePage() {
     try {
       if (skills.length === 0) throw new Error("Pick at least one skill");
       await api.updateMe({
-        name: String(f.get("name")),
+        firstName: String(f.get("firstName")),
+        lastName: String(f.get("lastName")),
         headline: String(f.get("headline")),
         bio: String(f.get("bio")),
         funTitle: String(f.get("funTitle")),
@@ -148,13 +149,16 @@ function ProfilePage() {
 
       <form onSubmit={save} onChange={() => setSaved(false)} className="card mt-6 space-y-5 p-6">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Name">
-            <input name="name" required maxLength={80} defaultValue={me.name} className="input" autoComplete="name" />
+          <Field label="First name">
+            <input name="firstName" required maxLength={40} defaultValue={me.firstName} className="input" autoComplete="given-name" />
           </Field>
-          <Field label="Headline" hint="One line, e.g. “Backend developer, loves payments”.">
-            <input name="headline" maxLength={120} defaultValue={me.headline} className="input" />
+          <Field label="Last name">
+            <input name="lastName" maxLength={40} defaultValue={me.lastName} className="input" autoComplete="family-name" />
           </Field>
         </div>
+        <Field label="Headline" hint="One line, e.g. “Backend developer, loves payments”.">
+          <input name="headline" maxLength={120} defaultValue={me.headline} className="input" />
+        </Field>
 
         <Field label="About you" hint="What you've done, what you want to learn, what kind of startups excite you.">
           <textarea name="bio" rows={6} maxLength={2000} defaultValue={me.bio} className="input" />

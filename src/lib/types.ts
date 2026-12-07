@@ -28,6 +28,9 @@ export interface MemberCard {
   role: Role;
   roleLabel: string;
   leadOn: string[];
+  /** Profile name parts; `name` is the full name shown everywhere */
+  firstName: string;
+  lastName: string;
   languages: string[];
   /** How well they speak each language: { Dutch: "native" } */
   languageLevels: Record<string, string>;

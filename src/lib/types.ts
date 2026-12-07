@@ -4,7 +4,8 @@ export type SkillLevel = "starter" | "skilled" | "senior" | "expert";
 export type Role = "admin" | "member" | "observer";
 export type Stage = "sprint" | "vote" | "continuing" | "company" | "stopped";
 export type MilestoneType = "signups" | "first_paying_customer" | "working_prototype";
-export type TaskStatus = "todo" | "done" | "missed";
+/** todo = Open; done and missed (dropped) are archived */
+export type TaskStatus = "todo" | "in_progress" | "done" | "missed";
 export type LogKind = "hours" | "help" | "review" | "prior_work";
 
 export interface ProjectRef {
@@ -88,9 +89,26 @@ export interface ProjectDetail {
     owner: { id: string; name: string } | null;
     reporter: { id: string; name: string } | null;
     estimateHours: number | null;
+    comment: string;
     createdAt: string;
+    /** When it was archived (done or dropped) and by whom */
+    doneAt: string | null;
+    doneBy: { id: string; name: string } | null;
+    /** Hours logged against it, approved or waiting */
+    loggedHours: number;
   }[];
-  workLog: { id: string; memberId: string; memberName: string; date: string; hours: number; note: string; pending: boolean }[];
+  workLog: {
+    id: string;
+    memberId: string;
+    memberName: string;
+    date: string;
+    hours: number;
+    note: string;
+    task: { id: string; title: string } | null;
+    pending: boolean;
+  }[];
+  /** Hours logged since Monday, and how many of them wait for the lead */
+  hoursThisWeek: { total: number; pending: number };
   tasksDone: number;
   tasksLocked: boolean;
   hoursWorked: number;
@@ -636,6 +654,22 @@ export interface BlogImage {
   width: number;
   height: number;
   createdAt: string;
+}
+
+/** One task with its history, for the task window on the startup page. */
+export interface TaskDetail {
+  id: string;
+  title: string;
+  comment: string;
+  status: TaskStatus;
+  owner: { id: string; name: string } | null;
+  reporter: { id: string; name: string } | null;
+  doneBy: { id: string; name: string } | null;
+  estimateHours: number | null;
+  createdAt: string;
+  doneAt: string | null;
+  loggedHours: number;
+  events: { id: string; text: string; actor: { id: string; name: string } | null; createdAt: string }[];
 }
 
 export interface AdminBlogMeta {

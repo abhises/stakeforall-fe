@@ -1,4 +1,6 @@
 import type {
+  TaskDetail,
+  TaskStatus,
   BlogImage,
   AdminBlogMeta,
   AdminBlogPost,
@@ -121,12 +123,18 @@ export const api = {
   setStage: (slug: string, stage: string, milestoneTitle?: string) =>
     post<ProjectDetail>(`/projects/${slug}/stage`, { stage, milestoneTitle }),
   voteContinuation: (slug: string, cont: boolean) => post<ProjectDetail>(`/projects/${slug}/continuation-votes`, { continue: cont }),
-  addTask: (slug: string, data: { title: string; ownerId: string | null; estimateHours: number | null }) =>
-    post<ProjectDetail>(`/projects/${slug}/tasks`, data),
-  updateTask: (slug: string, taskId: string, data: { status?: string; ownerId?: string | null; estimateHours?: number | null }) =>
-    patch<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, data),
+  addTask: (
+    slug: string,
+    data: { title: string; comment: string; ownerId: string | null; reporterId: string | null; estimateHours: number | null; status: TaskStatus },
+  ) => post<ProjectDetail>(`/projects/${slug}/tasks`, data),
+  task: (slug: string, taskId: string) => request<TaskDetail>(`/projects/${slug}/tasks/${taskId}`),
+  updateTask: (
+    slug: string,
+    taskId: string,
+    data: { title?: string; comment?: string; status?: TaskStatus; ownerId?: string | null; reporterId?: string | null; estimateHours?: number | null },
+  ) => patch<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, data),
   deleteTask: (slug: string, taskId: string) => request<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, { method: "DELETE" }),
-  logHours: (slug: string, data: { hours: number; date: string; note: string; skill?: string }) =>
+  logHours: (slug: string, data: { hours: number; date: string; note: string; taskId?: string | null; skill?: string }) =>
     post<unknown>(`/projects/${slug}/timelogs`, data),
   decideLog: (slug: string, logId: string, approve: boolean) =>
     post<ProjectDetail>(`/projects/${slug}/timelogs/${logId}/decision`, { approve }),

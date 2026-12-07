@@ -59,3 +59,20 @@ export function ago(iso: string, now: number) {
   if (days < 30) return `${Math.floor(days / 7)} week${days < 14 ? "" : "s"} ago`;
   return `${Math.floor(days / 30)} month${days < 60 ? "" : "s"} ago`;
 }
+/** "Mon 7 Dec" */
+export const dayDate = (iso: string) =>
+  new Date(iso).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(",", "");
+/** ISO week number (1–53) of a date, e.g. 50 for 7 Dec 2026. */
+export function isoWeek(d = new Date()) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  return Math.ceil(((t.getTime() - Date.UTC(t.getUTCFullYear(), 0, 1)) / 864e5 + 1) / 7);
+}
+/** 00:00 UTC on this week's Monday, as an ISO string. */
+export function weekStartIso(d = new Date()) {
+  const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()));
+  t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7));
+  return t.toISOString();
+}
+/** Hours with up to two decimals: 1.5, 0.25, 1,711 */
+export const hrs = (n: number) => n.toLocaleString("en-GB", { maximumFractionDigits: 2 });

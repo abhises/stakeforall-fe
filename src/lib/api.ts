@@ -1,4 +1,5 @@
 import type {
+  BlogImage,
   AdminBlogMeta,
   AdminBlogPost,
   AdminBlogRow,
@@ -152,7 +153,7 @@ export const api = {
     linkedinUrl?: string;
     showOnAbout?: boolean;
     freeHours?: number;
-    languages?: string[];
+    languages?: { name: string; level: string }[];
     skills?: string[];
   }) =>
     patch<void>("/members/me", data),
@@ -284,6 +285,33 @@ export const api = {
   saveSiteTexts: (changes: { key: string; locale: string; text: string | null }[]) =>
     request<{ data: Record<string, Record<string, string>> }>("/admin/texts", { method: "PUT", body: JSON.stringify({ changes }) }),
   deleteBlogPost: (id: string) => del(`/admin/blog/${id}`),
+  blogImages: (page: number, q: string) =>
+    request<{ items: BlogImage[]; total: number; page: number; pageSize: number }>(`/admin/blog/images${qs({ page: String(page), q })}`),
+  /** Upload a picture to the blog's image library (resized in the browser first, see lib/images.ts). */
+  uploadBlogImage: async (image: Blob, meta: { name: string; alt: string; width: number; height: number }) => {
+    let res: Response;
+    try {
+      res = await fetch(`${API_URL}/admin/blog/images`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "content-type": image.type,
+          "x-file-name": encodeURIComponent(meta.name),
+          "x-alt": encodeURIComponent(meta.alt),
+          "x-width": String(meta.width),
+          "x-height": String(meta.height),
+        },
+        body: image,
+      });
+    } catch {
+      throw new ApiError(0, "Can't reach the server. Is stakeforall-be running?");
+    }
+    const body = await res.json().catch(() => null);
+    if (!res.ok) throw new ApiError(res.status, body?.error ?? `Upload failed (${res.status})`, {});
+    return body as BlogImage;
+  },
+  updateBlogImage: (id: string, alt: string) => patch<BlogImage>(`/admin/blog/images/${id}`, { alt }),
+  deleteBlogImage: (id: string) => del(`/admin/blog/images/${id}`),
   publicStartup: (slug: string) => request<PublicStartup>(`/public/startups/${slug}`),
   applyForRole: (slug: string, data: { roleId: string; name: string; email: string; note: string }) =>
     post<unknown>(`/public/startups/${slug}/apply`, data),

@@ -40,7 +40,7 @@ export const SECTION_DEFS: SectionDef[] = [
     name: "Image",
     description: "A picture with an optional caption.",
     fields: [
-      { key: "url", label: "Image address", type: "image", placeholder: "https://…", help: "A link to an image (https)." },
+      { key: "url", label: "Picture", type: "image", help: "Upload one, pick one from the library, or paste an https:// address." },
       { key: "alt", label: "Description for screen readers", type: "text" },
       { key: "caption", label: "Caption", type: "text" },
       { key: "wide", label: "Wider than the text", type: "toggle" },

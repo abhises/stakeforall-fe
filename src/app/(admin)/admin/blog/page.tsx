@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- blog pictures are resized when uploaded */
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -106,9 +107,13 @@ function Posts() {
                 <tr key={p.id} className="border-b border-line last:border-0 hover:bg-paper/60">
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
-                      <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${COVER_BG[p.color] ?? "bg-lime"}`}>
-                        {p.cover}
-                      </span>
+                      {p.coverImage ? (
+                        <img src={p.coverImage} alt="" className="size-9 shrink-0 rounded-lg object-cover" />
+                      ) : (
+                        <span className={`flex size-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${COVER_BG[p.color] ?? "bg-lime"}`}>
+                          {p.cover}
+                        </span>
+                      )}
                       <div className="min-w-0">
                         <Link href={`/admin/blog/${p.id}`} className="font-semibold hover:underline">{p.title}</Link>
                         {p.featured && <span className="ml-2 rounded bg-ink px-1.5 py-0.5 text-[10px] font-semibold text-white">Featured</span>}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { Authed } from "@/components/app/AppShell";
 import { useAuth, useSession } from "@/components/AuthProvider";
+import { LanguagesField, type LanguageLevel, type SpokenLanguage } from "@/components/app/LanguagesField";
 import { Avatar, ErrorBox, Field, PageHeader, PasswordInput } from "@/components/ui";
 import { api } from "@/lib/api";
 import { ALL_SKILLS } from "@/lib/format";
@@ -37,6 +38,10 @@ function ProfilePage() {
   const { refresh } = useAuth();
   const fileRef = useRef<HTMLInputElement>(null);
   const [skills, setSkills] = useState<string[]>(me.skills.map((s) => s.skill));
+  // Languages saved before levels existed count as "professional" until the member picks one.
+  const [languages, setLanguages] = useState<SpokenLanguage[]>(() =>
+    me.languages.map((name) => ({ name, level: (me.languageLevels?.[name] as LanguageLevel | undefined) ?? "professional" })),
+  );
   const [busy, setBusy] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -95,10 +100,7 @@ function ProfilePage() {
         linkedinUrl: String(f.get("linkedinUrl")),
         showOnAbout: f.get("showOnAbout") === "on",
         freeHours: Number(f.get("freeHours")),
-        languages: String(f.get("languages"))
-          .split(",")
-          .map((l) => l.trim())
-          .filter(Boolean),
+        languages,
         skills,
       });
       await refresh();
@@ -177,10 +179,9 @@ function ProfilePage() {
           </div>
         </fieldset>
 
+        <LanguagesField value={languages} onChange={setLanguages} />
+
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Languages" hint="Separate with commas.">
-            <input name="languages" defaultValue={me.languages.join(", ")} className="input" placeholder="English, Finnish" />
-          </Field>
           <Field label="Hours free a week" hint="For new startups. Shown in the member directory.">
             <input name="freeHours" type="number" min={0} max={60} defaultValue={me.freeHours} required className="input" />
           </Field>

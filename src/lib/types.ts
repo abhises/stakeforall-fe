@@ -29,6 +29,8 @@ export interface MemberCard {
   roleLabel: string;
   leadOn: string[];
   languages: string[];
+  /** How well they speak each language: { Dutch: "native" } */
+  languageLevels: Record<string, string>;
   freeHours: number;
   skills: { skill: string; level: SkillLevel; multiplier: number }[];
   startups: ProjectRef[];
@@ -533,6 +535,8 @@ export interface BlogCard {
   category: string;
   cover: string;
   color: string;
+  /** Picture for the card and the top of the post; null = the coloured card with the big text. */
+  coverImage: string | null;
   featured: boolean;
   author: string;
   publishedAt: string | null;
@@ -584,6 +588,7 @@ export interface BlogPostInput {
   category: string;
   cover: string;
   color: string;
+  coverImage: string | null;
   featured: boolean;
   published: boolean;
   authorId: string | null;
@@ -604,6 +609,7 @@ export interface AdminBlogRow {
   category: string;
   cover: string;
   color: string;
+  coverImage: string | null;
   featured: boolean;
   published: boolean;
   publishedAt: string | null;
@@ -611,6 +617,20 @@ export interface AdminBlogRow {
   author: string | null;
   /** "en" plus every language with a translated title */
   languages: string[];
+}
+
+/** A picture in the blog's image library (admin post editor). */
+export interface BlogImage {
+  id: string;
+  /** /api/public/blog/images/<id> */
+  url: string;
+  name: string;
+  alt: string;
+  type: string;
+  size: number;
+  width: number;
+  height: number;
+  createdAt: string;
 }
 
 export interface AdminBlogMeta {

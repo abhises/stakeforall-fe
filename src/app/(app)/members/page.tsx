@@ -1,5 +1,6 @@
 "use client";
 
+import { languageLabel } from "@/components/app/LanguagesField";
 import Link from "next/link";
 import { Authed } from "@/components/app/AppShell";
 import { useCallback, useState } from "react";
@@ -121,7 +122,7 @@ function MemberTile({ m }: { m: MemberCard }) {
         ))}
         {m.skills.length === 0 && <li className="text-xs text-muted">No skills listed</li>}
       </ul>
-      <p className="mt-3 text-xs text-muted">{m.languages.join(" · ")}</p>
+      <p className="mt-3 text-xs text-muted">{m.languages.map((l) => languageLabel(l, m.languageLevels)).join(" · ")}</p>
       <div className="mt-auto flex items-end justify-between border-t border-line pt-3 mt-4">
         <div className="text-xs">
           <p className="flex items-center gap-1.5 font-medium">

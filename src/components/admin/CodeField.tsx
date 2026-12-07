@@ -19,6 +19,7 @@ export function CodeField({
   placeholder,
   readOnly,
   label,
+  onReady,
 }: {
   lang: keyof typeof LANGS;
   value: string;
@@ -26,6 +27,8 @@ export function CodeField({
   placeholder?: string;
   readOnly?: boolean;
   label: string;
+  /** The editor, once it exists: lets the post editor insert text at the cursor. */
+  onReady?: (view: EditorView) => void;
 }) {
   return (
     <div className="h-[calc(100vh-17rem)] min-h-80 overflow-hidden rounded-2xl bg-white text-[13px] ring-1 ring-line [&_.cm-editor]:h-full [&_.cm-theme]:h-full" aria-label={label}>
@@ -38,6 +41,7 @@ export function CodeField({
         editable={!readOnly}
         basicSetup={{ foldGutter: true, highlightActiveLine: !readOnly }}
         onChange={onChange}
+        onCreateEditor={onReady}
       />
     </div>
   );

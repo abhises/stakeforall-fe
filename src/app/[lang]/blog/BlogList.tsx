@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- blog pictures are resized when uploaded */
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
@@ -48,9 +49,13 @@ export function BlogList() {
 
       {featured && (
         <Link href={`/blog/${featured.slug}`} className="card mt-8 grid overflow-hidden transition-shadow hover:shadow-lg md:grid-cols-2">
-          <div className={`flex min-h-52 items-end p-8 ${COVER_BG[featured.color] ?? "bg-lime"}`}>
-            <span className="text-7xl font-bold sm:text-8xl">{featured.cover}</span>
-          </div>
+          {featured.coverImage ? (
+            <img src={featured.coverImage} alt="" className="h-full min-h-52 w-full object-cover" />
+          ) : (
+            <div className={`flex min-h-52 items-end p-8 ${COVER_BG[featured.color] ?? "bg-lime"}`}>
+              <span className="text-7xl font-bold sm:text-8xl">{featured.cover}</span>
+            </div>
+          )}
           <div className="flex flex-col justify-center p-6 sm:p-10">
             <p className="eyebrow">{t("Featured")} · {t(featured.category)} · {t("{n} min read", { n: featured.readMinutes })}</p>
             <h2 className="mt-3 text-3xl font-bold sm:text-4xl">{featured.title}</h2>
@@ -73,9 +78,13 @@ function PostCard({ p }: { p: BlogCard }) {
   const locale = useLocale();
   return (
     <Link href={`/blog/${p.slug}`} className="card flex flex-col overflow-hidden transition-shadow hover:shadow-lg">
-      <div className={`flex h-32 items-end px-6 pb-3 ${COVER_BG[p.color] ?? "bg-lime"}`}>
-        <span className="text-5xl font-bold">{p.cover}</span>
-      </div>
+      {p.coverImage ? (
+        <img src={p.coverImage} alt="" loading="lazy" className="h-40 w-full object-cover" />
+      ) : (
+        <div className={`flex h-32 items-end px-6 pb-3 ${COVER_BG[p.color] ?? "bg-lime"}`}>
+          <span className="text-5xl font-bold">{p.cover}</span>
+        </div>
+      )}
       <div className="flex flex-1 flex-col p-6">
         <p className="eyebrow">{t(p.category)} · {t("{n} min read", { n: p.readMinutes })}</p>
         <h3 className="mt-2 text-xl font-bold">{p.title}</h3>

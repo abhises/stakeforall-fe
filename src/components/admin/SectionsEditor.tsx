@@ -1,6 +1,7 @@
 "use client";
 
-/* eslint-disable @next/next/no-img-element -- previews of image links typed by admins */
+import type { BlogImage } from "@/lib/types";
+import { ImageField } from "./MediaPicker";
 import { useMemo, useState } from "react";
 import { fillLabel, newSection, newSectionId, SECTION_BY_TYPE, SECTION_DEFS, type FieldDef, type SectionDef } from "@/components/sections/defs";
 import { Modal } from "@/components/ui";
@@ -164,7 +165,15 @@ export function FieldsForm({ fields, value, hint, onChange }: { fields: FieldDef
   return (
     <div className="space-y-4">
       {fields.map((f) => (
-        <FieldInput key={f.key} field={f} value={value[f.key]} hint={hint?.[f.key]} onChange={(v) => onChange({ ...value, [f.key]: v })} />
+        <FieldInput
+          key={f.key}
+          field={f}
+          value={value[f.key]}
+          hint={hint?.[f.key]}
+          onChange={(v) => onChange({ ...value, [f.key]: v })}
+          // A picture from the library brings its description along when the section has none yet.
+          onPickImage={(img) => onChange({ ...value, [f.key]: img.url, ...(img.alt && !asText(value.alt) ? { alt: img.alt } : {}) })}
+        />
       ))}
     </div>
   );
@@ -172,7 +181,19 @@ export function FieldsForm({ fields, value, hint, onChange }: { fields: FieldDef
 
 const asText = (v: unknown) => (typeof v === "string" ? v : "");
 
-function FieldInput({ field: f, value, hint, onChange }: { field: FieldDef; value: unknown; hint?: unknown; onChange: (v: unknown) => void }) {
+function FieldInput({
+  field: f,
+  value,
+  hint,
+  onChange,
+  onPickImage,
+}: {
+  field: FieldDef;
+  value: unknown;
+  hint?: unknown;
+  onChange: (v: unknown) => void;
+  onPickImage?: (img: BlogImage) => void;
+}) {
   const str = asText(value);
   const placeholder = asText(hint) || f.placeholder;
   const help = f.help ? <span className="mt-1 block text-xs text-muted">{f.help}</span> : null;
@@ -204,14 +225,7 @@ function FieldInput({ field: f, value, hint, onChange }: { field: FieldDef; valu
       );
     case "image":
       return (
-        <div>
-          <label className="block">
-            <span className="label">{f.label}</span>
-            <input type="url" value={str} placeholder={placeholder} onChange={(e) => onChange(e.target.value)} className="input" />
-          </label>
-          {help}
-          {/^https:\/\//.test(str) && <img src={str} alt="" className="mt-2 aspect-[3/2] w-full rounded-lg bg-paper object-cover" />}
-        </div>
+        <ImageField label={f.label} value={str} placeholder={asText(hint) || undefined} help={f.help} onChange={onChange} onPick={onPickImage} />
       );
     case "list":
       return (

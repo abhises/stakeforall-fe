@@ -13,8 +13,10 @@ import { LOCALE_NAMES, LOCALES, type Locale } from "@/i18n/config";
 import { fileTexts } from "@/i18n/dictionaries";
 import { api } from "@/lib/api";
 import { autoJsonLd, prettyHtml } from "@/lib/postCode";
-import type { AdminBlogMeta, BlogPostFull, BlogPostInput, BlogTranslation, Section } from "@/lib/types";
+import type { AdminBlogMeta, BlogImage, BlogPostFull, BlogPostInput, BlogTranslation, Section } from "@/lib/types";
+import type { EditorView } from "@codemirror/view";
 import { CodeField } from "./CodeField";
+import { ImageField, MediaPicker } from "./MediaPicker";
 import { SectionsEditor } from "./SectionsEditor";
 
 const slugify = (s: string) =>
@@ -40,6 +42,7 @@ const BLANK: BlogPostInput = {
   category: "Sprints",
   cover: "",
   color: "lime",
+  coverImage: null,
   featured: false,
   published: false,
   authorId: null,
@@ -93,6 +96,9 @@ export function PostEditor({ id }: { id?: string }) {
   /** The HTML the sections make, shown read-only in the HTML tab. */
   const [generated, setGenerated] = useState("");
   const genRef = useRef<HTMLDivElement>(null);
+  /** The HTML code editor, for "+ Image" at the cursor. */
+  const htmlView = useRef<EditorView | null>(null);
+  const [insertPicker, setInsertPicker] = useState(false);
   const [mobile, setMobile] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -230,6 +236,7 @@ export function PostEditor({ id }: { id?: string }) {
     category: form.category,
     cover: form.cover,
     color: form.color,
+    coverImage: form.coverImage,
     featured: form.featured,
     author: meta?.authors.find((a) => a.id === form.authorId)?.name ?? "Stakeforall",
     publishedAt: publishedAt ?? new Date().toISOString(),
@@ -259,6 +266,21 @@ export function PostEditor({ id }: { id?: string }) {
       </div>
     </div>
   );
+
+  /** Puts a picture at the cursor in the HTML editor (or at the end, if the editor isn't ready). */
+  function insertImage(img: BlogImage) {
+    const esc = (t: string) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const tag = `<img src="${img.url}" alt="${esc(img.alt)}"${img.width ? ` width="${img.width}" height="${img.height}"` : ""} loading="lazy">`;
+    const view = htmlView.current;
+    if (view) {
+      view.dispatch(view.state.replaceSelection(tag));
+      view.focus();
+      return;
+    }
+    const current = translating ? tr.html : form.html;
+    if (translating) patchTr({ html: `${current}\n${tag}` });
+    else patch({ html: `${current}\n${tag}` });
+  }
 
   function editorPane() {
     if (tab === "css")
@@ -315,6 +337,11 @@ export function PostEditor({ id }: { id?: string }) {
             ) : (
               <span>Written by hand{translating ? ` · ${LOCALE_NAMES[lang]}` : ""}. Links to other sites open in a new tab.</span>
             )}
+            {!missing && (
+              <button onClick={() => setInsertPicker(true)} title="Upload or pick a picture and put it at the cursor" className="btn-line px-3 py-1.5 text-xs">
+                + Image
+              </button>
+            )}
             {!translating &&
               (confirmSections ? (
                 <span className="ml-auto flex items-center gap-1 rounded-lg bg-alert px-2 py-1 text-alert-ink">
@@ -332,7 +359,11 @@ export function PostEditor({ id }: { id?: string }) {
             value={translating ? tr.html : form.html}
             placeholder={translating ? "Empty: the English HTML is shown" : "<h2>…</h2>\n<p>…</p>"}
             onChange={(v) => (translating ? patchTr({ html: v }) : patch({ html: v }))}
+            onReady={(v) => {
+              htmlView.current = v;
+            }}
           />
+          <MediaPicker open={insertPicker} onClose={() => setInsertPicker(false)} onPick={insertImage} />
         </>
       );
     }
@@ -461,6 +492,12 @@ export function PostEditor({ id }: { id?: string }) {
                   </select>
                 </label>
               </div>
+              <ImageField
+                label="Cover image"
+                value={form.coverImage ?? ""}
+                onChange={(v) => patch({ coverImage: v.trim() || null })}
+                help="Optional. Shown on the blog card and at the top of the post. Without one, the card shows its colour and big text."
+              />
               <fieldset className="rounded-xl p-3 ring-1 ring-line">
                 <legend className="px-1 font-mono text-[11px] uppercase tracking-widest text-muted">Card</legend>
                 <div className="flex items-end gap-3">

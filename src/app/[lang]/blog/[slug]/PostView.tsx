@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- blog pictures are resized when uploaded */
 
 import Link from "next/link";
 import { useCallback, useEffect } from "react";
@@ -51,6 +52,11 @@ export function PostArticle({ post, selected, preview }: { post: BlogPostFull; s
           <p className="mt-6 text-sm text-ink/70">{post.author} · {postDate(post.publishedAt, locale)}</p>
         </div>
       </header>
+      {post.coverImage && (
+        <div className="mx-auto max-w-4xl px-5 pt-10 sm:px-6 sm:pt-14">
+          <img src={post.coverImage} alt="" className="aspect-[16/9] w-full rounded-2xl bg-paper object-cover" />
+        </div>
+      )}
       <div className="post-body px-5 py-12 sm:px-6 sm:py-16">
         {post.css.trim() && <style>{scopeCss(post.css)}</style>}
         {post.html ? (

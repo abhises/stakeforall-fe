@@ -1,5 +1,6 @@
 "use client";
 
+import { languageLabel } from "@/components/app/LanguagesField";
 import Link from "next/link";
 import { useCallback } from "react";
 import { useSession } from "@/components/AuthProvider";
@@ -49,7 +50,7 @@ export function MemberProfile({ id }: { id: string }) {
           {m.languages.length > 0 && (
             <>
               <p className="eyebrow mt-6">Languages</p>
-              <p className="mt-2 text-sm">{m.languages.join(" · ")}</p>
+              <p className="mt-2 text-sm">{m.languages.map((l) => languageLabel(l, m.languageLevels)).join(" · ")}</p>
             </>
           )}
         </section>

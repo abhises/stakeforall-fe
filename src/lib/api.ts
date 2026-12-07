@@ -115,6 +115,7 @@ export const api = {
   // projects
   projects: (offset = 0, limit = 20) => request<Page<ProjectListItem>>(`/projects${qs(pg(offset, limit))}`),
   project: (slug: string) => request<ProjectDetail>(`/projects/${slug}`),
+  requestChannelAccess: (slug: string, discordUsername: string) => post<void>(`/projects/${slug}/channel-request`, { discordUsername }),
   joinProject: (slug: string, weeklyHours: number) => post<ProjectDetail>(`/projects/${slug}/join`, { weeklyHours }),
   leaveProject: (slug: string) => post<ProjectDetail>(`/projects/${slug}/leave`),
   setStage: (slug: string, stage: string, milestoneTitle?: string) =>
@@ -152,6 +153,7 @@ export const api = {
     bio?: string;
     funTitle?: string;
     linkedinUrl?: string;
+    discordUsername?: string;
     showOnAbout?: boolean;
     freeHours?: number;
     languages?: { name: string; level: string }[];

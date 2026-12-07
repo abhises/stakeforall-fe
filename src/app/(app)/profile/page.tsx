@@ -99,6 +99,7 @@ function ProfilePage() {
         bio: String(f.get("bio")),
         funTitle: String(f.get("funTitle")),
         linkedinUrl: String(f.get("linkedinUrl")),
+        discordUsername: String(f.get("discordUsername")),
         showOnAbout: f.get("showOnAbout") === "on",
         freeHours: Number(f.get("freeHours")),
         languages,
@@ -188,6 +189,9 @@ function ProfilePage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Hours free a week" hint="For new startups. Shown in the member directory.">
             <input name="freeHours" type="number" min={0} max={60} defaultValue={me.freeHours} required className="input" />
+          </Field>
+          <Field label="Discord username" hint="Team chat happens in Discord. Admins use it to add you to startup channels.">
+            <input name="discordUsername" maxLength={37} defaultValue={me.discordUsername} className="input" placeholder="e.g. anna_h" autoComplete="off" />
           </Field>
         </div>
 

@@ -31,6 +31,7 @@ export interface MemberCard {
   /** Profile name parts; `name` is the full name shown everywhere */
   firstName: string;
   lastName: string;
+  discordUsername: string;
   languages: string[];
   /** How well they speak each language: { Dutch: "native" } */
   languageLevels: Record<string, string>;
@@ -108,7 +109,8 @@ export interface ProjectDetail {
   }[];
   teamWeeklyHours: number;
   skillFamilies: number;
-  viewer: { onTeam: boolean; isLead: boolean };
+  /** channelRequested: the viewer asked for access to the Discord channel */
+  viewer: { onTeam: boolean; isLead: boolean; channelRequested: boolean };
   pendingLogs: { id: string; memberName: string; date: string; hours: number; note: string; skill: string; points: number }[];
   continuationVote: { votes: number; myVote: boolean | null; continueWeight: number; stopWeight: number; totalWeight: number };
 }

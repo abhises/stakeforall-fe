@@ -1,5 +1,6 @@
 "use client";
 
+import { ChannelAccess } from "./ChannelAccess";
 import Link from "next/link";
 import { useCallback, useState, type FormEvent } from "react";
 import { useAuth, useSession } from "@/components/AuthProvider";
@@ -66,10 +67,7 @@ export function ProjectView({ slug }: { slug: string }) {
           stakeforall.com / <Link href="/projects" className="hover:text-ink">Startups</Link> / <span className="text-ink">{p.name}</span>
         </p>
         <div className="flex flex-wrap items-center gap-2">
-          <span className="rounded-lg bg-white px-3 py-2 text-xs text-muted ring-1 ring-line">
-            Team chat happens in Discord <span className="font-mono font-semibold text-ink">{p.chatChannel}</span>
-          </span>
-          <Link href={`/projects/${slug}/workspace`} className="btn-line">Workspace</Link>
+          <ChannelAccess slug={slug} channel={p.chatChannel} requested={p.viewer.channelRequested} isLead={p.viewer.isLead} />
           <a href={`/s/${slug}`} target="_blank" rel="noopener" className="btn-line">Public page</a>
           {p.viewer.onTeam && p.stage !== "stopped" && (
             <button onClick={() => setLogOpen(true)} className="btn-dark">

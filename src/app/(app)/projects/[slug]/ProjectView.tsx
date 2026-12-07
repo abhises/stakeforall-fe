@@ -84,7 +84,7 @@ export function ProjectView({ slug }: { slug: string }) {
           stakeforall.com / <Link href="/projects" className="hover:text-ink">Startups</Link> / <span className="text-ink">{p.name}</span>
         </p>
         <div className="flex flex-wrap items-center gap-2">
-          <ChannelAccess slug={slug} channel={p.chatChannel} requested={p.viewer.channelRequested} isLead={p.viewer.isLead} />
+          <ChannelAccess slug={slug} channel={p.chatChannel} requested={p.viewer.channelRequested} isLead={p.viewer.isLead} invite={p.discordInvite} />
           <Link href={`/projects/${slug}/workspace`} className="btn-line">Workspace</Link>
           <a href={`/s/${slug}`} target="_blank" rel="noopener" className="btn-line">Public page</a>
           {canLog && (

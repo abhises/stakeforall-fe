@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { AdminOnly, useAdminCounts } from "@/components/admin/AdminShell";
-import { ErrorBox, Loading, PageHeader } from "@/components/ui";
+import { useState, type FormEvent } from "react";
+import { ErrorBox, Field, Loading, PageHeader } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useResource } from "@/lib/hooks";
 
@@ -59,6 +60,8 @@ function Overview() {
         </ul>
       </section>
 
+      <DiscordSettings />
+
       {seats.data && seats.data.length > 0 && (
         <section id="tools" className="card mt-6 overflow-hidden">
           <h2 className="px-5 pt-5 pb-3 text-lg font-bold">Tool seat requests</h2>
@@ -80,5 +83,71 @@ function Overview() {
         </section>
       )}
     </div>
+  );
+}
+
+/** The invite link members get from "Request access" on a startup page. */
+function DiscordSettings() {
+  const { data, reload } = useResource(api.adminSettings);
+  if (!data) return null;
+  return <DiscordForm key={data.discordInvite} value={data.discordInvite} onSaved={() => void reload()} />;
+}
+
+function DiscordForm({ value, onSaved }: { value: string; onSaved: () => void }) {
+  const [invite, setInvite] = useState(value);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [saved, setSaved] = useState(false);
+
+  async function save(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    setSaved(false);
+    try {
+      await api.saveAdminSettings({ discordInvite: invite });
+      setSaved(true);
+      onSaved();
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="card mt-6 p-5">
+      <h2 className="text-lg font-bold">Discord</h2>
+      <p className="mt-1 max-w-2xl text-sm text-muted">
+        Members see this link when they click <strong>Request access</strong> on a startup page, so they can join the server first. Startup channels stay
+        private: the lead or an admin adds each person after the request.
+      </p>
+      <form onSubmit={save} className="mt-4 flex flex-wrap items-end gap-2">
+        <div className="min-w-64 flex-1">
+          <Field label="Server invite link" error={error || undefined}>
+            <input
+              value={invite}
+              onChange={(e) => {
+                setInvite(e.target.value);
+                setSaved(false);
+              }}
+              placeholder="https://discord.gg/AbC123"
+              className="input"
+            />
+          </Field>
+        </div>
+        <button disabled={busy || invite === value} className="btn-dark">{busy ? "Saving…" : "Save"}</button>
+        {saved && <span className="pb-2 text-sm text-lime-deep">Saved</span>}
+      </form>
+      <details className="mt-3 text-xs text-muted">
+        <summary className="cursor-pointer">How to get a link that never expires</summary>
+        <ol className="mt-2 list-decimal space-y-1 pl-5">
+          <li>In Discord, open the server menu (the server name at the top left) → <strong>Invite People</strong>.</li>
+          <li>Click <strong>Edit invite link</strong>, set <em>Expire after</em> to <strong>Never</strong> and <em>Max number of uses</em> to <strong>No limit</strong>.</li>
+          <li>Generate a new link, copy it and paste it here.</li>
+          <li>Tip: invite to a public channel such as #welcome-and-rules, not a startup channel.</li>
+        </ol>
+      </details>
+    </section>
   );
 }

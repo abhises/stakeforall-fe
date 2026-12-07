@@ -233,6 +233,8 @@ export const api = {
   changePassword: (currentPassword: string, newPassword: string) => post<void>("/auth/change-password", { currentPassword, newPassword }),
   declineApplication: (id: string) => post<Application>(`/admin/applications/${id}/decline`),
   adminOverview: () => request<AdminOverview>("/admin/overview"),
+  adminSettings: () => request<{ discordInvite: string }>("/admin/settings"),
+  saveAdminSettings: (data: { discordInvite: string }) => put<{ discordInvite: string }>("/admin/settings", data),
   notifications: (cursor?: string) => request<NotificationPage>(`/notifications${qs({ cursor })}`),
   markNotificationRead: (id: string, read = true) => post<{ unread: number }>(`/notifications/${encodeURIComponent(id)}/read`, { read }),
   markAllNotificationsRead: () => post<{ unread: number }>("/notifications/read-all"),

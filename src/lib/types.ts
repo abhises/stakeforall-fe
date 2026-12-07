@@ -109,6 +109,8 @@ export interface ProjectDetail {
   }[];
   /** Hours logged since Monday, and how many of them wait for the lead */
   hoursThisWeek: { total: number; pending: number };
+  /** Invite link to the community Discord server ("" until an admin sets it) */
+  discordInvite: string;
   tasksDone: number;
   tasksLocked: boolean;
   hoursWorked: number;

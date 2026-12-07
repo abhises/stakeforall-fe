@@ -96,7 +96,7 @@ export const api = {
   publicTeam: () =>
     request<{ id: string; name: string; initials: string; funTitle: string; linkedinUrl: string | null; avatarUrl: string | null }[]>("/public/team"),
   stats: () => request<{ startups: number; inSprint: number; companies: number; members: number }>("/public/stats"),
-  apply: (data: { kind: "member" | "startup"; name: string; email: string; skills: string[]; idea: string }) =>
+  apply: (data: { kind: "member" | "startup"; name: string; email: string; skills: string[]; idea: string; url?: string }) =>
     post<{ id: string }>("/public/applications", data),
 
   // auth

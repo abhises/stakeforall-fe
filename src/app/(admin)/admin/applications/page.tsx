@@ -79,6 +79,11 @@ function Applications() {
                 {[a.skills.join(", "), a.hoursPerWeek, `applied ${shortDate(a.createdAt).toLowerCase()}`].filter(Boolean).join(" · ")}
               </p>
               {a.idea && <p className="mt-1 text-sm">&quot;{a.idea}&quot;</p>}
+              {a.url && (
+                <a href={a.url} target="_blank" rel="noopener noreferrer nofollow" className="mt-1 inline-block break-all text-sm font-medium underline underline-offset-4">
+                  {a.url.replace(/^https?:\/\//, "")}
+                </a>
+              )}
             </div>
             <div className="flex gap-2">
               <button onClick={() => void act(() => api.declineApplication(a.id))} className="btn-line py-1.5">Decline</button>

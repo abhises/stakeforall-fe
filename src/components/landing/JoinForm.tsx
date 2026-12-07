@@ -28,6 +28,7 @@ export function JoinForm() {
         email: String(form.get("email")),
         skills,
         idea: String(form.get("idea") ?? ""),
+        url: kind === "startup" ? String(form.get("url") ?? "") : "",
       });
       setDone(String(form.get("name")).split(" ")[0] ?? "");
     } catch (err) {
@@ -114,13 +115,20 @@ export function JoinForm() {
         <textarea name="idea" rows={3} maxLength={2000} required={kind === "startup"} className="input" />
       </label>
 
+      {kind === "startup" && (
+        <label className="mt-5 block">
+          <span className="label">Website or demo link (optional)</span>
+          <input name="url" type="text" inputMode="url" maxLength={300} autoComplete="url" className="input" placeholder="yourstartup.com" />
+        </label>
+      )}
+
       {error && (
         <div className="mt-4">
           <ErrorBox error={error} />
         </div>
       )}
       <button disabled={busy} className="btn-dark mt-6 w-full py-3">
-        {busy ? "Sending…" : kind === "member" ? "Join Stakeforall" : "Hand over my startup"}
+        {busy ? "Sending…" : "Join Stakeforall"}
       </button>
     </form>
   );

@@ -252,6 +252,7 @@ export interface Application {
   skills: string[];
   hoursPerWeek: string;
   idea: string;
+  url: string;
   status: "pending" | "approved" | "declined";
   createdAt: string;
 }

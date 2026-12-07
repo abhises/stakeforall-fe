@@ -34,7 +34,7 @@ function Applications() {
   const data = waiting.data;
   const error = waiting.error ?? done.error;
   const reload = () => Promise.all([waiting.reload(), done.reload()]);
-  const [approved, setApproved] = useState<{ name: string; email: string; tempPassword: string } | null>(null);
+  const [approved, setApproved] = useState<{ name: string; email: string; emailSent: boolean; setupUrl: string | null } | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
 
   const act = (fn: () => Promise<unknown>) => {
@@ -53,10 +53,20 @@ function Applications() {
       <PageHeader eyebrow="Admin area" title="Applications" />
       {approved && (
         <div className="mb-4 rounded-2xl bg-lime p-5">
-          <p className="font-semibold">{approved.name} is now a member. Send them their login. The password is shown only once:</p>
-          <p className="mt-2 font-mono text-sm">
-            {approved.email} · temporary password <span className="rounded bg-white px-1.5 py-0.5">{approved.tempPassword}</span>
-          </p>
+          {approved.emailSent ? (
+            <p className="font-semibold">
+              {approved.name} is now a member. We emailed {approved.email} a link to set their password.
+            </p>
+          ) : (
+            <>
+              <p className="font-semibold">
+                {approved.name} is now a member, but the welcome email couldn&apos;t be sent. Send them this link yourself (it works once, for 7 days):
+              </p>
+              <p className="mt-2 break-all font-mono text-xs">
+                <span className="rounded bg-white px-1.5 py-0.5">{approved.setupUrl}</span>
+              </p>
+            </>
+          )}
           <button onClick={() => setApproved(null)} className="mt-3 text-sm font-semibold underline">Done</button>
         </div>
       )}
@@ -91,7 +101,7 @@ function Applications() {
                 onClick={() =>
                   void act(async () => {
                     const r = await api.approveApplication(a.id);
-                    setApproved({ name: a.name, email: r.email, tempPassword: r.tempPassword });
+                    setApproved({ name: a.name, email: r.email, emailSent: r.emailSent, setupUrl: r.setupUrl });
                   })
                 }
                 className="btn-lime py-1.5"

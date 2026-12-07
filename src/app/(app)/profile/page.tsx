@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { Authed } from "@/components/app/AppShell";
 import { useAuth, useSession } from "@/components/AuthProvider";
-import { Avatar, ErrorBox, Field, PageHeader } from "@/components/ui";
+import { Avatar, ErrorBox, Field, PageHeader, PasswordInput } from "@/components/ui";
 import { api } from "@/lib/api";
 import { ALL_SKILLS } from "@/lib/format";
 
@@ -215,6 +215,62 @@ function ProfilePage() {
           {saved && <span className="text-sm font-medium text-lime-deep">Saved.</span>}
         </div>
       </form>
+      <ChangePassword email={me.email} />
     </div>
+  );
+}
+
+function ChangePassword({ email }: { email: string }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const formEl = e.currentTarget;
+    const f = new FormData(formEl);
+    const next = String(f.get("newPassword"));
+    setDone(false);
+    if (next !== String(f.get("confirm"))) return setError("The two new passwords don't match");
+    setBusy(true);
+    setError(null);
+    try {
+      await api.changePassword(String(f.get("currentPassword")), next);
+      formEl.reset();
+      setDone(true);
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="card mt-6 space-y-4 p-6">
+      <div>
+        <h2 className="text-lg font-bold">Change password</h2>
+        <p className="text-sm text-muted">You&apos;ll stay logged in here; other devices are logged out.</p>
+      </div>
+      <input type="email" name="username" value={email} autoComplete="username" readOnly hidden />
+      <div>
+        <label htmlFor="currentPassword" className="label">Current password</label>
+        <PasswordInput id="currentPassword" name="currentPassword" required autoComplete="current-password" />
+      </div>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label htmlFor="newPassword" className="label">New password</label>
+          <PasswordInput id="newPassword" name="newPassword" required minLength={8} maxLength={200} autoComplete="new-password" />
+        </div>
+        <div>
+          <label htmlFor="confirmPassword" className="label">Type it again</label>
+          <PasswordInput id="confirmPassword" name="confirm" required minLength={8} maxLength={200} autoComplete="new-password" />
+        </div>
+      </div>
+      {error && <ErrorBox error={error} />}
+      <div className="flex items-center gap-3">
+        <button disabled={busy} className="btn-dark">{busy ? "Saving…" : "Change password"}</button>
+        {done && <span className="text-sm font-medium text-lime-deep">Password changed.</span>}
+      </div>
+    </form>
   );
 }

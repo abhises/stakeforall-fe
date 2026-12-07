@@ -49,7 +49,12 @@ export function LoginForm() {
         <input name="email" type="email" required autoComplete="email" className="input" placeholder="you@example.com" />
       </label>
       <div>
-        <label htmlFor="password" className="label">Password</label>
+        <div className="flex items-baseline justify-between gap-3">
+          <label htmlFor="password" className="label">Password</label>
+          <Link href="/forgot-password" className="mb-1.5 text-xs font-medium text-muted underline underline-offset-4 hover:text-ink">
+            Forgot password?
+          </Link>
+        </div>
         <PasswordInput id="password" name="password" required autoComplete="current-password" />
       </div>
       <label className="flex w-fit cursor-pointer items-center gap-2 text-sm">

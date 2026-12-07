@@ -23,15 +23,45 @@ function Members() {
   const fetcher = useCallback((offset: number, limit: number) => api.adminMembers(q.trim() || undefined, offset, limit), [q]);
   const { data, error, reload, loader, total } = usePaged(fetcher);
   const [actionError, setActionError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<{ text: string; link?: string } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const act = (fn: () => Promise<unknown>) => {
     setActionError(null);
+    setNotice(null);
     fn().then(reload, (e: Error) => setActionError(e.message));
   };
+  const sendLink = (id: string, name: string) =>
+    act(async () => {
+      const r = await api.sendPasswordLink(id);
+      setNotice(
+        r.emailSent
+          ? { text: `Emailed ${name} a link to set a new password.` }
+          : { text: `The email to ${name} couldn't be sent. Send them this link yourself (it works once, for 2 hours):`, link: r.setupUrl ?? undefined },
+      );
+    });
+  const remove = (id: string, name: string) =>
+    act(async () => {
+      setConfirmDelete(null);
+      const r = await api.deleteMember(id);
+      setNotice({
+        text:
+          r.mode === "removed"
+            ? `${name} was deleted.`
+            : `${name} was deleted. They had logged hours or votes, so those stay on the startups as "Deleted member"; their name, email and profile are gone.`,
+      });
+    });
 
   return (
     <div className="mx-auto max-w-6xl">
       <PageHeader eyebrow="Admin area" title="Members" />
       {actionError && <div className="mb-4"><ErrorBox error={actionError} /></div>}
+      {notice && (
+        <div className="mb-4 rounded-xl bg-lime/40 p-4 text-sm">
+          <p className="font-semibold">{notice.text}</p>
+          {notice.link && <p className="mt-2 break-all font-mono text-xs"><span className="rounded bg-white px-1.5 py-0.5">{notice.link}</span></p>}
+          <button onClick={() => setNotice(null)} className="mt-2 text-sm font-semibold underline">Done</button>
+        </div>
+      )}
       <section className="card overflow-hidden">
         <div className="flex flex-wrap items-end justify-between gap-3 px-5 pt-5 pb-4">
           <div>
@@ -53,6 +83,7 @@ function Members() {
                   <th className="th text-right">Startups</th>
                   <th className="th text-right">Points</th>
                   <th className="th text-right">Status</th>
+                  <th className="th text-right"><span className="sr-only">Actions</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -96,6 +127,37 @@ function Members() {
                         </button>
                       )}
                     </td>
+                    <td className="td text-right whitespace-nowrap">
+                      {m.id !== me.id &&
+                        (confirmDelete === m.id ? (
+                          <span className="inline-flex items-center gap-2">
+                            <span className="text-xs text-muted">Delete {m.name.split(" ")[0]}?</span>
+                            <button onClick={() => remove(m.id, m.name)} className="rounded-lg bg-alert px-3 py-1 text-xs font-semibold text-alert-ink">
+                              Yes, delete
+                            </button>
+                            <button onClick={() => setConfirmDelete(null)} className="rounded-lg px-2 py-1 text-xs font-semibold ring-1 ring-line hover:bg-paper">
+                              Cancel
+                            </button>
+                          </span>
+                        ) : (
+                          <span className="inline-flex gap-2">
+                            <button
+                              onClick={() => sendLink(m.id, m.name)}
+                              title="Email them a link to set a new password"
+                              className="rounded-lg px-3 py-1 text-xs font-semibold ring-1 ring-line hover:bg-paper"
+                            >
+                              Password link
+                            </button>
+                            <button
+                              onClick={() => setConfirmDelete(m.id)}
+                              title="Delete this member"
+                              className="rounded-lg px-3 py-1 text-xs font-semibold text-alert-ink ring-1 ring-line hover:bg-alert"
+                            >
+                              Delete
+                            </button>
+                          </span>
+                        ))}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -105,7 +167,7 @@ function Members() {
         )}
       </section>
       <p className="mt-3 text-xs text-muted">
-        &quot;Project lead&quot; comes from leading a startup. Click a status to suspend someone (it logs them out and blocks login) or restore them.
+        &quot;Project lead&quot; comes from leading a startup. Click a status to suspend someone (it logs them out and blocks login) or restore them. &quot;Password link&quot; emails them a link to set a new password. &quot;Delete&quot; removes the member for good.
       </p>
     </div>
   );

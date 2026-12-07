@@ -203,7 +203,15 @@ export const api = {
   // admin
   applications: (status: "pending" | "handled" | "all", offset = 0, limit = 20) =>
     request<Page<Application>>(`/admin/applications${qs({ status, ...pg(offset, limit) })}`),
-  approveApplication: (id: string) => post<{ memberId: string; email: string; tempPassword: string }>(`/admin/applications/${id}/approve`),
+  approveApplication: (id: string) =>
+    post<{ memberId: string; email: string; emailSent: boolean; setupUrl: string | null }>(`/admin/applications/${id}/approve`),
+  sendPasswordLink: (id: string) => post<{ emailSent: boolean; setupUrl: string | null }>(`/admin/members/${id}/password-link`),
+  deleteMember: (id: string) => request<{ mode: "removed" | "anonymised" }>(`/admin/members/${id}`, { method: "DELETE" }),
+  forgotPassword: (email: string) => post<void>("/auth/forgot-password", { email }),
+  passwordToken: (token: string) =>
+    request<{ purpose: "welcome" | "reset"; name: string; email: string }>(`/auth/password-token?token=${encodeURIComponent(token)}`),
+  setPassword: (token: string, password: string) => post<Session>("/auth/set-password", { token, password }),
+  changePassword: (currentPassword: string, newPassword: string) => post<void>("/auth/change-password", { currentPassword, newPassword }),
   declineApplication: (id: string) => post<Application>(`/admin/applications/${id}/decline`),
   adminOverview: () => request<AdminOverview>("/admin/overview"),
   notifications: (cursor?: string) => request<NotificationPage>(`/notifications${qs({ cursor })}`),

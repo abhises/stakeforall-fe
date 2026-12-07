@@ -68,6 +68,7 @@ export function ProjectView({ slug }: { slug: string }) {
         </p>
         <div className="flex flex-wrap items-center gap-2">
           <ChannelAccess slug={slug} channel={p.chatChannel} requested={p.viewer.channelRequested} isLead={p.viewer.isLead} />
+          <Link href={`/projects/${slug}/workspace`} className="btn-line">Workspace</Link>
           <a href={`/s/${slug}`} target="_blank" rel="noopener" className="btn-line">Public page</a>
           {p.viewer.onTeam && p.stage !== "stopped" && (
             <button onClick={() => setLogOpen(true)} className="btn-dark">

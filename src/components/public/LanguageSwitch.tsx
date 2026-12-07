@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { useLocale } from "@/i18n/client";
-import { LOCALES } from "@/i18n/config";
+import { hostFor, LOCALES } from "@/i18n/config";
 
 /** EN · FI: the same page in another language. /fi/about is redirected to fi.stakeforall.com/about by src/proxy.ts. */
 export function LanguageSwitch({ className = "", light }: { className?: string; /** on a white page */ light?: boolean }) {
@@ -27,7 +27,18 @@ function Links({ path, className, light }: { path: string; className: string; li
         l === locale ? (
           <span key={l} className={`rounded px-1.5 py-0.5 font-semibold ${light ? "text-ink" : "text-white"}`} aria-current="true">{l.toUpperCase()}</span>
         ) : (
-          <a key={l} href={`/${l}${path === "/" ? "" : path}`} hrefLang={l} className={`rounded px-1.5 py-0.5 ${light ? "text-muted hover:text-ink" : "text-white/50 hover:text-white"}`}>
+          <a
+            key={l}
+            href={`/${l}${path === "/" ? "" : path}`}
+            hrefLang={l}
+            // Go straight to the other language's host. The /en… address redirects there too, but the dev server
+            // shortens a redirect from fi.localhost to localhost into "/", which would keep you on the Finnish site.
+            onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+              e.preventDefault();
+              // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- another host, not an internal page
+              window.location.assign(`${window.location.protocol}//${hostFor(l, window.location.host)}${path}${window.location.search}`);
+            }} className={`rounded px-1.5 py-0.5 ${light ? "text-muted hover:text-ink" : "text-white/50 hover:text-white"}`}>
             {l.toUpperCase()}
           </a>
         ),

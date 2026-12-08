@@ -148,6 +148,22 @@ export function PitchView({ id }: { id: string }) {
         </article>
 
         <aside className="space-y-4">
+          {p.canEdit && p.status === "open" && (
+            <label className="card flex cursor-pointer items-start gap-3 p-5">
+              <input
+                type="checkbox"
+                checked={p.showOnWebsite}
+                onChange={(e) => void act(() => api.updatePitch(p.id, { showOnWebsite: e.target.checked }))}
+                className="mt-0.5 size-4 shrink-0 accent-ink"
+              />
+              <span>
+                <span className="block text-sm font-semibold">Share pitch on front page</span>
+                <span className="block text-xs text-muted">
+                  {p.showOnWebsite ? "Shown under Concepts on the public Our projects page." : "Only members can see it now."}
+                </span>
+              </span>
+            </label>
+          )}
           <div className="card p-5">
             <button
               onClick={() => void act(() => api.votePitch(p.id))}

@@ -203,7 +203,7 @@ export const api = {
     request<Page<Pitch>>(`/pitches${qs({ sort, matched: matched ? "true" : undefined, ...pg(offset, limit) })}`),
   pitch: (id: string) => request<PitchDetail>(`/pitches/${id}`),
   createPitch: (data: PitchInput) => post<{ id: string }>("/pitches", data),
-  updatePitch: (id: string, data: PitchInput) => patch<unknown>(`/pitches/${id}`, data),
+  updatePitch: (id: string, data: Partial<PitchInput>) => patch<unknown>(`/pitches/${id}`, data),
   deletePitch: (id: string, feedback = "") => request<void>(`/pitches/${id}`, { method: "DELETE", body: JSON.stringify({ feedback }) }),
   votePitch: (id: string) => post<{ voted: boolean }>(`/pitches/${id}/vote`),
   interest: (id: string, skill?: string) => post<{ interested: boolean }>(`/pitches/${id}/interest`, { skill }),

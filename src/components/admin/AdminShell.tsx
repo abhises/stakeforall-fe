@@ -24,6 +24,8 @@ const NAV: { href: string; label: string; count?: keyof Counts }[] = [
   { href: "/admin/expenses", label: "Expense claims", count: "expenses" },
   { href: "/admin/startups", label: "Startups" },
   { href: "/admin/blog", label: "Blog" },
+  /** The same Learning center members see; admins can delete any post from its post page. */
+  { href: "/learning", label: "Learning center" },
   { href: "/admin/texts", label: "Site texts" },
   { href: "/admin/roles", label: "Roles & permissions" },
 ];

@@ -66,7 +66,7 @@ function PitchesPage() {
         </>
       )}
       <Modal open={newOpen} onClose={() => setNewOpen(false)} title="New pitch">
-        <PitchForm />
+        <PitchForm onCancel={() => setNewOpen(false)} />
       </Modal>
     </div>
   );
@@ -116,15 +116,15 @@ function PitchCard({ p, now, onVote, onInterest }: { p: Pitch; now: number | nul
           <Link href={`/pitches/${p.id}`} className="text-lg font-bold hover:underline">{p.title}</Link>
           {r.ready && <span className="rounded-md bg-lime px-2 py-0.5 text-xs font-semibold">Ready to become a project</span>}
         </div>
-        <p className="mt-1 text-sm text-muted">{p.summary}</p>
-        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+        {p.summary && <p className="mt-1 text-sm text-muted">{p.summary}</p>}
+        {p.needs.length > 0 && <div className="mt-3 flex flex-wrap items-center gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-wider text-muted">Needs</span>
           {p.needs.map((n) => (
             <span key={n.skill} className={`rounded-md px-2 py-0.5 text-xs font-medium ${n.matchesYou ? "bg-lime" : "bg-paper"}`} title={n.matchesYou ? "Matches your skills" : undefined}>
               {n.matchesYou && "✓ "}{n.skill}
             </span>
           ))}
-        </div>
+        </div>}
         <p className="mt-3 text-xs text-muted">
           Pitched by {p.pitchedBy.name} · {now ? ago(p.createdAt, now) : ""} · {p.comments} comment{p.comments === 1 ? "" : "s"} ·{" "}
           <Link href={`/pitches/${p.id}`} className="font-semibold text-ink hover:underline">Read the full pitch →</Link>

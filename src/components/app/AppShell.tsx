@@ -118,6 +118,7 @@ export function Drawer({ open, onClose, children }: { open: boolean; onClose: ()
 const NAV = [
   { href: "/members", label: "Members" },
   { href: "/pitches", label: "Pitch board" },
+  { href: "/learning", label: "Learning center" },
   { href: "/help", label: "Help requests" },
   { href: "/profile", label: "My profile" },
 ];

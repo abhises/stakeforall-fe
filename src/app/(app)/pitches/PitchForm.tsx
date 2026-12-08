@@ -1,83 +1,182 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useSession } from "@/components/AuthProvider";
 import { ErrorBox, Field } from "@/components/ui";
-import { api } from "@/lib/api";
-import { ALL_SKILLS, MAIN_SKILLS } from "@/lib/format";
+import { api, fieldErrors } from "@/lib/api";
+import type { PitchInput } from "@/lib/types";
 
-/** New pitch, or an existing startup brought to the board (same flow, different wording). */
-export function PitchForm({ startup }: { startup?: boolean }) {
+const SUMMARY_WORDS = 150;
+const countWords = (s: string) => s.split(/\s+/).filter(Boolean).length;
+
+const KEYS: (keyof PitchInput)[] = [
+  "title", "summary", "problem", "whyNow", "prototypeUrl", "competitors", "strengths", "weaknesses", "opportunities", "threats", "extra",
+];
+
+/**
+ * The "New pitch" window: every field is optional. Also used for an existing startup brought to the board
+ * (`startup`, different wording) and, with `pitch`, for the pitcher editing their pitch later.
+ */
+export function PitchForm({
+  startup,
+  pitch,
+  onCancel,
+  onSaved,
+}: {
+  startup?: boolean;
+  /** Edit this pitch instead of posting a new one. */
+  pitch?: PitchInput & { id: string };
+  onCancel?: () => void;
+  onSaved?: () => void;
+}) {
   const me = useSession();
   const router = useRouter();
-  const [needs, setNeeds] = useState<string[]>([]);
-  const [more, setMore] = useState(false);
+  const [summary, setSummary] = useState(pitch?.summary ?? "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const toggle = (s: string) => setNeeds((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
+  const [fields, setFields] = useState<Record<string, string>>({});
+  const words = countWords(summary);
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
+    const data = Object.fromEntries(KEYS.map((k) => [k, String(f.get(k) ?? "").trim()])) as unknown as PitchInput;
     setBusy(true);
     setError(null);
+    setFields({});
     try {
-      const { id } = await api.createPitch({
-        title: String(f.get("title")),
-        summary: String(f.get("summary")),
-        body: String(f.get("body")),
-        needs,
-        mySkill: String(f.get("mySkill")),
-      });
-      router.push(`/pitches/${id}`);
+      if (pitch) {
+        await api.updatePitch(pitch.id, data);
+        setBusy(false);
+        onSaved?.();
+      } else {
+        const { id } = await api.createPitch(data);
+        router.push(`/pitches/${id}`);
+      }
     } catch (err) {
       setError((err as Error).message);
+      setFields(fieldErrors(err));
       setBusy(false);
     }
   }
 
   if (me.role === "observer") return <p className="text-sm text-muted">Observers can follow pitches but can&apos;t pitch.</p>;
 
+  const area = (name: keyof PitchInput, placeholder: string, rows = 3) => (
+    <textarea
+      name={name}
+      rows={rows}
+      maxLength={3000}
+      defaultValue={pitch?.[name]}
+      placeholder={placeholder}
+      aria-invalid={!!fields[name]}
+      className="input"
+    />
+  );
+
   return (
     <form onSubmit={submit} className="space-y-4">
-      <Field label={startup ? "Startup name" : "Name"}>
-        <input name="title" required maxLength={80} className="input" />
-      </Field>
-      <Field label="One-line summary">
-        <input name="summary" required maxLength={200} className="input" placeholder={startup ? "What it does today" : "Who it's for and what it does"} />
-      </Field>
-      <Field label={startup ? "Where it is now and what it needs" : "The full pitch"} hint="Customers, why now, and a first milestone you could hit in 6 months.">
-        <textarea name="body" rows={5} maxLength={5000} className="input" />
-      </Field>
-      <fieldset>
-        <legend className="label">Skills it needs</legend>
-        <div className="flex flex-wrap gap-1.5">
-          {(more ? ALL_SKILLS : MAIN_SKILLS).map((s) => (
-            <button
-              key={s}
-              type="button"
-              aria-pressed={needs.includes(s)}
-              onClick={() => toggle(s)}
-              className={`rounded-full px-3 py-1 text-xs font-medium ring-1 ${needs.includes(s) ? "bg-ink text-white ring-ink" : "ring-line hover:bg-paper"}`}
-            >
-              {s}
+      <p className="-mt-3 text-sm text-muted">
+        Every field is optional. Fill in what you know now. You can edit your pitch any time after you post it.
+      </p>
+
+      <Section title={startup ? "The startup" : "The idea"}>
+        <Field label={startup ? "Startup name / summary" : "Pitch title / summary"} error={fields.title}>
+          <input
+            name="title"
+            maxLength={80}
+            defaultValue={pitch?.title}
+            placeholder={startup ? "e.g. Folio, receipt bookkeeping for freelancers" : "e.g. Folio: AI-powered receipt bookkeeping"}
+            aria-invalid={!!fields.title}
+            className="input"
+          />
+        </Field>
+        <Field
+          label={startup ? "The startup in a couple of sentences" : "The pitch in a couple of sentences"}
+          error={fields.summary}
+          hint={
+            <span className="flex justify-between gap-3">
+              <span>Keep it short: people skim the board.</span>
+              <span className={`font-mono ${words > SUMMARY_WORDS ? "font-semibold text-alert-ink" : ""}`}>
+                {words} / {SUMMARY_WORDS} words
+              </span>
+            </span>
+          }
+        >
+          <textarea
+            name="summary"
+            rows={3}
+            maxLength={1500}
+            value={summary}
+            onChange={(e) => setSummary(e.target.value)}
+            placeholder={startup ? "What it does today, who uses it and what it needs." : "What it is, who it's for and why it would work."}
+            aria-invalid={!!fields.summary || words > SUMMARY_WORDS}
+            className="input"
+          />
+        </Field>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Problem" error={fields.problem}>{area("problem", "The pain point, in one or two sentences.")}</Field>
+          <Field label="Why now" error={fields.whyNow}>{area("whyNow", "What has changed that makes this possible today?")}</Field>
+        </div>
+        <Field label="Prototype" error={fields.prototypeUrl}>
+          <input
+            name="prototypeUrl"
+            type="url"
+            maxLength={500}
+            defaultValue={pitch?.prototypeUrl}
+            placeholder="https://… (Figma, Loom, Google Doc, live site)"
+            aria-invalid={!!fields.prototypeUrl}
+            className="input"
+          />
+        </Field>
+      </Section>
+
+      <Section title="The market">
+        <Field label="Competitors / alternatives" error={fields.competitors}>
+          {area("competitors", "What do people use today: other products, spreadsheets, an agency, nothing?", 2)}
+        </Field>
+      </Section>
+
+      <Section title="SWOT">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field label="Strengths" error={fields.strengths}>{area("strengths", "What gives this idea an edge?")}</Field>
+          <Field label="Weaknesses" error={fields.weaknesses}>{area("weaknesses", "What's missing or hard?")}</Field>
+          <Field label="Opportunities" error={fields.opportunities}>{area("opportunities", "Trends or openings you could use.")}</Field>
+          <Field label="Threats" error={fields.threats}>{area("threats", "What could stop it?")}</Field>
+        </div>
+      </Section>
+
+      <Section title="Anything else">
+        <Field label="Extra comments" error={fields.extra}>{area("extra", "Anything else people should know.", 2)}</Field>
+      </Section>
+
+      {error && <ErrorBox error={error} />}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+        <p className="text-xs text-muted">Only you can edit this pitch after it&apos;s posted.</p>
+        <div className="flex gap-2">
+          {onCancel && (
+            <button type="button" onClick={onCancel} className="btn-line">
+              Cancel
             </button>
-          ))}
-          <button type="button" onClick={() => setMore((m) => !m)} className="px-2 text-xs text-muted underline-offset-4 hover:underline">
-            {more ? "Fewer" : "More skills"}
+          )}
+          <button disabled={busy || words > SUMMARY_WORDS} className="btn-dark">
+            {busy ? "Saving…" : pitch ? "Save changes" : startup ? "Put it on the board" : "Post pitch"}
           </button>
         </div>
-      </fieldset>
-      <Field label="The skill you bring" hint="You count as the first interested person.">
-        <select name="mySkill" className="input">
-          {me.skills.map((s) => <option key={s.skill}>{s.skill}</option>)}
-        </select>
-      </Field>
-      {error && <ErrorBox error={error} />}
-      <button disabled={busy || needs.length === 0} className="btn-dark w-full">
-        {busy ? "Posting…" : startup ? "Put it on the board" : "Post pitch"}
-      </button>
+      </div>
     </form>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <fieldset className="space-y-4 border-t border-line pt-4">
+      <legend className="sr-only">{title}</legend>
+      <p aria-hidden className="font-mono text-[10px] font-semibold uppercase tracking-widest text-lime-deep">
+        {title}
+      </p>
+      {children}
+    </fieldset>
   );
 }

@@ -213,8 +213,25 @@ export interface Pitch {
   readiness: { interested: number; target: number; skillFamilies: number; ready: boolean };
 }
 
-export interface PitchDetail extends Omit<Pitch, "comments"> {
+/** The fields of the "New pitch" window. All optional; the pitcher can edit them later. */
+export interface PitchInput {
+  title: string;
+  summary: string;
+  problem: string;
+  whyNow: string;
+  prototypeUrl: string;
+  competitors: string;
+  strengths: string;
+  weaknesses: string;
+  opportunities: string;
+  threats: string;
+  extra: string;
+}
+
+export interface PitchDetail extends Omit<Pitch, "comments">, PitchInput {
+  /** The free-text pitch of older pitches (before the structured fields). */
   body: string;
+  canEdit: boolean;
   canConvert: boolean;
   comments: { id: string; body: string; createdAt: string; author: string; initials: string }[];
 }
@@ -512,7 +529,8 @@ export type NotificationKind =
   | "milestone"
   | "tool"
   | "review"
-  | "account";
+  | "account"
+  | "learning";
 
 export interface AppNotification {
   id: string;
@@ -679,4 +697,31 @@ export interface AdminBlogMeta {
   colors: string[];
   authors: { id: string; name: string }[];
   subscribers: number;
+}
+
+/** Learning center: a tip, something learned, or a screencast. */
+export interface LearningPost {
+  id: string;
+  title: string;
+  description: string;
+  links: string[];
+  skills: string[];
+  /** The startup it's about; null = any project. */
+  project: { slug: string; name: string } | null;
+  author: { id: string; name: string; initials: string };
+  createdAt: string;
+  likes: number;
+  likedByYou: boolean;
+  comments: number;
+}
+
+export interface LearningPostDetail extends LearningPost {
+  canDelete: boolean;
+  commentList: { id: string; body: string; createdAt: string; author: string; initials: string }[];
+}
+
+export interface LearningFilters {
+  skills: string[];
+  projects: { slug: string; name: string }[];
+  popular: { kind: "skill" | "project"; value: string; label: string }[];
 }

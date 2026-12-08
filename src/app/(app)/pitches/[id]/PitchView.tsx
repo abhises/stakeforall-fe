@@ -4,11 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useState, type FormEvent } from "react";
 import { useAuth, useSession } from "@/components/AuthProvider";
-import { Avatar, ErrorBox, Field, Loading, Segments } from "@/components/ui";
+import { Avatar, ErrorBox, Field, Loading, Modal, Segments } from "@/components/ui";
 import { api } from "@/lib/api";
 import { ago, MILESTONE_TYPES } from "@/lib/format";
 import { useNow, useResource } from "@/lib/hooks";
 import type { PitchDetail } from "@/lib/types";
+import { PitchForm } from "../PitchForm";
 
 export function PitchView({ id }: { id: string }) {
   const me = useSession();
@@ -18,6 +19,7 @@ export function PitchView({ id }: { id: string }) {
   const [skill, setSkill] = useState("");
   const [comment, setComment] = useState("");
   const [actionError, setActionError] = useState<string | null>(null);
+  const [editing, setEditing] = useState(false);
   const act = (fn: () => Promise<unknown>) => {
     setActionError(null);
     return fn().then(reload, (e: Error) => setActionError(e.message));
@@ -35,6 +37,16 @@ export function PitchView({ id }: { id: string }) {
       </p>
       {actionError && <div className="mb-4"><ErrorBox error={actionError} /></div>}
 
+      <Modal open={editing} onClose={() => setEditing(false)} title="Edit pitch">
+        <PitchForm
+          pitch={p}
+          onCancel={() => setEditing(false)}
+          onSaved={() => {
+            setEditing(false);
+            void reload();
+          }}
+        />
+      </Modal>
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <article className="card p-7">
           <div className="flex flex-wrap items-center gap-2">
@@ -45,7 +57,7 @@ export function PitchView({ id }: { id: string }) {
               r.ready && <span className="rounded-md bg-lime px-2 py-0.5 text-xs font-semibold">Ready to become a project</span>
             )}
           </div>
-          <p className="mt-2 text-lg text-muted">{p.summary}</p>
+          {p.summary && <p className="mt-2 text-lg whitespace-pre-line text-muted">{p.summary}</p>}
           <p className="mt-2 text-xs text-muted">Pitched by {p.pitchedBy.name} · {now ? ago(p.createdAt, now) : ""}</p>
           <div className="mt-4 flex flex-wrap gap-1.5">
             {p.needs.map((n) => (
@@ -54,7 +66,12 @@ export function PitchView({ id }: { id: string }) {
               </span>
             ))}
           </div>
-          <div className="mt-6 space-y-3 border-t border-line pt-6 leading-relaxed whitespace-pre-line">{p.body || "No details yet."}</div>
+          {p.canEdit && (
+            <button onClick={() => setEditing(true)} className="btn-line mt-4 py-1.5">
+              Edit pitch
+            </button>
+          )}
+          <PitchDetails p={p} />
 
           <section className="mt-8 border-t border-line pt-6">
             <h2 className="text-lg font-bold">Comments · {p.comments.length}</h2>
@@ -171,5 +188,59 @@ function ConvertCard({ p }: { p: PitchDetail }) {
       {error && <ErrorBox error={error} />}
       <button disabled={busy || !p.readiness.ready} className="btn-dark w-full">{busy ? "Starting…" : "Make it a startup"}</button>
     </form>
+  );
+}
+
+/** The structured pitch: only the parts the pitcher filled in. Older pitches show their free-text pitch. */
+function PitchDetails({ p }: { p: PitchDetail }) {
+  const block = (label: string, text: string) =>
+    text && (
+      <div key={label}>
+        <h3 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-lime-deep">{label}</h3>
+        <p className="mt-1.5 leading-relaxed whitespace-pre-line">{text}</p>
+      </div>
+    );
+  const swot = [
+    ["Strengths", p.strengths],
+    ["Weaknesses", p.weaknesses],
+    ["Opportunities", p.opportunities],
+    ["Threats", p.threats],
+  ].filter(([, t]) => t);
+  const empty = !p.body && !p.problem && !p.whyNow && !p.prototypeUrl && !p.competitors && swot.length === 0 && !p.extra;
+
+  return (
+    <div className="mt-6 space-y-6 border-t border-line pt-6">
+      {empty && <p className="text-muted">No details yet.</p>}
+      {p.body && <div className="leading-relaxed whitespace-pre-line">{p.body}</div>}
+      {(p.problem || p.whyNow) && (
+        <div className="grid gap-6 sm:grid-cols-2">
+          {block("Problem", p.problem)}
+          {block("Why now", p.whyNow)}
+        </div>
+      )}
+      {p.prototypeUrl && (
+        <div>
+          <h3 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-lime-deep">Prototype</h3>
+          <a href={p.prototypeUrl} target="_blank" rel="noopener noreferrer nofollow" className="mt-1.5 block break-all font-medium underline underline-offset-4 hover:text-lime-deep">
+            {p.prototypeUrl}
+          </a>
+        </div>
+      )}
+      {block("Competitors / alternatives", p.competitors)}
+      {swot.length > 0 && (
+        <div>
+          <h3 className="font-mono text-[10px] font-semibold uppercase tracking-widest text-lime-deep">SWOT</h3>
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            {swot.map(([label, text]) => (
+              <div key={label} className="rounded-xl bg-paper p-4">
+                <p className="text-sm font-semibold">{label}</p>
+                <p className="mt-1 text-sm leading-relaxed whitespace-pre-line">{text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+      {block("Extra comments", p.extra)}
+    </div>
   );
 }

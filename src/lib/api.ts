@@ -40,6 +40,10 @@ import type {
   Payout,
   Pitch,
   PitchDetail,
+  PitchInput,
+  LearningFilters,
+  LearningPost,
+  LearningPostDetail,
   ProjectDetail,
   ProjectListItem,
   Proposal,
@@ -196,13 +200,24 @@ export const api = {
   pitches: (sort: string, matched: boolean, offset = 0, limit = 20) =>
     request<Page<Pitch>>(`/pitches${qs({ sort, matched: matched ? "true" : undefined, ...pg(offset, limit) })}`),
   pitch: (id: string) => request<PitchDetail>(`/pitches/${id}`),
-  createPitch: (data: { title: string; summary: string; body: string; needs: string[]; mySkill: string }) =>
-    post<{ id: string }>("/pitches", data),
+  createPitch: (data: PitchInput) => post<{ id: string }>("/pitches", data),
+  updatePitch: (id: string, data: PitchInput) => patch<unknown>(`/pitches/${id}`, data),
   votePitch: (id: string) => post<{ voted: boolean }>(`/pitches/${id}/vote`),
   interest: (id: string, skill?: string) => post<{ interested: boolean }>(`/pitches/${id}/interest`, { skill }),
   comment: (id: string, body: string) => post<unknown>(`/pitches/${id}/comments`, { body }),
   convertPitch: (id: string, data: { slug: string; milestoneType: string; milestoneTitle: string }) =>
     post<{ slug: string }>(`/pitches/${id}/convert`, data),
+
+  // learning center
+  learning: (f: { q?: string; skill?: string; project?: string; sort?: string }, offset = 0, limit = 20) =>
+    request<Page<LearningPost>>(`/learning${qs({ ...f, ...pg(offset, limit) })}`),
+  learningFilters: () => request<LearningFilters>("/learning/filters"),
+  learningPost: (id: string) => request<LearningPostDetail>(`/learning/${id}`),
+  shareLearning: (data: { title: string; project?: string; description: string; links: string[]; skills: string[] }) =>
+    post<{ id: string }>("/learning", data),
+  likeLearning: (id: string) => post<{ liked: boolean }>(`/learning/${id}/like`),
+  commentLearning: (id: string, body: string) => post<unknown>(`/learning/${id}/comments`, { body }),
+  deleteLearning: (id: string) => del(`/learning/${id}`),
 
   // community
   communityCounts: () => request<{ proposals: number; help: number }>("/community/counts"),

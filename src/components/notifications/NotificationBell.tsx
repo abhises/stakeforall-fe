@@ -62,6 +62,7 @@ const KIND_GLYPH: Record<NotificationKind, string> = {
   tool: "⚙",
   review: "☆",
   account: "●",
+  learning: "✦",
 };
 
 function timeAgo(iso: string, now: number) {

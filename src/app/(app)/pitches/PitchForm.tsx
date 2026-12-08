@@ -173,7 +173,7 @@ export function PitchForm({
 
       {error && <ErrorBox error={error} />}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-        <p className="text-xs text-muted">Only you can edit this pitch after it&apos;s posted.</p>
+        <p className="text-xs text-muted">Only you (and admins) can edit this pitch after it&apos;s posted.</p>
         <div className="flex gap-2">
           {onCancel && (
             <button type="button" onClick={onCancel} className="btn-line">

@@ -1,4 +1,5 @@
 import type {
+  AdminHours,
   TaskDetail,
   TaskStatus,
   BlogImage,
@@ -257,7 +258,11 @@ export const api = {
   markNotificationRead: (id: string, read = true) => post<{ unread: number }>(`/notifications/${encodeURIComponent(id)}/read`, { read }),
   markAllNotificationsRead: () => post<{ unread: number }>("/notifications/read-all"),
   deleteNotification: (id: string) => request<{ unread: number }>(`/notifications/${encodeURIComponent(id)}`, { method: "DELETE" }),
-  adminCounts: () => request<{ applications: number; proofs: number; expenses: number }>("/admin/counts"),
+  adminCounts: () => request<{ applications: number; proofs: number; expenses: number; hours: number }>("/admin/counts"),
+  adminHours: (view: "flagged" | "questioned" | "all", offset = 0, limit = 20) =>
+    request<Page<AdminHours>>(`/admin/hours${qs({ view, ...pg(offset, limit) })}`),
+  reviewHours: (id: string, data: { action: "approve" | "question" | "reject"; hours?: number; note?: string }) =>
+    post<void>(`/admin/hours/${id}`, data),
   adminMembers: (q?: string, offset = 0, limit = 20) => request<Page<AdminMember>>(`/admin/members${qs({ q, ...pg(offset, limit) })}`),
   updateMember: (id: string, data: { role?: string; suspended?: boolean }) => patch<void>(`/admin/members/${id}`, data),
   proofs: (offset = 0, limit = 20) => request<Page<Proof>>(`/admin/proofs${qs(pg(offset, limit))}`),

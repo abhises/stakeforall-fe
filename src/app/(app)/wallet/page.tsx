@@ -300,13 +300,18 @@ function Ledger({ stakes }: { stakes: Wallet["stakes"] }) {
                   <td className="td">
                     {l.note}
                     <span className="block text-xs text-muted">{KIND_LABEL[l.kind]} · {l.skill}</span>
+                    {l.adminNote && (
+                      <span className={`mt-1 block rounded-md px-2 py-1 text-xs ${l.status === "questioned" ? "bg-alert text-alert-ink" : "bg-paper text-ink"}`}>
+                        Admin: {l.adminNote}
+                      </span>
+                    )}
                   </td>
                   <td className="td text-right font-mono">{l.hours}</td>
                   <td className="td text-right font-mono">{mult(l.skillMultiplier)}</td>
                   <td className="td text-right font-mono">{mult(l.tenureMultiplier)}</td>
-                  <td className="td text-right font-mono font-semibold">{l.status === "rejected" ? "–" : `+${pts(l.points)}`}</td>
+                  <td className="td text-right font-mono font-semibold">{l.status === "rejected" || l.status === "questioned" ? "–" : `+${pts(l.points)}`}</td>
                   <td className="td text-xs">
-                    {l.status === "pending" ? <span className="chip">Waiting</span> : l.status === "rejected" ? "Rejected" : l.approvedBy}
+                    {l.status === "pending" ? <span className="chip">Waiting</span> : l.status === "questioned" ? <span className="chip">Questioned</span> : l.status === "rejected" ? "Rejected" : l.approvedBy}
                   </td>
                 </tr>
               ))}

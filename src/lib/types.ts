@@ -181,8 +181,28 @@ export interface LedgerEntry {
   skillMultiplier: number;
   tenureMultiplier: number;
   points: number;
-  status: "pending" | "approved" | "rejected";
+  status: "pending" | "approved" | "rejected" | "questioned";
+  /** An admin's question or reason, when they questioned, changed or rejected these hours. */
+  adminNote: string;
   approvedBy: string | null;
+}
+
+/** A logged-hours entry in the admin "Hours" review. */
+export interface AdminHours {
+  id: string;
+  member: { id: string; name: string };
+  project: { slug: string; name: string };
+  date: string;
+  hours: number;
+  points: number;
+  note: string;
+  kind: LogKind;
+  status: "pending" | "approved" | "rejected" | "questioned";
+  adminNote: string;
+  reviewed: boolean;
+  /** Everything the member logged that day, on every startup. */
+  dayTotal: number;
+  flagged: boolean;
 }
 
 export interface Expense {

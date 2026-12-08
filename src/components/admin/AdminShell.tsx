@@ -10,7 +10,7 @@ import { Avatar, ErrorBox, Loading } from "@/components/ui";
 import { api } from "@/lib/api";
 import { useResource } from "@/lib/hooks";
 
-type Counts = { applications: number; proofs: number; expenses: number };
+type Counts = { applications: number; proofs: number; expenses: number; hours: number };
 const CountsContext = createContext<{ counts: Counts | null; reload: () => void }>({ counts: null, reload: () => undefined });
 
 /** Admin pages call this after an action so the sidebar badges stay right. */
@@ -22,6 +22,7 @@ const NAV: { href: string; label: string; count?: keyof Counts }[] = [
   { href: "/admin/applications", label: "Applications", count: "applications" },
   { href: "/admin/proofs", label: "Milestone proofs", count: "proofs" },
   { href: "/admin/expenses", label: "Expense claims", count: "expenses" },
+  { href: "/admin/hours", label: "Hours", count: "hours" },
   { href: "/admin/startups", label: "Startups" },
   { href: "/admin/blog", label: "Blog" },
   /** The same Learning center members see; admins can delete any post from its post page. */

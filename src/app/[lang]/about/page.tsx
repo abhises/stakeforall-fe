@@ -11,11 +11,11 @@ export async function generateMetadata() {
 
 const PROBLEMS = [
   [msg("Learning never stops"), msg("New tools come out every month. Courses teach you the theory, but you only really learn by building something real with other people.")],
-  [msg("Job searching is hard"), msg("Applying for jobs can take months. Meanwhile your skills get rusty and there is a gap on your CV. Here you keep working on real products and have something to show.")],
+  [msg("Job searching is hard"), msg("Applying for jobs can take months. Meanwhile your skills get rusty and there is a gap on your CV. Here you keep contributing to real products and have something to show.")],
   [msg("Building alone is lonely"), msg("Most founders start alone and do everything themselves. Without a team you lose speed, motivation and the people who tell you the truth.")],
   [msg("Most startups fail"), msg("Even with venture funding, around 75% of startups never return their investors’ money. Betting everything on one idea is a big risk.")],
-  [msg("Side projects die quietly"), msg("Without deadlines or teammates, side projects get pushed to “next weekend” until they’re forgotten. A team keeps the work moving.")],
-  [msg("Experience is locked behind experience"), msg("Juniors need experience to get hired, and they need to be hired to get experience. Real startup work breaks that loop.")],
+  [msg("Side projects die quietly"), msg("Without deadlines or teammates, side projects get pushed to “next weekend” until they’re forgotten. A team keeps the project moving.")],
+  [msg("Experience is locked behind experience"), msg("Juniors need experience to get hired, and they need to be hired to get experience. Contributing to a real startup breaks that loop.")],
   [msg("Your network is too small"), msg("Most people only know people in their own field. A developer rarely meets a growth marketer, and a marketer rarely meets a salesperson. Startups need all of them.")],
   [msg("Freelancing doesn’t build anything lasting"), msg("You get paid per project, and then the project ends. You never share in the value you helped create.")],
 ];
@@ -65,7 +65,7 @@ export default async function AboutPage() {
               <p className="font-mono text-[11px] uppercase tracking-widest">{t("Our fallback")}</p>
               <h3 className="mt-4 text-3xl font-bold sm:text-4xl">{t("When a startup fails, you don't start from zero.")}</h3>
               <p className="mt-4 text-ink/80">
-                {t("Most startups fail. That's normal. Here, a stopped project still leaves you with new skills, real work for your portfolio, a team that knows you, and your points. You keep profiting from the startups that do work, and you can join a new project any time.")}
+                {t("Most startups fail. That's normal. Here, a stopped project still leaves you with new skills, real contributions for your portfolio, a team that knows you, and your points. You keep profiting from the startups that do work, and you can join a new project any time.")}
               </p>
             </div>
           </div>

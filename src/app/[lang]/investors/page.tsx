@@ -6,7 +6,7 @@ import { Calculator } from "./Calculator";
 import { InterestForm, TeamsToBack } from "./Rounds";
 
 export async function generateMetadata() {
-  return pageMetadata("/investors", "Investors", "Back the teams, share the profit. Every euro you invest earns one point, just like an hour of work.");
+  return pageMetadata("/investors", "Investors", "Back the teams, share the profit. Every euro you invest earns one point, just like an hour contributed.");
 }
 
 const STEPS = [
@@ -55,7 +55,7 @@ export default async function InvestorsPage() {
                 €1 <span className="text-white/40">=</span> <span className="text-lime">{t("1 pt")}</span>
               </p>
               <p className="mx-auto mt-5 max-w-xs text-sm text-white/65">
-                {t("Every euro you invest earns one point in that startup, just like an hour of work earns a point for a member.")}
+                {t("Every euro you invest earns one point in that startup, just like every hour a member contributes earns a point.")}
               </p>
             </div>
           </div>

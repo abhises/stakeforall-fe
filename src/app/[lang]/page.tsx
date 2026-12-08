@@ -11,7 +11,7 @@ export async function generateMetadata() {
 
 const STAGES = [
   { n: "01", title: msg("Pitch"), tag: msg("5–8 people"), text: msg("Anyone can pitch an idea. Once 5 people with at least 2 different skills say they're in, it becomes a project.") },
-  { n: "02", title: msg("Sprint"), tag: msg("6 months"), text: msg("The team works toward one clear milestone, like the first paying customer or 1,000 signups.") },
+  { n: "02", title: msg("Sprint"), tag: msg("6 months"), text: msg("Everyone contributes toward one clear milestone, like the first paying customer or 1,000 signups.") },
   { n: "03", title: msg("Continue or stop"), tag: msg("Vote"), text: msg("Hit the milestone and the startup continues. Miss it and the team votes. Stopping early is a win too.") },
   { n: "04", title: msg("Own company"), tag: msg("Spin-out"), text: msg("Startups that work become their own company. Profit keeps flowing back to the team and every member.") },
 ];
@@ -21,7 +21,7 @@ const SKILLS = [msg("Development"), msg("Marketing"), msg("Sales"), msg("Writing
 const FAQ = [
   {
     q: msg("Do I get paid?"),
-    a: msg("No salary or contract upfront. You earn points for every hour you put in, and those points become a share of the profit from every startup on the platform. Once profits reach a set threshold, you get paid as a contractor. When a startup grows into a fully fledged company, contract discussions will start."),
+    a: msg("No salary or contract upfront. You earn points for every hour you contribute, and those points become a share of the profit from every startup on the platform. Once profits reach a set threshold, you get paid as a contractor. When a startup grows into a fully fledged company, contract discussions will start."),
   },
   {
     q: msg("How much time does it take?"),
@@ -154,7 +154,7 @@ export default async function Home() {
               <div className="rounded-2xl bg-ink p-6 text-white sm:p-8">
                 <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">{t("Stakeforall member")}</p>
                 <p className="mt-3 font-mono text-4xl font-semibold text-lime">{t("Every bet")}</p>
-                <p className="mt-3 text-white/70">{t("You work on a few startups and share in the profit of every one on the platform.")}</p>
+                <p className="mt-3 text-white/70">{t("You contribute to a few startups and share in the profit of every one on the platform.")}</p>
                 <div className="mt-6 flex gap-1.5">
                   {Array.from({ length: 8 }, (_, i) => (
                     <span key={i} className={`aspect-square max-w-10 flex-1 rounded-lg ${i < 3 ? "bg-lime" : "bg-lime/35"}`} />

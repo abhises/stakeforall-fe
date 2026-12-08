@@ -31,6 +31,7 @@ export function JoinForm() {
         skills,
         idea: String(form.get("idea") ?? ""),
         url: kind === "startup" ? String(form.get("url") ?? "") : "",
+        contact_me_by_fax_only: String(form.get("contact_me_by_fax_only") ?? ""),
       });
       setDone(String(form.get("name")).split(" ")[0] ?? "");
     } catch (err) {
@@ -53,6 +54,8 @@ export function JoinForm() {
 
   return (
     <form onSubmit={submit} className="rounded-2xl bg-white p-5 text-ink sm:p-8">
+      {/* Trap for bots: hidden from people and screen readers, so only a bot fills it in. */}
+      <input name="contact_me_by_fax_only" type="text" tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] size-px opacity-0" />
       <div className="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-paper p-1" role="tablist">
         {(
           [

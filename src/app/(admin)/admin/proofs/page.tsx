@@ -71,7 +71,7 @@ function Proofs() {
                 {p.adminNote && <p className="mt-1 text-xs text-muted">Admin note: {p.adminNote}</p>}
               </div>
               <div className="flex gap-2">
-                {p.url && (
+                {/^https?:\/\//i.test(p.url) && (
                   <a href={p.url} target="_blank" rel="noopener noreferrer" className="btn-line py-1.5">View proof</a>
                 )}
                 {p.status === "waiting" && (

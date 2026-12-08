@@ -61,7 +61,7 @@ export default async function Home() {
               </div>
               <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t sm:mt-12 sm:gap-6 border-white/15 pt-6">
                 {[
-                  ["5 h", t("a week per startup")],
+                  ["1 h", t("is 1 point, no limits")],
                   [t("6 months"), t("to test potential")],
                   ["70%", t("of profit to members")],
                 ].map(([v, l]) => (

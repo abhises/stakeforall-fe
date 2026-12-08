@@ -46,7 +46,6 @@
  "Profit from every startup you help build.": "Hyödy jokaisesta startupista, jota autat rakentamaan.",
  "Bring your skills for a few hours a week. Build startups with a team. Share the profit from all of them, not just your own.": "Tuo osaamisesi muutamaksi tunniksi viikossa. Rakenna startupeja tiimissä. Jaa voitto niistä kaikista, ei vain omastasi.",
  "Join Stakeforall": "Liity Stakeforalliin",
- "a week per startup": "viikossa startupia kohden",
  "to test potential": "potentiaalin testaamiseen",
  "of profit to members": "voitosta jäsenille",
  "Example member · your portfolio": "Esimerkkijäsen · salkkusi",
@@ -411,5 +410,6 @@
  "Extra comments": "Lisäkommentit",
  "Pitched by {name}": "Ehdottaja: {name}",
  "Prototype": "Prototyyppi",
- "Join and contribute": "Liity ja osallistu"
+ "Join and contribute": "Liity ja osallistu",
+ "is 1 point, no limits": "on 1 piste, ei rajoja"
 }

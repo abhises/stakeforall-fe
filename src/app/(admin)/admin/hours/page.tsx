@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useCallback, useState } from "react";
 import { AdminOnly, useAdminCounts } from "@/components/admin/AdminShell";
-import { Empty, ErrorBox, Loading, Modal, PageHeader } from "@/components/ui";
+import { Empty, ErrorBox, Loading, PageHeader } from "@/components/ui";
 import { LoadMore } from "@/components/InfiniteList";
-import { api, fieldErrors } from "@/lib/api";
+import { HoursReviewModal } from "@/components/app/HoursReviewModal";
+import { api } from "@/lib/api";
 import { shortDate } from "@/lib/format";
 import { usePaged } from "@/lib/hooks";
 import type { AdminHours } from "@/lib/types";
@@ -45,9 +46,9 @@ function Hours() {
       <section className="card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5 pb-3">
           <p className="max-w-2xl text-sm text-muted">
-            1 approved hour is 1 point. No one can log more than 24 h on one day, and any day over 12 h shows up under
-            Needs a look. You can change the hours, ask the member about them (no points until you decide) or reject them.
-            The member is told every time.
+            1 approved hour is 1 point. No one can log more than 10 h on one day, and any day that reaches 10 h shows up
+            under Needs a look. You (or the project lead) can change the hours, ask the member about them (no points until
+            someone decides) or reject them. The member is told every time.
           </p>
           <div className="flex gap-1.5" role="tablist" aria-label="Which hours">
             {VIEWS.map((v) => (
@@ -68,7 +69,7 @@ function Hours() {
         {!data && !error && <Loading />}
         {data?.length === 0 && (
           <div className="p-5">
-            <Empty>{view === "flagged" ? "Nothing suspicious: no day over 12 hours waiting for a look." : view === "questioned" ? "No questioned hours." : "No hours logged yet."}</Empty>
+            <Empty>{view === "flagged" ? "Nothing to look at: no 10-hour day waiting for a look." : view === "questioned" ? "No questioned hours." : "No hours logged yet."}</Empty>
           </div>
         )}
         {data && data.length > 0 && (
@@ -117,8 +118,9 @@ function Hours() {
       </section>
 
       {reviewing && (
-        <ReviewModal
-          entry={reviewing}
+        <HoursReviewModal
+          entry={{ ...reviewing, memberName: reviewing.member.name, projectName: reviewing.project.name }}
+          submit={(body) => api.reviewHours(reviewing.id, body)}
           onClose={() => setReviewing(null)}
           onDone={() => {
             setReviewing(null);
@@ -127,72 +129,5 @@ function Hours() {
         />
       )}
     </div>
-  );
-}
-
-function ReviewModal({ entry, onClose, onDone }: { entry: AdminHours; onClose: () => void; onDone: () => void }) {
-  const [hours, setHours] = useState(String(entry.hours));
-  const [note, setNote] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [fields, setFields] = useState<Record<string, string>>({});
-  const value = Number(hours);
-  const validHours = Number.isFinite(value) && value > 0 && value <= 24;
-  const changed = validHours && value !== entry.hours;
-
-  const send = (action: "approve" | "question" | "reject") => {
-    setBusy(true);
-    setError(null);
-    setFields({});
-    api.reviewHours(entry.id, { action, ...(changed && action !== "reject" ? { hours: value } : {}), note: note.trim() }).then(onDone, (e: Error) => {
-      setBusy(false);
-      setError(e.message);
-      setFields(fieldErrors(e));
-    });
-  };
-
-  return (
-    <Modal open onClose={onClose} title={`${entry.member.name} · ${entry.hours} h on ${entry.project.name}`}>
-      <p className="text-sm text-muted">
-        {shortDate(entry.date)} · &quot;{entry.note}&quot; · {entry.dayTotal} h logged that day in total.
-      </p>
-      <div className="mt-4 space-y-3">
-        <label className="block">
-          <span className="label">Hours</span>
-          <input
-            type="number"
-            min={0.25}
-            max={24}
-            step={0.25}
-            value={hours}
-            onChange={(e) => setHours(e.target.value)}
-            aria-invalid={!validHours || !!fields.hours}
-            className="input mt-1 w-32"
-          />
-          {fields.hours && <span className="mt-1 block text-xs text-alert-ink">{fields.hours}</span>}
-        </label>
-        <label className="block">
-          <span className="label">Note to {entry.member.name.split(" ")[0]}</span>
-          <textarea
-            value={note}
-            onChange={(e) => setNote(e.target.value)}
-            rows={3}
-            maxLength={1000}
-            placeholder="e.g. 20 hours in one day? What did you work on?"
-            aria-invalid={!!fields.note}
-            className="input mt-1"
-          />
-          <span className="mt-1 block text-xs text-muted">Needed to question or reject. Sent as a notification and shown in their wallet.</span>
-        </label>
-      </div>
-      {error && <div className="mt-3"><ErrorBox error={error} /></div>}
-      <div className="mt-5 flex flex-wrap justify-end gap-2">
-        <button disabled={busy || !note.trim()} onClick={() => send("reject")} className="btn-line text-alert-ink">Reject</button>
-        <button disabled={busy || !note.trim()} onClick={() => send("question")} className="btn-line">Ask a question</button>
-        <button disabled={busy || !validHours} onClick={() => send("approve")} className="btn-dark">
-          {changed ? `Change to ${value} h and approve` : "Approve"}
-        </button>
-      </div>
-    </Modal>
   );
 }

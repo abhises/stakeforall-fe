@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { HoursReviewModal } from "@/components/app/HoursReviewModal";
 import { ErrorBox, Field } from "@/components/ui";
 import { api } from "@/lib/api";
 import { dayDate, hrs, today } from "@/lib/format";
@@ -12,6 +13,9 @@ type Run = (fn: () => Promise<unknown>) => Promise<void>;
 /** Hours tab: the team's hours log (the lead approves or rejects here), this week and the approved total. */
 export function HoursTab({ p, meId, canLog, run, onLog }: { p: ProjectDetail; meId: string; canLog: boolean; run: Run; onLog: () => void }) {
   const pending = new Set(p.pendingLogs.map((l) => l.id));
+  const [reviewing, setReviewing] = useState<ProjectDetail["workLog"][number] | null>(null);
+  // The lead reviews everyone's hours but their own; an admin can review any.
+  const canReview = (l: ProjectDetail["workLog"][number]) => p.viewer.isLead && l.memberId !== meId;
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
       <section className="card overflow-hidden">
@@ -42,19 +46,26 @@ export function HoursTab({ p, meId, canLog, run, onLog }: { p: ProjectDetail; me
                         <LinkText text={l.note} />
                       </p>
                     )}
+                    {l.adminNote && <p className="mt-0.5 text-xs text-muted">Note: {l.adminNote}</p>}
                   </td>
                   <td className="td font-mono text-xs">{hrs(l.hours)}h</td>
                   <td className="td whitespace-nowrap">
-                    {!l.pending ? (
-                      <span className="rounded-md bg-lime-soft px-2 py-0.5 text-xs font-semibold text-lime-deep">Approved</span>
-                    ) : p.viewer.isLead && pending.has(l.id) && l.memberId !== meId ? (
-                      <span className="flex items-center gap-1">
+                    <span className="flex items-center gap-1">
+                      {l.status === "approved" ? (
+                        <span className="rounded-md bg-lime-soft px-2 py-0.5 text-xs font-semibold text-lime-deep">Approved</span>
+                      ) : l.status === "questioned" ? (
+                        <span className="rounded-md bg-alert px-2 py-0.5 text-xs font-semibold text-alert-ink">Questioned</span>
+                      ) : canReview(l) && pending.has(l.id) ? (
                         <button onClick={() => void run(() => api.decideLog(p.slug, l.id, true))} className="btn-lime px-2.5 py-1 text-xs">Approve</button>
-                        <button onClick={() => void run(() => api.decideLog(p.slug, l.id, false))} className="px-1.5 text-xs text-muted hover:text-ink">Reject</button>
-                      </span>
-                    ) : (
-                      <span className="rounded-md bg-paper px-2 py-0.5 text-xs font-semibold text-muted ring-1 ring-line">Pending</span>
-                    )}
+                      ) : (
+                        <span className="rounded-md bg-paper px-2 py-0.5 text-xs font-semibold text-muted ring-1 ring-line">Pending</span>
+                      )}
+                      {canReview(l) && (
+                        <button onClick={() => setReviewing(l)} className="px-1.5 text-xs text-muted underline-offset-2 hover:text-ink hover:underline">
+                          Review
+                        </button>
+                      )}
+                    </span>
                   </td>
                 </tr>
               ))}
@@ -66,8 +77,19 @@ export function HoursTab({ p, meId, canLog, run, onLog }: { p: ProjectDetail; me
             </tbody>
           </table>
         </div>
-        <p className="border-t border-line px-5 py-3 text-xs text-muted">Hours count as points once the team lead approves them.</p>
+        <p className="border-t border-line px-5 py-3 text-xs text-muted">
+          Hours count as points once the team lead approves them. At most 10 h a day.{p.viewer.isLead ? " Review lets you change, question or reject any entry." : ""}
+        </p>
       </section>
+      {reviewing && (
+        <HoursReviewModal
+          entry={{ ...reviewing, projectName: p.name }}
+          // Errors stay in the dialog; a success refreshes the page with the new project data.
+          submit={(body) => api.reviewLog(p.slug, reviewing.id, body).then((d) => run(() => Promise.resolve(d)))}
+          onClose={() => setReviewing(null)}
+          onDone={() => setReviewing(null)}
+        />
+      )}
 
       <aside className="space-y-4">
         <div className="card p-5">
@@ -132,7 +154,7 @@ export function AddHoursForm({ p, onDone, onCancel }: { p: ProjectDetail; onDone
           <input name="date" type="date" defaultValue={today()} max={today()} required className="input" />
         </Field>
         <Field label="Hours">
-          <input name="hours" type="number" min={0.25} max={16} step={0.25} required placeholder="e.g. 2.5" className="input" />
+          <input name="hours" type="number" min={0.25} max={10} step={0.25} required placeholder="e.g. 2.5" className="input" />
         </Field>
       </div>
       <Field label="Task">

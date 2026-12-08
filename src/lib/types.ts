@@ -105,6 +105,9 @@ export interface ProjectDetail {
     note: string;
     task: { id: string; title: string } | null;
     pending: boolean;
+    status: "pending" | "approved" | "questioned";
+    /** The question or reason from whoever reviewed it. */
+    adminNote: string;
   }[];
   /** Hours logged since Monday, and how many of them wait for the lead */
   hoursThisWeek: { total: number; pending: number };

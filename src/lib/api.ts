@@ -143,6 +143,8 @@ export const api = {
   deleteTask: (slug: string, taskId: string) => request<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, { method: "DELETE" }),
   logHours: (slug: string, data: { hours: number; date: string; note: string; taskId?: string | null; skill?: string }) =>
     post<unknown>(`/projects/${slug}/timelogs`, data),
+  reviewLog: (slug: string, logId: string, data: { action: "approve" | "question" | "reject"; hours?: number; note?: string }) =>
+    post<ProjectDetail>(`/projects/${slug}/timelogs/${logId}/review`, data),
   decideLog: (slug: string, logId: string, approve: boolean) =>
     post<ProjectDetail>(`/projects/${slug}/timelogs/${logId}/decision`, { approve }),
   claimExpense: (slug: string, data: { title: string; receiptName: string; amount: number; date: string }) =>

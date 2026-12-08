@@ -96,7 +96,7 @@ export function Help({ onChange }: { onChange?: () => void }) {
               </select>
             </Field>
             <Field label="Hours">
-              <input name="hours" type="number" min={0.5} max={16} step={0.5} defaultValue={2} required className="input" />
+              <input name="hours" type="number" min={0.5} max={10} step={0.5} defaultValue={2} required className="input" />
             </Field>
           </div>
           <p className="text-xs text-muted">The helper earns points for these hours once you mark it done, even if they&apos;re not on your team.</p>

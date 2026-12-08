@@ -10,7 +10,9 @@ import type { PitchInput } from "@/lib/types";
 const SUMMARY_WORDS = 150;
 const countWords = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
-const KEYS: (keyof PitchInput)[] = [
+type TextKey = Exclude<keyof PitchInput, "showOnWebsite">;
+
+const KEYS: TextKey[] = [
   "title", "summary", "problem", "whyNow", "prototypeUrl", "competitors", "strengths", "weaknesses", "opportunities", "threats", "extra",
 ];
 
@@ -41,7 +43,10 @@ export function PitchForm({
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
-    const data = Object.fromEntries(KEYS.map((k) => [k, String(f.get(k) ?? "").trim()])) as unknown as PitchInput;
+    const data = {
+      ...(Object.fromEntries(KEYS.map((k) => [k, String(f.get(k) ?? "").trim()])) as Record<TextKey, string>),
+      showOnWebsite: f.get("showOnWebsite") === "on",
+    };
     setBusy(true);
     setError(null);
     setFields({});
@@ -63,7 +68,7 @@ export function PitchForm({
 
   if (me.role === "observer") return <p className="text-sm text-muted">Observers can follow pitches but can&apos;t pitch.</p>;
 
-  const area = (name: keyof PitchInput, placeholder: string, rows = 3) => (
+  const area = (name: TextKey, placeholder: string, rows = 3) => (
     <textarea
       name={name}
       rows={rows}
@@ -150,6 +155,21 @@ export function PitchForm({
       <Section title="Anything else">
         <Field label="Extra comments" error={fields.extra}>{area("extra", "Anything else people should know.", 2)}</Field>
       </Section>
+
+      <label className="flex cursor-pointer items-start gap-3 rounded-xl bg-paper p-4">
+        <input
+          type="checkbox"
+          name="showOnWebsite"
+          defaultChecked={pitch?.showOnWebsite ?? false}
+          className="mt-0.5 size-4 shrink-0 accent-ink"
+        />
+        <span>
+          <span className="block text-sm font-semibold">Share pitch on front page</span>
+          <span className="block text-xs text-muted">
+            Shows it under Concepts on the public Our projects page, where anyone can read it. Untick to take it off again.
+          </span>
+        </span>
+      </label>
 
       {error && <ErrorBox error={error} />}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">

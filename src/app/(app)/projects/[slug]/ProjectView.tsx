@@ -233,8 +233,8 @@ function JoinButton({ onJoin }: { onJoin: (hours: number) => void }) {
     <span className="flex items-center gap-1 rounded-xl bg-white p-1 ring-1 ring-line">
       <input
         type="number"
-        min={5}
-        max={40}
+        min={1}
+        max={168}
         value={hours}
         onChange={(e) => setHours(Number(e.target.value))}
         aria-label="Hours per week"

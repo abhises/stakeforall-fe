@@ -415,12 +415,15 @@ function PageAndMilestone({ w, slug, run }: Props) {
           onSubmit={(e) => {
             const get = formValues(e);
             setSaved(false);
-            void run(() => api.updateDetails(slug, { description: get("description"), nextMilestone: get("nextMilestone") })).then(() => setSaved(true), () => undefined);
+            void run(() => api.updateDetails(slug, { description: get("description"), nextMilestone: get("nextMilestone"), websiteUrl: get("websiteUrl") })).then(() => setSaved(true), () => undefined);
           }}
           className="mt-3 space-y-3"
         >
           <Field label="What we're building"><textarea name="description" defaultValue={w.project.description} maxLength={3000} rows={5} className="input" /></Field>
           <Field label="Next milestone (after this sprint)"><input name="nextMilestone" defaultValue={w.project.nextMilestone} maxLength={200} className="input" /></Field>
+          <Field label="Website" hint="Linked from the project card on the public Our projects page.">
+            <input name="websiteUrl" type="url" defaultValue={w.project.websiteUrl} maxLength={300} placeholder="https://…" className="input" />
+          </Field>
           <div className="flex items-center gap-3">
             <button className="btn-dark">Save</button>
             {saved && <span className="text-sm text-lime-deep">Saved</span>}

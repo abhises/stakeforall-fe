@@ -10,7 +10,7 @@ export async function generateMetadata() {
 }
 
 const STAGES = [
-  { n: "01", title: msg("Pitch"), tag: msg("5–8 people"), text: msg("Anyone can pitch an idea. Once 5 people with at least 2 different skills say they're in, it becomes a project.") },
+  { n: "01", title: msg("Pitch"), tag: msg("5+ people"), text: msg("Anyone can pitch an idea. Once 5 people with at least 2 different skills say they're in, it becomes a project.") },
   { n: "02", title: msg("Sprint"), tag: msg("6 months"), text: msg("Everyone contributes toward one clear milestone, like the first paying customer or 1,000 signups.") },
   { n: "03", title: msg("Continue or stop"), tag: msg("Vote"), text: msg("Hit the milestone and the startup continues. Miss it and the team votes. Stopping early is a win too.") },
   { n: "04", title: msg("Own company"), tag: msg("Spin-out"), text: msg("Startups that work become their own company. Profit keeps flowing back to the team and every member.") },
@@ -25,7 +25,7 @@ const FAQ = [
   },
   {
     q: msg("How much time does it take?"),
-    a: msg("We ask for at least 5 hours a week per startup, on up to 4 startups at a time. You join as a member, not an employee: there's no contract and no contractual obligations. You simply choose the startups you want to contribute to."),
+    a: msg("It's up to you. There's no minimum and no limit: join as many startups as you like, for as many hours as you like. It's about the hours you put in: 1 hour is 1 point. You join as a member, not an employee: there's no contract and no contractual obligations. You simply choose the startups you want to contribute to."),
   },
   {
     q: msg("What if I leave?"),
@@ -200,8 +200,8 @@ export default async function Home() {
             </div>
             <dl className="card divide-y divide-line self-start">
               {[
-                ["5 h", t("minimum per week, per startup")],
-                ["4", t("startups at most at the same time")],
+                ["1 h", t("is 1 point. Every hour counts the same.")],
+                ["∞", t("No limits. Join as many startups as you like, for as many hours as you like.")],
                 ["€0", t("salary at the start. You earn points instead.")],
               ].map(([v, l]) => (
                 <div key={l} className="flex items-baseline gap-4 p-5 sm:gap-5 sm:p-6">

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useState, type FormEvent } from "react";
 import { useSession } from "@/components/AuthProvider";
 import { Avatar, ErrorBox, Loading, Modal, Segments } from "@/components/ui";
@@ -19,6 +20,10 @@ export function PitchView({ id }: { id: string }) {
   const [comment, setComment] = useState("");
   const [actionError, setActionError] = useState<string | null>(null);
   const [editing, setEditing] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const router = useRouter();
   const act = (fn: () => Promise<unknown>) => {
     setActionError(null);
     return fn().then(reload, (e: Error) => setActionError(e.message));
@@ -27,6 +32,8 @@ export function PitchView({ id }: { id: string }) {
   if (error) return <ErrorBox error={error} onRetry={() => void reload()} />;
   if (!p) return <Loading />;
   const r = p.readiness;
+  // An admin removing someone else's pitch tells the pitcher why.
+  const removingOthers = p.pitchedBy.id !== me.id;
   const chosenSkill = skill || me.skills[0]?.skill || "";
 
   return (
@@ -46,6 +53,45 @@ export function PitchView({ id }: { id: string }) {
           }}
         />
       </Modal>
+      <Modal open={deleting} onClose={() => setDeleting(false)} title="Delete this pitch?">
+        <p className="text-sm text-muted">
+          {p.title} comes off the pitch board, with its votes, interest and comments. This can&apos;t be undone.
+        </p>
+        {removingOthers && (
+          <label className="mt-4 block">
+            <span className="label">Feedback for {p.pitchedBy.name}</span>
+            <textarea
+              value={feedback}
+              onChange={(e) => setFeedback(e.target.value)}
+              rows={4}
+              maxLength={2000}
+              placeholder="Why it's being removed, and what would make it work next time."
+              className="input mt-1"
+            />
+            <span className="mt-1 block text-xs text-muted">Sent to {p.pitchedBy.name} as a notification.</span>
+          </label>
+        )}
+        <div className="mt-5 flex justify-end gap-2">
+          <button onClick={() => setDeleting(false)} className="btn-line">Cancel</button>
+          <button
+            disabled={busy || (removingOthers && !feedback.trim())}
+            onClick={() => {
+              setBusy(true);
+              api.deletePitch(p.id, feedback.trim()).then(
+                () => router.push("/pitches"),
+                (e: Error) => {
+                  setBusy(false);
+                  setDeleting(false);
+                  setActionError(e.message);
+                },
+              );
+            }}
+            className="btn rounded-xl bg-alert-ink px-4 py-2 text-white"
+          >
+            {busy ? "Deleting…" : removingOthers ? "Delete and send feedback" : "Delete pitch"}
+          </button>
+        </div>
+      </Modal>
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <article className="card p-7">
           <div className="flex items-start justify-between gap-4">
@@ -53,10 +99,19 @@ export function PitchView({ id }: { id: string }) {
               <h1 className="text-2xl leading-tight font-bold sm:text-3xl">{p.title}</h1>
               <p className="mt-2 text-xs text-muted">Pitched by {p.pitchedBy.name} · {now ? ago(p.createdAt, now) : ""}</p>
             </div>
-            {p.canEdit && (
-              <button onClick={() => setEditing(true)} className="btn-line shrink-0 py-1.5">
-                Edit pitch
-              </button>
+            {(p.canEdit || (p.canDelete && p.status !== "converted")) && (
+              <div className="flex shrink-0 gap-2">
+                {p.canEdit && (
+                  <button onClick={() => setEditing(true)} className="btn-line py-1.5">
+                    Edit pitch
+                  </button>
+                )}
+                {p.canDelete && p.status !== "converted" && (
+                  <button onClick={() => setDeleting(true)} className="btn-line py-1.5 text-alert-ink">
+                    Delete
+                  </button>
+                )}
+              </div>
             )}
           </div>
           {p.status === "converted" && p.projectSlug ? (
@@ -122,7 +177,7 @@ export function PitchView({ id }: { id: string }) {
                     {me.skills.map((s) => <option key={s.skill}>{s.skill}</option>)}
                   </select>
                 )}
-                {p.pitchedBy.id !== me.id && (
+                {(p.pitchedBy.id !== me.id || me.role === "admin") && (
                   <button onClick={() => void act(() => api.interest(p.id, chosenSkill))} className={`w-full ${p.interestedByYou ? "btn-line" : "btn-lime"}`}>
                     {p.interestedByYou ? "I'm no longer interested" : "I'm interested"}
                   </button>

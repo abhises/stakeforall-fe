@@ -130,7 +130,7 @@ function MemberTile({ m }: { m: MemberCard }) {
             {m.freeHours} h free
           </p>
           <p className="mt-0.5 text-muted">
-            {m.roleLabel} · {m.startupCount}/{m.maxStartups} startups
+            {m.roleLabel} · {m.startupCount} {m.startupCount === 1 ? "startup" : "startups"}
           </p>
         </div>
         <p className="font-mono text-sm font-semibold">{pts(Math.round(m.lifetimePoints))} <span className="text-xs font-normal text-muted">pts</span></p>
@@ -217,7 +217,7 @@ function Availability() {
                     </span>
                   </td>
                   <td className="td text-muted">{m.skills[0]?.skill ?? "–"}</td>
-                  <td className="td text-right font-mono">{m.startupCount}/{m.maxStartups}</td>
+                  <td className="td text-right font-mono">{m.startupCount}</td>
                   <td className="td">
                     <span className="flex items-center gap-2">
                       <span className="h-2 flex-1 rounded-full bg-paper">

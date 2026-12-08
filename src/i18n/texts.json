@@ -65,8 +65,8 @@
      "en": "Pitch"
     },
     {
-     "key": "8jvknyzgpi",
-     "en": "5–8 people"
+     "key": "bam77idwdq",
+     "en": "5+ people"
     },
     {
      "key": "1uwjh165vxp",
@@ -173,8 +173,8 @@
      "en": "How much time does it take?"
     },
     {
-     "key": "14buazfa4ac",
-     "en": "We ask for at least 5 hours a week per startup, on up to 4 startups at a time. You join as a member, not an employee: there's no contract and no contractual obligations. You simply choose the startups you want to contribute to."
+     "key": "k4bozkslp6",
+     "en": "It's up to you. There's no minimum and no limit: join as many startups as you like, for as many hours as you like. It's about the hours you put in: 1 hour is 1 point. You join as a member, not an employee: there's no contract and no contractual obligations. You simply choose the startups you want to contribute to."
     },
     {
      "key": "2466rwnwtv3",
@@ -341,12 +341,12 @@
      "en": "Skills matter, but drive matters as well. We're looking for people who get things done and want to grow."
     },
     {
-     "key": "10y8z0u86eb",
-     "en": "minimum per week, per startup"
+     "key": "733r8ohixp",
+     "en": "is 1 point. Every hour counts the same."
     },
     {
-     "key": "2eny62v7t5q",
-     "en": "startups at most at the same time"
+     "key": "15xrey2zh3g",
+     "en": "No limits. Join as many startups as you like, for as many hours as you like."
     },
     {
      "key": "i24aio340y",
@@ -731,8 +731,8 @@
      "en": "Got an idea for the next one?"
     },
     {
-     "key": "y2tx81pn4v",
-     "en": "Join and pitch it to all members. The best ideas get a team and a sprint."
+     "key": "1ghtrej5f0f",
+     "en": "Join and pitch it to all members. The best ideas get a team and 6 months to prove themselves."
     },
     {
      "key": "1lsyvpsroer",
@@ -747,32 +747,40 @@
      "en": "All"
     },
     {
-     "key": "fvin5sejms",
-     "en": "In sprint"
+     "key": "scpe38j7zb",
+     "en": "Ongoing projects"
     },
     {
-     "key": "1quidwq1q4y",
-     "en": "Up for vote"
+     "key": "1yudvwntg1r",
+     "en": "Concept"
     },
     {
      "key": "knbk2vg0ay",
      "en": "Live projects"
     },
     {
-     "key": "3269tr9n30",
-     "en": "People on teams"
+     "key": "1lelntepcq4",
+     "en": "Concepts"
     },
     {
-     "key": "ja6i378n0i",
-     "en": "Open roles"
+     "key": "3269tr9n30",
+     "en": "People on teams"
     },
     {
      "key": "grw57fhv3d",
      "en": "What we're building right now."
     },
     {
-     "key": "n0hyoqhbtb",
-     "en": "Every project starts as a pitch, gets a small team and one 6-month sprint to prove itself. Follow along, join a team, or back one as an investor."
+     "key": "h3xq4tktf8",
+     "en": "Join a team"
+    },
+    {
+     "key": "17e7mkzvnjk",
+     "en": "Pitch an idea"
+    },
+    {
+     "key": "1o4fqw8nl1q",
+     "en": "Every project starts as a pitch, gets a small team and 6 months to prove itself. Follow along, join a team, or back one as an investor."
     },
     {
      "key": "2ctf801376z",
@@ -795,6 +803,30 @@
      "en": "Try another filter."
     },
     {
+     "key": "1o0viygtisa",
+     "en": "Teams working toward their first milestone."
+    },
+    {
+     "key": "282f17wm58c",
+     "en": "Show all ongoing projects"
+    },
+    {
+     "key": "nk9soqsbnz",
+     "en": "Pitched ideas. Each one starts once {n} members join."
+    },
+    {
+     "key": "5bqaoc3uee",
+     "en": "Show all concepts"
+    },
+    {
+     "key": "1dgxz40zb84",
+     "en": "Startups that grew into their own company."
+    },
+    {
+     "key": "2131toadhc0",
+     "en": "Show all companies"
+    },
+    {
      "key": "1gqadf0mjfb",
      "en": "Team of {n}"
     },
@@ -807,16 +839,88 @@
      "en": "View project"
     },
     {
-     "key": "og5xhoonh4",
-     "en": "1 open role"
+     "key": "cd4e101jkp",
+     "en": "Invest in this project"
     },
     {
-     "key": "a2w0288tq1",
-     "en": "{n} open roles"
+     "key": "1o29fskvrgd",
+     "en": "Team forming · {n} members to start"
+    },
+    {
+     "key": "3u6ow0ug9e",
+     "en": "{n} of {target} interested"
+    },
+    {
+     "key": "11sewfvcawp",
+     "en": "Show prototype"
+    },
+    {
+     "key": "2b67kjtmvsh",
+     "en": "Problem"
+    },
+    {
+     "key": "bfl0t0724u",
+     "en": "Why now"
+    },
+    {
+     "key": "jz1hfmzg5d",
+     "en": "The market"
+    },
+    {
+     "key": "1q34yax9hsm",
+     "en": "Competitors / alternatives"
+    },
+    {
+     "key": "17yoaco5is",
+     "en": "SWOT"
+    },
+    {
+     "key": "xdrmb3fpe8",
+     "en": "Strengths"
+    },
+    {
+     "key": "26jbsa8fosh",
+     "en": "Weaknesses"
+    },
+    {
+     "key": "10iqjmpix9u",
+     "en": "Opportunities"
+    },
+    {
+     "key": "4iqm41tbbb",
+     "en": "Threats"
+    },
+    {
+     "key": "5l5k1syhz0",
+     "en": "Anything else"
+    },
+    {
+     "key": "nkk0b1v11p",
+     "en": "Extra comments"
+    },
+    {
+     "key": "5wi0j2mr7k",
+     "en": "Pitched by {name}"
+    },
+    {
+     "key": "14x9avpsjr2",
+     "en": "Prototype"
+    },
+    {
+     "key": "byfcu51jub",
+     "en": "Join and contribute"
+    },
+    {
+     "key": "fvin5sejms",
+     "en": "In sprint"
     },
     {
      "key": "g1n01gco9v",
      "en": "Milestone hit"
+    },
+    {
+     "key": "1quidwq1q4y",
+     "en": "Up for vote"
     },
     {
      "key": "14yguwuxykc",
@@ -1322,6 +1426,10 @@
     {
      "key": "1y7k9cizpbo",
      "en": "Roadmap"
+    },
+    {
+     "key": "ja6i378n0i",
+     "en": "Open roles"
     },
     {
      "key": "1vaesl6x3ia",

@@ -8,7 +8,7 @@ import { LoadMore } from "@/components/InfiniteList";
 import { api, fieldErrors } from "@/lib/api";
 import { MILESTONE_TYPES, STAGES } from "@/lib/format";
 import { usePaged, useResource } from "@/lib/hooks";
-import type { AdminStartup, MemberCard, Stage } from "@/lib/types";
+import type { AdminStartup, Stage } from "@/lib/types";
 
 export default function Page() {
   return (
@@ -165,7 +165,7 @@ function checkSlug(raw: string, taken: Set<string>): { error?: string; suggestio
   return {};
 }
 
-function validateStartup(v: StartupForm, taken: Set<string>, members: MemberCard[] | undefined): Partial<Record<StartupField, string>> {
+function validateStartup(v: StartupForm, taken: Set<string>): Partial<Record<StartupField, string>> {
   const e: Partial<Record<StartupField, string>> = {};
   if (!v.name.trim()) e.name = "Enter the startup's name";
   else if (v.name.trim().length > 80) e.name = `Keep the name under 80 characters (now ${v.name.trim().length})`;
@@ -173,10 +173,7 @@ function validateStartup(v: StartupForm, taken: Set<string>, members: MemberCard
   if (slug) e.slug = slug;
   if (!v.tagline.trim()) e.tagline = "Enter one line on what the startup does";
   else if (v.tagline.trim().length > 200) e.tagline = `Keep it under 200 characters (now ${v.tagline.trim().length})`;
-  const lead = members?.find((m) => m.id === v.leadId);
   if (!v.leadId) e.leadId = "Pick a lead";
-  else if (lead && lead.startupCount >= lead.maxStartups)
-    e.leadId = `${lead.name} is already on ${lead.maxStartups} startups, the most allowed. Pick someone else.`;
   if (!v.milestoneTitle.trim()) e.milestoneTitle = "Enter the first milestone, e.g. 10 paying customers";
   else if (v.milestoneTitle.trim().length > 200) e.milestoneTitle = "Keep it under 200 characters";
   return e;
@@ -212,10 +209,9 @@ function NewStartupForm({ onClose, onCreated, takenSlugs }: { onClose: () => voi
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Default the lead to the first member with room for another startup.
-  const leadId = values.leadId || members?.find((m) => m.startupCount < m.maxStartups)?.id || "";
+  const leadId = values.leadId || members?.[0]?.id || "";
   const current = { ...values, leadId };
-  const clientErrors = validateStartup(current, taken, members);
+  const clientErrors = validateStartup(current, taken);
   const slugCheck = checkSlug(current.slug, taken);
 
   /** Errors show once a field has been left or the form submitted; a server error shows until that field changes. */
@@ -292,17 +288,14 @@ function NewStartupForm({ onClose, onCreated, takenSlugs }: { onClose: () => voi
       <Field label="One-line description" error={errorFor("tagline")}>
         <input {...input("tagline")} maxLength={240} placeholder="Route planner for bike couriers" className="input" />
       </Field>
-      <Field label="Lead" error={errorFor("leadId")} hint="Members already on the most startups allowed can't lead a new one.">
+      <Field label="Lead" error={errorFor("leadId")}>
         <select {...input("leadId")} className="input">
           {!members && <option value="">Loading members…</option>}
-          {members?.map((m) => {
-            const full = m.startupCount >= m.maxStartups;
-            return (
-              <option key={m.id} value={m.id} disabled={full}>
-                {m.name} ({m.startupCount}/{m.maxStartups}){full ? " · full" : ""}
-              </option>
-            );
-          })}
+          {members?.map((m) => (
+            <option key={m.id} value={m.id}>
+              {m.name} ({m.startupCount === 1 ? "1 startup" : `${m.startupCount} startups`})
+            </option>
+          ))}
         </select>
       </Field>
       <div className="grid gap-3 sm:grid-cols-2">

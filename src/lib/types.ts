@@ -40,7 +40,6 @@ export interface MemberCard {
   skills: { skill: string; level: SkillLevel; multiplier: number }[];
   startups: ProjectRef[];
   startupCount: number;
-  maxStartups: number;
   activeMonths: number;
   tenureMultiplier: number;
   lifetimePoints: number;
@@ -226,6 +225,8 @@ export interface PitchInput {
   opportunities: string;
   threats: string;
   extra: string;
+  /** "Share pitch on front page": shown under Concepts on the public "Our projects" page. */
+  showOnWebsite: boolean;
 }
 
 export interface PitchDetail extends Omit<Pitch, "comments">, PitchInput {
@@ -233,6 +234,7 @@ export interface PitchDetail extends Omit<Pitch, "comments">, PitchInput {
   body: string;
   canEdit: boolean;
   canConvert: boolean;
+  canDelete: boolean;
   comments: { id: string; body: string; createdAt: string; author: string; initials: string }[];
 }
 
@@ -382,6 +384,7 @@ export interface Workspace {
     milestoneTitle: string;
     description: string;
     nextMilestone: string;
+    websiteUrl: string;
     isPublic: boolean;
   };
   viewer: { onTeam: boolean; isLead: boolean };
@@ -569,6 +572,31 @@ export interface PublicProjectCard {
   milestone: string;
   teamSize: number;
   openRoles: number;
+  websiteUrl: string | null;
+}
+
+/** An open pitch shared on the public "Our projects" page. */
+export interface PublicConcept {
+  id: string;
+  title: string;
+  summary: string;
+  prototypeUrl: string | null;
+  interested: number;
+  target: number;
+}
+
+export interface PublicConceptDetail extends PublicConcept {
+  pitchedBy: string;
+  createdAt: string;
+  problem: string;
+  whyNow: string;
+  competitors: string;
+  strengths: string;
+  weaknesses: string;
+  opportunities: string;
+  threats: string;
+  extra: string;
+  body: string;
 }
 
 export interface BlogCard {

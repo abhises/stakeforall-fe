@@ -62,7 +62,7 @@ export function MemberProfile({ id }: { id: string }) {
             <p className="mt-1 text-xs text-muted">1 point for every approved hour</p>
           </div>
           <div className="card p-5">
-            <p className="eyebrow">Works on · {m.startupCount}/{m.maxStartups}</p>
+            <p className="eyebrow">Works on · {m.startupCount}</p>
             <ul className="mt-2 space-y-1.5">
               {m.startups.map((p) => (
                 <li key={p.slug}>

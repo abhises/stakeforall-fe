@@ -112,7 +112,7 @@ function Members() {
                       </select>
                     </td>
                     <td className="td text-muted">{m.leadOn.join(", ") || "—"}</td>
-                    <td className="td text-right font-mono">{m.startupCount}/{m.maxStartups}</td>
+                    <td className="td text-right font-mono">{m.startupCount}</td>
                     <td className="td text-right font-mono">{num(m.lifetimePoints)}</td>
                     <td className="td text-right">
                       {m.id === me.id ? (

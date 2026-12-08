@@ -8,6 +8,8 @@ import type {
   BlogCard,
   BlogPostFull,
   BlogPostInput,
+  PublicConcept,
+  PublicConceptDetail,
   PublicProjectCard,
   Activity,
   NotificationPage,
@@ -202,6 +204,7 @@ export const api = {
   pitch: (id: string) => request<PitchDetail>(`/pitches/${id}`),
   createPitch: (data: PitchInput) => post<{ id: string }>("/pitches", data),
   updatePitch: (id: string, data: PitchInput) => patch<unknown>(`/pitches/${id}`, data),
+  deletePitch: (id: string, feedback = "") => request<void>(`/pitches/${id}`, { method: "DELETE", body: JSON.stringify({ feedback }) }),
   votePitch: (id: string) => post<{ voted: boolean }>(`/pitches/${id}/vote`),
   interest: (id: string, skill?: string) => post<{ interested: boolean }>(`/pitches/${id}/interest`, { skill }),
   comment: (id: string, body: string) => post<unknown>(`/pitches/${id}/comments`, { body }),
@@ -287,7 +290,7 @@ export const api = {
     post<unknown>(`/projects/${slug}/workspace/feedback`, data),
   feedbackAction: (slug: string, id: string, action: "make_task" | "archive") =>
     post<unknown>(`/projects/${slug}/workspace/feedback/${id}`, { action }),
-  updateDetails: (slug: string, data: { description?: string; nextMilestone?: string }) =>
+  updateDetails: (slug: string, data: { description?: string; nextMilestone?: string; websiteUrl?: string }) =>
     patch<void>(`/projects/${slug}/workspace/details`, data),
   addRole: (slug: string, data: { title: string; detail: string; hoursPerWeek: string }) =>
     post<unknown>(`/projects/${slug}/workspace/roles`, data),
@@ -296,6 +299,8 @@ export const api = {
 
   // public startup page & investor room (no login)
   publicStartups: () => request<PublicProjectCard[]>("/public/startups"),
+  publicConcepts: () => request<PublicConcept[]>("/public/startups/concepts"),
+  publicConcept: (id: string) => request<PublicConceptDetail>(`/public/startups/concepts/${id}`),
   blog: (lang: string) => request<{ categories: string[]; posts: BlogCard[] }>(`/public/blog${qs({ lang })}`),
   blogPost: (slug: string, lang: string) => request<BlogPostFull>(`/public/blog/${encodeURIComponent(slug)}${qs({ lang })}`),
   subscribe: (email: string) => post<void>("/public/blog/subscribe", { email }),

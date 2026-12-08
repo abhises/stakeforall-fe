@@ -151,7 +151,7 @@ function Sidebar({ session }: { session: Session }) {
         {projectsOpen && (
           <div className="pb-2 pl-3">
             <p className="px-3 pt-2 pb-1.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-              Projects I work on · {session.myProjects.length}/{session.maxStartups}
+              Projects I work on · {session.myProjects.length}
             </p>
             {session.myProjects.map((p) => {
               const on = pathname === `/projects/${p.slug}`;

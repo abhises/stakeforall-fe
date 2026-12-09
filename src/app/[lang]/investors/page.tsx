@@ -3,7 +3,7 @@ import { SiteHeader } from "@/components/public/SiteHeader";
 import { msg } from "@/i18n/config";
 import { getT, pageMetadata } from "@/i18n/server";
 import { Calculator } from "./Calculator";
-import { InterestForm, TeamsToBack } from "./Rounds";
+import { ConceptsToBack, InterestForm, TeamsToBack } from "./Rounds";
 
 export async function generateMetadata() {
   return pageMetadata("/investors", "Investors", "Back the teams, share the profit. Every euro you invest earns one point, just like an hour contributed.");
@@ -81,6 +81,7 @@ export default async function InvestorsPage() {
         <section id="rounds" className="scroll-mt-24 bg-paper">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
             <TeamsToBack />
+            <ConceptsToBack />
             <div id="interest" className="mt-14 scroll-mt-24">
               <InterestForm />
             </div>

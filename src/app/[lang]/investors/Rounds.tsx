@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { STAGE_LABEL, progressOf } from "@/components/public/projectCard";
+import { ConceptCard, ConceptModal } from "@/components/public/concepts";
+import { STAGE_LABEL, TILE_COLORS, progressOf } from "@/components/public/projectCard";
 import { ErrorBox, Loading } from "@/components/ui";
 import { useT } from "@/i18n/client";
 import { api } from "@/lib/api";
 import { useResource } from "@/lib/hooks";
+import type { PublicConcept } from "@/lib/types";
 
 /** Public startups that can take investors: in a sprint, past their milestone, or their own company. */
 function useBackable() {
@@ -75,9 +77,44 @@ export function TeamsToBack() {
   );
 }
 
+/** The form names a concept as "concept:<id>"; the API resolves it to the pitch. */
+const conceptKey = (id: string) => `concept:${id}`;
+
+/** Pitches shared on the website: ideas still forming a team, open to early backers. */
+export function ConceptsToBack() {
+  const t = useT();
+  const { data, error, reload } = useResource(api.publicConcepts);
+  const [open, setOpen] = useState<PublicConcept | null>(null);
+  if (data && data.length === 0) return null;
+  const invest = (id: string) => {
+    setOpen(null);
+    pick(conceptKey(id));
+  };
+  return (
+    <div className="mt-16">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="section-label">{t("Concepts")}</p>
+          <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">{t("Ideas forming a team.")}</h2>
+        </div>
+        {data?.[0] && <p className="text-sm text-muted">{t("Pitched ideas. Each one starts once {n} members join.", { n: data[0].target })}</p>}
+      </div>
+      {error && <div className="mt-8"><ErrorBox error={error} onRetry={() => void reload()} /></div>}
+      {!data && !error && <Loading />}
+      <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {data?.map((c, i) => (
+          <ConceptCard key={c.id} c={c} tile={TILE_COLORS[(i + 1) % TILE_COLORS.length]!} onOpen={() => setOpen(c)} onInvest={() => invest(c.id)} />
+        ))}
+      </div>
+      <ConceptModal concept={open} onClose={() => setOpen(null)} onInvest={open ? () => invest(open.id) : undefined} />
+    </div>
+  );
+}
+
 export function InterestForm() {
   const t = useT();
   const { data } = useBackable();
+  const { data: concepts } = useResource(api.publicConcepts);
   const [startup, setStartup] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -135,7 +172,16 @@ export function InterestForm() {
             <span className="mb-1.5 block text-sm font-medium">{t("Startup")}</span>
             <select value={startup} onChange={(e) => setStartup(e.target.value)} className="input text-ink">
               <option value="">{t("Any / not sure yet")}</option>
-              {data?.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
+              {data && data.length > 0 && (
+                <optgroup label={t("Startups")}>
+                  {data.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
+                </optgroup>
+              )}
+              {concepts && concepts.length > 0 && (
+                <optgroup label={t("Concepts")}>
+                  {concepts.map((c) => <option key={c.id} value={conceptKey(c.id)}>{c.title}</option>)}
+                </optgroup>
+              )}
             </select>
           </label>
           <label className="block">

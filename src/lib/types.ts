@@ -222,6 +222,8 @@ export interface Pitch {
   id: string;
   title: string;
   summary: string;
+  /** Link to a working prototype, or "" when there is none. */
+  prototypeUrl: string;
   needs: { skill: string; matchesYou: boolean }[];
   pitchedBy: { id: string; name: string };
   status: "open" | "converted" | "closed";

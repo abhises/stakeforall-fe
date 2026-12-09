@@ -117,6 +117,14 @@ function PitchCard({ p, now, onVote, onInterest }: { p: Pitch; now: number | nul
           {r.ready && <span className="rounded-md bg-lime px-2 py-0.5 text-xs font-semibold">Ready to become a project</span>}
         </div>
         {p.summary && <p className="mt-1 text-sm text-muted">{p.summary}</p>}
+        {p.prototypeUrl && (
+          <p className="mt-2 text-sm">
+            <span className="font-semibold">Prototype: </span>
+            <a href={p.prototypeUrl} target="_blank" rel="noopener noreferrer nofollow" className="break-all underline underline-offset-4 hover:text-lime-deep">
+              {p.prototypeUrl}
+            </a>
+          </p>
+        )}
         {p.needs.length > 0 && <div className="mt-3 flex flex-wrap items-center gap-1.5">
           <span className="font-mono text-[10px] uppercase tracking-wider text-muted">Needs</span>
           {p.needs.map((n) => (

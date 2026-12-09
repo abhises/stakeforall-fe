@@ -93,7 +93,7 @@ function Directory() {
       {error && <ErrorBox error={error} onRetry={() => void reload()} />}
       {!data && !error && <Loading />}
       {data && data.length === 0 && <Empty>No members match these filters.</Empty>}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {data?.map((m) => <MemberTile key={m.id} m={m} />)}
       </div>
       <LoadMore {...loader} noun="members" />
@@ -194,7 +194,7 @@ function Availability() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
       <section className="card overflow-hidden">
         {error && <ErrorBox error={error} onRetry={() => void reload()} />}
         {!data && !error && <Loading />}

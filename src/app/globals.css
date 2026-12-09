@@ -26,6 +26,10 @@
   body {
     @apply bg-white font-sans text-ink antialiased;
   }
+  /* Browsers keep a fieldset at least as wide as its content, which pushes forms off narrow phones. */
+  fieldset {
+    min-width: 0;
+  }
   h1,
   h2,
   h3 {
@@ -56,6 +60,13 @@
 }
 @utility card {
   @apply rounded-2xl bg-white ring-1 ring-line;
+}
+/* Sideways-scrolling strips (the phone nav) scroll by swipe without showing a bar. */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 @utility btn {
   @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;

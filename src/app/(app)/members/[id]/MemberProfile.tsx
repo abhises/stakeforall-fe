@@ -34,7 +34,7 @@ export function MemberProfile({ id }: { id: string }) {
         {isMe && <Link href="/profile" className="btn-dark">Edit profile</Link>}
       </section>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-[1fr_240px]">
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-[1fr_240px]">
         <section className="card p-6">
           <p className="eyebrow">About</p>
           {m.bio ? (

@@ -135,7 +135,7 @@ export function MediaPicker({ open, onClose, onPick }: { open: boolean; onClose:
       </div>
       {error && <p className="mt-2 text-sm text-alert-ink">{error}</p>}
 
-      <div className="mt-4 grid gap-4 md:grid-cols-[1fr_240px]">
+      <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-[1fr_240px]">
         <div className="max-h-[55dvh] overflow-y-auto">
           {items.length === 0 && !loading ? (
             <p className="py-10 text-center text-sm text-muted">{q ? "No pictures match." : "No pictures yet. Upload the first one."}</p>

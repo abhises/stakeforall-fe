@@ -43,7 +43,7 @@ export function SubscribeBand() {
 
   return (
     <section className="bg-lime">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center">
+      <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-5 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center">
         <div>
           <h2 className="text-3xl font-bold sm:text-5xl">{t("One email when a sprint ends.")}</h2>
           <p className="mt-3 text-ink/80">{t("What we tried, what we learned, what's next. No spam.")}</p>

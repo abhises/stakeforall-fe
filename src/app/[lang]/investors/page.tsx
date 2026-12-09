@@ -40,7 +40,7 @@ export default async function InvestorsPage() {
       <SiteHeader active="investors" />
       <main>
         <section className="bg-ink text-white">
-          <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-lime">{t("Investors")}</p>
               <h1 className="mt-5 text-4xl leading-[1.05] font-bold sm:text-6xl">{t("Back the teams. Share the profit.")}</h1>
@@ -64,7 +64,7 @@ export default async function InvestorsPage() {
         <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
           <p className="section-label">{t("How it works")}</p>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">{t("Four steps from euro to payout.")}</h2>
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map(([title, text], i) => (
               <li key={title} className={`rounded-2xl p-6 ring-1 ${i === STEPS.length - 1 ? "bg-lime-soft/60 ring-lime-soft" : "bg-white ring-line"}`}>
                 <p className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</p>
@@ -88,7 +88,7 @@ export default async function InvestorsPage() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.4fr]">
+        <section className="mx-auto grid grid-cols-1 max-w-6xl gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.4fr]">
           <div>
             <p className="section-label">{t("Investor FAQ")}</p>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">{t("Good to know before you invest.")}</h2>

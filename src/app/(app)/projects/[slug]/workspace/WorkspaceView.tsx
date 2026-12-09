@@ -129,7 +129,7 @@ function Roadmap({ w, slug, run }: Props) {
         <p className="text-sm text-muted">Public items show on the startup&apos;s public page.</p>
         {team && <button onClick={() => setAdding(true)} className="btn-dark">+ Add item</button>}
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {COLUMNS.map((c, ci) => {
           const items = w.roadmap.filter((r) => r.column === c.id);
           return (
@@ -179,7 +179,7 @@ function Roadmap({ w, slug, run }: Props) {
           className="space-y-3"
         >
           <Field label="What"><input name="title" required maxLength={200} className="input" /></Field>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <Field label="When">
               <select name="column" defaultValue="next" className="input">
                 {COLUMNS.map((c) => <option key={c.id} value={c.id}>{c.label}</option>)}
@@ -228,7 +228,7 @@ function Experiments({ w, slug, run }: Props) {
         {team && <button onClick={() => setAdding(true)} className="btn-dark">+ New experiment</button>}
       </div>
       {list.length === 0 && <Empty>No experiments here yet.</Empty>}
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {list.map((x) => (
           <article key={x.id} className="card p-5">
             <div className="flex items-start justify-between gap-2">
@@ -348,7 +348,7 @@ function Feedback({ w, slug, run }: Props) {
           className="space-y-3"
         >
           <Field label="What they said"><textarea name="quote" required maxLength={500} rows={3} className="input" /></Field>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Field label="Who"><input name="source" placeholder="Customer" maxLength={60} className="input" /></Field>
             <Field label="Where"><input name="channel" placeholder="Email" maxLength={60} className="input" /></Field>
             <Field label="Tag"><input name="tag" maxLength={40} className="input" list="feedback-tags" /></Field>
@@ -372,7 +372,7 @@ function PageAndMilestone({ w, slug, run }: Props) {
   const canSendProof = w.project.stage === "sprint" && !waiting;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
       <section className="card p-5">
         <h2 className="text-lg font-bold">Submit milestone proof</h2>
         <p className="text-sm text-muted">Hit &quot;{w.project.milestoneTitle}&quot;? Send proof and an admin confirms it.</p>
@@ -445,7 +445,7 @@ function PageAndMilestone({ w, slug, run }: Props) {
             const form = e.currentTarget;
             void run(() => api.addRole(slug, { title: get("title"), detail: get("detail"), hoursPerWeek: get("hours") })).then(() => form.reset(), () => undefined);
           }}
-          className="mt-3 grid gap-2 sm:grid-cols-[1fr_1fr_7rem_auto]"
+          className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_7rem_auto]"
         >
           <input name="title" required maxLength={80} placeholder="Role" className="input" aria-label="Role" />
           <input name="detail" required maxLength={200} placeholder="What they'll do" className="input" aria-label="What they'll do" />

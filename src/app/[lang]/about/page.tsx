@@ -28,7 +28,7 @@ export default async function AboutPage() {
       <main>
         {/* Hero */}
         <section className="bg-ink text-white">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-lime">{t("About us")}</p>
               <h1 className="mt-5 text-4xl leading-[1.05] font-bold sm:text-6xl">{t("Nobody should build a startup alone.")}</h1>
@@ -43,7 +43,7 @@ export default async function AboutPage() {
         <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
           <p className="section-label">{t("Why we started")}</p>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">{t("Problems we all know too well.")}</h2>
-          <ol className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
             {PROBLEMS.map(([title, text], i) => (
               <li key={title} className="rounded-2xl p-6 ring-1 ring-line">
                 <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
@@ -53,7 +53,7 @@ export default async function AboutPage() {
             ))}
           </ol>
 
-          <div className="mt-16 grid gap-4 sm:mt-20 md:grid-cols-2">
+          <div className="mt-16 grid grid-cols-1 gap-4 sm:mt-20 md:grid-cols-2">
             <div className="rounded-3xl bg-ink p-8 text-white sm:p-10">
               <p className="font-mono text-[11px] uppercase tracking-widest text-lime">{t("What changed")}</p>
               <h3 className="mt-4 text-3xl font-bold sm:text-4xl">{t("AI made small teams fast.")}</h3>

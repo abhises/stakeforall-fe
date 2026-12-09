@@ -89,7 +89,7 @@ function Report() {
         </div>
       </div>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-5">
         {tiles.map((t) => (
           <div key={t.label} className="card p-4">
             <p className="text-xs text-muted">{t.label}</p>
@@ -99,7 +99,7 @@ function Report() {
         ))}
       </div>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-[1.5fr_1fr]">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
         <section className="card p-5">
           <h2 className="font-bold">Hours worked per month</h2>
           <p className="mb-4 text-xs text-muted">Approved hours across all startups</p>
@@ -120,7 +120,7 @@ function Report() {
         </section>
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.5fr]">
+      <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1fr_1.5fr]">
         <section className="card p-5">
           <h2 className="font-bold">Skills mix</h2>
           <p className="mb-3 text-xs text-muted">Members per skill family</p>

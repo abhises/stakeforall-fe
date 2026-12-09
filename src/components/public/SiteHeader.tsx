@@ -43,7 +43,7 @@ export function SiteHeader({ active }: { active?: SitePage }) {
           <Link href="/#join" className="btn-lime rounded-lg px-3 py-1.5">{t("Join")}</Link>
         </div>
       </nav>
-      <div className="flex gap-5 overflow-x-auto border-t border-white/10 px-4 py-2 text-xs whitespace-nowrap text-white/70 sm:justify-center lg:hidden">
+      <div className="no-scrollbar flex gap-5 overflow-x-auto border-t border-white/10 px-4 py-2 text-xs whitespace-nowrap text-white/70 sm:justify-center lg:hidden">
         {LINKS.map((l) => (
           <Link key={l.href} href={l.href} className={cls(l.href)}>{t(l.label)}</Link>
         ))}

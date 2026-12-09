@@ -28,7 +28,7 @@ export function Marketplace() {
       {error && <ErrorBox error={error} onRetry={() => void reload()} />}
       {!data && !error && <Loading />}
       {data?.length === 0 && <Empty>No offers yet.</Empty>}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {data?.map((o) => (
           <article key={o.id} className="card flex flex-col p-5">
             <p className="font-mono text-[11px] uppercase tracking-wider text-muted">
@@ -119,7 +119,7 @@ export function ToolsLibrary() {
       {actionError && <div className="mb-4"><ErrorBox error={actionError} /></div>}
       {error && <ErrorBox error={error} onRetry={() => void reload()} />}
       {!data && !error && <Loading />}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {data?.map((t) => (
           <article key={t.id} className="card flex flex-col p-5">
             <div className="flex items-center gap-3">

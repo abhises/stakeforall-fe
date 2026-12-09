@@ -25,7 +25,7 @@ export function TeamGrid() {
         <p className="max-w-xs text-muted">{t("Official titles are boring, so everyone picked their own.")}</p>
       </div>
 
-      <ul className="mt-8 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
         {team?.map((m, i) => {
           const src = avatarSrc(m.avatarUrl);
           return (

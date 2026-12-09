@@ -39,7 +39,7 @@ function PitchesPage() {
         onChange={setTab}
       />
       {tab === "bring" ? (
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.3fr]">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_1.3fr]">
           <div>
             <h2 className="text-2xl font-bold">Short on time or people?</h2>
             <p className="mt-2 text-muted">

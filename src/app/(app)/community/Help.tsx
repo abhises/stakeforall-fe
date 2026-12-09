@@ -52,7 +52,7 @@ export function Help({ onChange }: { onChange?: () => void }) {
       {error && <ErrorBox error={error} onRetry={() => void reload()} />}
       {!data && !error && <Loading />}
       {data?.length === 0 && <Empty>No open help requests{matches ? " for your skills" : ""}.</Empty>}
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {data?.map((h) => (
           <article key={h.id} className="card flex flex-col p-5">
             <div className="flex flex-wrap gap-1.5">

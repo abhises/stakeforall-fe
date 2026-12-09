@@ -104,7 +104,7 @@ function SectionBlock({ s }: { s: Section }) {
       return (
         <div className="space-y-5">
           <Heading>{str(d.heading)}</Heading>
-          <ol className="grid gap-3 sm:grid-cols-2">
+          <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {items(d.items).map((it, i) => (
               <li key={i} className="rounded-2xl bg-paper p-5">
                 <span className="font-mono text-xs text-muted">{String(i + 1).padStart(2, "0")}</span>
@@ -119,7 +119,7 @@ function SectionBlock({ s }: { s: Section }) {
       return (
         <div className="space-y-5">
           <Heading>{str(d.heading)}</Heading>
-          <dl className="grid gap-3 rounded-2xl bg-ink p-6 text-white sm:grid-cols-3">
+          <dl className="grid grid-cols-1 gap-3 rounded-2xl bg-ink p-6 text-white sm:grid-cols-3">
             {items(d.items).map((it, i) => (
               <div key={i}>
                 <dt className="font-mono text-3xl font-semibold text-lime sm:text-4xl">{str(it.value)}</dt>
@@ -192,7 +192,7 @@ export function SectionsView({ sections, selected }: { sections: Section[]; sele
   );
   if (toc.length < 3) return <div className="mx-auto max-w-3xl">{body}</div>;
   return (
-    <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[200px_1fr]">
+    <div className="mx-auto grid grid-cols-1 max-w-5xl gap-10 lg:grid-cols-[200px_1fr]">
       <nav aria-label={t("On this page")} className="self-start lg:sticky lg:top-24">
         <p className="font-mono text-[11px] uppercase tracking-widest text-muted">{t("On this page")}</p>
         <ol className="mt-3 space-y-2 border-l border-line text-sm">

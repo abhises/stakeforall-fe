@@ -18,7 +18,7 @@ export function ProfitCalculator() {
   const profit = Math.max(0, revenue - costs);
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr]">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.1fr]">
       <div>
         {/* The split itself, as one bar with 2px gaps between parts. */}
         <div className="flex h-12 gap-0.5 overflow-hidden rounded-xl sm:h-14" role="img" aria-label={t("40% team, 30% all members, 30% growth")}>

@@ -175,7 +175,7 @@ function SiteTexts() {
         {"{name}"} are filled in by the site: keep them.
       </p>
 
-      <div className="grid gap-5 lg:grid-cols-[220px_1fr]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[220px_1fr]">
         <nav
           className="self-start rounded-2xl bg-white p-2 ring-1 ring-line"
           aria-label="Pages"
@@ -259,7 +259,7 @@ function SiteTexts() {
                   </p>
                 )}
                 <div
-                  className="grid gap-3 md:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
+                  className="grid grid-cols-1 gap-3 md:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
                   style={{ ["--cols" as string]: LOCALES.length }}
                 >
                   {LOCALES.map((l) => {

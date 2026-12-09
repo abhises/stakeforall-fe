@@ -74,7 +74,7 @@ function LearningCenter() {
         </div>
       </header>
 
-      <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto]">
+      <div className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto]">
         <label className="relative sm:col-span-2 lg:col-span-1">
           <span className="sr-only">Search</span>
           <SearchIcon />
@@ -156,7 +156,7 @@ function LearningCenter() {
           ) : (
             <Empty>Nothing shared yet. Be the first: a quick tip or a short screencast is plenty.</Empty>
           ))}
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data?.map((p) => <PostCard key={p.id} p={p} />)}
         </div>
         <LoadMore {...loader} noun="posts" />

@@ -152,7 +152,7 @@ function CreateEvent({ open, onClose, onCreated }: { open: boolean; onClose: () 
         className="space-y-3"
       >
         <Field label="Title"><input name="title" required maxLength={120} className="input" /></Field>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <Field label="Kind">
             <select name="kind" className="input">
               {(Object.keys(KINDS) as EventKind[]).map((k) => <option key={k} value={k}>{KINDS[k].label}</option>)}
@@ -160,7 +160,7 @@ function CreateEvent({ open, onClose, onCreated }: { open: boolean; onClose: () 
           </Field>
           <Field label="Where"><input name="location" required maxLength={120} placeholder="Online, Discord, a city…" className="input" /></Field>
         </div>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           <Field label="Date"><input name="date" type="date" required className="input" /></Field>
           <Field label="Starts"><input name="start" type="time" required className="input" /></Field>
           <Field label="Ends"><input name="end" type="time" required className="input" /></Field>

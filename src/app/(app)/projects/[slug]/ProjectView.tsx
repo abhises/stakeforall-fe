@@ -128,7 +128,7 @@ export function ProjectView({ slug }: { slug: string }) {
 
       <div className="mt-6">
         {tab === "overview" && (
-          <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
             <div className="space-y-6">
               {p.viewer.isLead && p.pendingLogs.length > 0 && (
                 <button onClick={() => setTab("hours")} className="flex w-full items-center justify-between gap-3 rounded-2xl bg-lime-soft/70 px-5 py-4 text-left text-sm">

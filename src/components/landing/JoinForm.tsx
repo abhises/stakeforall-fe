@@ -76,7 +76,7 @@ export function JoinForm() {
         ))}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label>
           <span className="label">{t("Name")}</span>
           <input name="name" required maxLength={80} autoComplete="name" className="input" placeholder={t("Your name")} />

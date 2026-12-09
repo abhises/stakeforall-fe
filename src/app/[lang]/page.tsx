@@ -46,7 +46,7 @@ export default async function Home() {
       <main>
         {/* Hero */}
         <section className="bg-ink text-white">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 pt-10 pb-14 sm:gap-12 sm:px-6 sm:pt-16 sm:pb-20 lg:grid-cols-[1.2fr_1fr]">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl items-center gap-10 px-5 pt-10 pb-14 sm:gap-12 sm:px-6 sm:pt-16 sm:pb-20 lg:grid-cols-[1.2fr_1fr]">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-lime">{t("A startup cooperative")}</p>
               <h1 className="mt-5 text-4xl leading-[1.05] font-bold sm:text-5xl lg:text-6xl">
@@ -112,7 +112,7 @@ export default async function Home() {
         <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
           <p className="section-label">{t("The problem")}</p>
           <h2 className="mt-4 max-w-2xl text-3xl font-bold sm:text-4xl lg:text-5xl">{t("Talent sits idle. Good ideas die alone.")}</h2>
-          <div className="mt-8 grid gap-4 sm:mt-12 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 md:grid-cols-3">
             {[
               [t("Skills go to waste"), t("Plenty of people have a few hours a week and real skills, but no team to build with.")],
               [t("One bet, all in"), t("Founders put years into a single idea. If it fails, they walk away with nothing.")],
@@ -139,7 +139,7 @@ export default async function Home() {
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
             <p className="section-label">{t("The idea")}</p>
             <h2 className="mt-4 max-w-2xl text-3xl font-bold sm:text-4xl lg:text-5xl">{t("Don't bet on one startup. Profit from all of them.")}</h2>
-            <div className="mt-8 grid gap-4 sm:mt-12 md:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 md:grid-cols-2">
               <div className="card p-6 sm:p-8">
                 <p className="eyebrow">{t("Solo founder")}</p>
                 <p className="mt-3 font-mono text-4xl font-semibold">{t("1 bet")}</p>
@@ -169,7 +169,7 @@ export default async function Home() {
         <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-5 py-16 sm:px-6 sm:py-24">
           <p className="section-label">{t("How it works")}</p>
           <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">{t("From pitch to company in four stages")}</h2>
-          <ol className="mt-8 grid gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 md:grid-cols-2 lg:grid-cols-4">
             {STAGES.map((s, i) => (
               <li key={s.n} className={`rounded-2xl p-6 ${i === 3 ? "bg-lime" : "bg-paper"}`}>
                 <div className="flex items-center justify-between">
@@ -185,7 +185,7 @@ export default async function Home() {
 
         {/* Who joins */}
         <section className="bg-paper">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.4fr_1fr]">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.4fr_1fr]">
             <div>
               <p className="section-label">{t("Who joins")}</p>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">{t("Everyone has a skill.")}</h2>
@@ -215,7 +215,7 @@ export default async function Home() {
 
         {/* Points */}
         <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
-          <div className="grid gap-10 rounded-3xl bg-ink p-6 text-white sm:p-12 lg:grid-cols-2 lg:gap-0">
+          <div className="grid grid-cols-1 gap-10 rounded-3xl bg-ink p-6 text-white sm:p-12 lg:grid-cols-2 lg:gap-0">
             <div className="lg:pr-12">
               <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">{t("Point system")}</p>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl">{t("Every hour counts. Fairly.")}</h2>
@@ -257,7 +257,7 @@ export default async function Home() {
 
         {/* FAQ */}
         <section id="faq" className="bg-paper">
-          <div className="mx-auto grid max-w-6xl scroll-mt-20 gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.6fr]">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl scroll-mt-20 gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.6fr]">
             <div>
               <p className="section-label">{t("FAQ")}</p>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">{t("Straight answers.")}</h2>
@@ -278,7 +278,7 @@ export default async function Home() {
 
         {/* Join */}
         <section id="join" className="scroll-mt-24 md:scroll-mt-16 bg-ink text-white">
-          <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.3fr]">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl gap-12 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_1.3fr]">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-lime">{t("Join")}</p>
               <h2 className="mt-4 text-3xl font-bold sm:text-4xl lg:text-5xl">{t("Skills in. Profit out.")}</h2>

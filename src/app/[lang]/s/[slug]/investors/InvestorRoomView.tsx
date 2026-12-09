@@ -94,7 +94,7 @@ function Room({ room, onOpenDoc, onLock }: { room: InvestorRoom; onOpenDoc: (id:
         <button onClick={onLock} className="btn-line">{t("Lock the room")}</button>
       </div>
 
-      <dl className="mt-8 grid gap-3 sm:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-4">
         {[
           [t("Profit last month"), eur(room.lastMonthProfit)],
           [t("Budget left"), eur(room.budgetLeft)],
@@ -108,7 +108,7 @@ function Room({ room, onOpenDoc, onLock }: { room: InvestorRoom; onOpenDoc: (id:
         ))}
       </dl>
 
-      <div className="mt-6 grid gap-5 lg:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="card p-5">
           <h2 className="font-bold">{t("Hours per month")}</h2>
           <div className="mt-4">

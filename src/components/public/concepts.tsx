@@ -33,7 +33,7 @@ export function ConceptCard({ c, tile, onOpen, onInvest }: { c: PublicConcept; t
       <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
         <button onClick={onOpen} className={`btn-dark py-2 ${c.prototypeUrl ? "" : "col-span-2"}`}>{t("View project")}</button>
         {c.prototypeUrl && (
-          <a href={c.prototypeUrl} target="_blank" rel="noopener noreferrer nofollow" className="btn-line py-2">{t("Show prototype")}</a>
+          <a href={c.prototypeUrl} target="_blank" rel="noopener noreferrer nofollow" className="btn-line px-2 py-2">{t("Prototype")} ↗</a>
         )}
         {onInvest ? (
           <button onClick={onInvest} className="btn-lime col-span-2 py-2">{t("Invest in this project")}</button>

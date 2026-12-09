@@ -450,7 +450,7 @@ export function PostEditor({ id }: { id?: string }) {
         )}
       </div>
 
-      <div className="grid gap-5 xl:grid-cols-[300px_1fr]">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-[300px_1fr]">
         {/* Post settings */}
         <aside className="space-y-4 self-start rounded-2xl bg-white p-4 ring-1 ring-line">
           <Text label={`Title${translating ? ` (${LOCALE_NAMES[lang]})` : ""}`} value={text("title")} placeholder={translating ? form.title : ""} onChange={(v) => setText("title", v)} />
@@ -565,7 +565,7 @@ export function PostEditor({ id }: { id?: string }) {
             <button onClick={() => setMobile(!mobile)} aria-pressed={mobile} className="btn-line mb-1 px-3 py-1 text-xs">{mobile ? "Mobile" : "Desktop"} preview</button>
           </div>
 
-          <div className={split ? "grid gap-4 2xl:grid-cols-2" : ""}>
+          <div className={split ? "grid grid-cols-1 gap-4 2xl:grid-cols-2" : ""}>
             {tab !== "preview" && <div className="min-w-0">{editorPane()}</div>}
             {(split || tab === "preview") && preview}
           </div>

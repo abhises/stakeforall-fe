@@ -22,7 +22,7 @@ function ProjectsPage() {
       <PageHeader eyebrow="Startups" title="All projects" actions={<Link href="/pitches" className="btn-dark">Pitch board</Link>} />
       {error && <ErrorBox error={error} onRetry={() => void reload()} />}
       {!data && !error && <Loading />}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {data?.map((p) => (
           <Link key={p.slug} href={`/projects/${p.slug}`} className="card p-5 transition-shadow hover:shadow-md">
             <div className="flex items-center gap-3">

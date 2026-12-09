@@ -120,7 +120,7 @@ export function PitchForm({
             className="input"
           />
         </Field>
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Problem" error={fields.problem}>{area("problem", "The pain point, in one or two sentences.")}</Field>
           <Field label="Why now" error={fields.whyNow}>{area("whyNow", "What has changed that makes this possible today?")}</Field>
         </div>
@@ -144,7 +144,7 @@ export function PitchForm({
       </Section>
 
       <Section title="SWOT">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Strengths" error={fields.strengths}>{area("strengths", "What gives this idea an edge?")}</Field>
           <Field label="Weaknesses" error={fields.weaknesses}>{area("weaknesses", "What's missing or hard?")}</Field>
           <Field label="Opportunities" error={fields.opportunities}>{area("opportunities", "Trends or openings you could use.")}</Field>

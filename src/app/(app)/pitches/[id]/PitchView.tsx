@@ -92,7 +92,7 @@ export function PitchView({ id }: { id: string }) {
           </button>
         </div>
       </Modal>
-      <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
         <article className="card p-7">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">

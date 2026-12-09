@@ -11,7 +11,7 @@ export async function generateMetadata() {
 export default async function LoginPage() {
   const t = await getT();
   return (
-    <div className="grid min-h-screen lg:grid-cols-2">
+    <div className="grid grid-cols-1 min-h-screen lg:grid-cols-2">
       <div className="flex min-h-dvh flex-col px-5 py-5 sm:px-12 sm:py-8">
         <div className="flex items-center justify-between gap-3">
           <Logo />

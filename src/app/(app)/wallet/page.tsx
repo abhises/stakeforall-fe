@@ -39,7 +39,7 @@ function WalletPage() {
       <PageHeader eyebrow="Wallet" title="Points and ownership" />
       <Summary w={w} />
       <Stakes w={w} />
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {defaultSlug && <CapTableCard stakes={w.stakes} initial={defaultSlug} />}
         {defaultSlug && <PayoutSimulator stakes={w.stakes} initial={defaultSlug} />}
       </div>
@@ -51,7 +51,7 @@ function WalletPage() {
 
 function Summary({ w }: { w: Wallet }) {
   return (
-    <section className="grid gap-8 rounded-2xl bg-ink p-5 text-white sm:p-7 lg:grid-cols-[1fr_1.1fr]">
+    <section className="grid grid-cols-1 gap-8 rounded-2xl bg-ink p-5 text-white sm:p-7 lg:grid-cols-[1fr_1.1fr]">
       <div>
         <p className="font-mono text-[11px] uppercase tracking-widest text-white/50">Lifetime points</p>
         <p className="mt-2 font-mono text-5xl font-semibold text-lime sm:text-6xl">{num(w.lifetimePoints)}</p>

@@ -17,7 +17,7 @@ export function Calculator() {
   const pool = profit * 0.4;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-2">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
       <div className="rounded-3xl bg-paper p-6 sm:p-8">
         <p className="eyebrow">{t("Example calculator")}</p>
         <h3 className="mt-3 text-3xl font-bold sm:text-4xl">{t("What could your points be worth?")}</h3>

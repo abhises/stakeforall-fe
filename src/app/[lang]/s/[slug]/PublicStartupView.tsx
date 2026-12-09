@@ -57,7 +57,7 @@ export function PublicStartupView({ slug }: { slug: string }) {
               {s.hasInvestorRoom && <Link href={`/s/${s.slug}/investors`} className="btn-line">{t("Investor room")}</Link>}
             </div>
 
-            <dl className="mt-10 grid gap-3 sm:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-4">
               {[
                 [t("Team"), t("{n} people", { n: s.teamSize })],
                 [t("Hours built"), num(s.hoursBuilt)],
@@ -71,7 +71,7 @@ export function PublicStartupView({ slug }: { slug: string }) {
               ))}
             </dl>
 
-            <div className="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+            <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[1.4fr_1fr]">
               <div className="space-y-8">
                 {s.description && (
                   <section>
@@ -95,7 +95,7 @@ export function PublicStartupView({ slug }: { slug: string }) {
                 </section>
                 <section>
                   <h2 className="section-label">{t("Roadmap")}</h2>
-                  <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                  <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
                     {(["now", "next", "later"] as const).map((c) => (
                       <div key={c} className="rounded-xl bg-white p-4 ring-1 ring-line">
                         <h3 className="font-bold">{t(ROADMAP[c])}</h3>
@@ -109,7 +109,7 @@ export function PublicStartupView({ slug }: { slug: string }) {
                 </section>
                 <section>
                   <h2 className="section-label">{t("The team")}</h2>
-                  <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
                     {s.team.map((m) => (
                       <li key={m.name} className="flex items-center gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-line">
                         <Avatar initials={m.initials} dark={m.isLead} />

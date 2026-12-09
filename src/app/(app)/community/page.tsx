@@ -223,7 +223,7 @@ function KudosTab() {
         <button onClick={() => setOpen(true)} className="btn-dark">+ Give kudos</button>
       </div>
       {actionError && <div className="mb-3"><ErrorBox error={actionError} /></div>}
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {data.map((k) => (
           <article key={k.id} className="card flex flex-col p-5">
             <p className="text-sm font-semibold">

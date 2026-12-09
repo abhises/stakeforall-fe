@@ -51,7 +51,7 @@ export function SectionsEditor({
   };
 
   return (
-    <div className="grid min-h-[480px] overflow-hidden rounded-2xl bg-white ring-1 ring-line md:grid-cols-[200px_1fr]">
+    <div className="grid grid-cols-1 min-h-[480px] overflow-hidden rounded-2xl bg-white ring-1 ring-line md:grid-cols-[200px_1fr]">
       <div className="flex flex-col border-b border-line bg-paper/50 md:border-r md:border-b-0">
         <p className="px-3 pt-3 pb-2 font-mono text-[11px] uppercase tracking-widest text-muted">Sections</p>
         {sections.length === 0 && <p className="px-3 pb-3 text-xs text-muted">No sections yet. Add the first one below.</p>}
@@ -147,7 +147,7 @@ function AddSection({ open, onPick, onClose }: { open: boolean; onPick: (d: Sect
         placeholder="Search sections"
         className="input"
       />
-      <div className="mt-4 grid gap-2 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
         {list.map((d) => (
           <button key={d.type} type="button" onClick={() => onPick(d)} className="rounded-xl p-3 text-left ring-1 ring-line hover:bg-paper">
             <strong className="block">{d.name}</strong>

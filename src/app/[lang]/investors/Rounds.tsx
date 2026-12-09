@@ -42,7 +42,7 @@ export function TeamsToBack() {
           <p className="mt-2 text-muted">{t("Leave your details below and we'll tell you when the first startups are ready for investors.")}</p>
         </div>
       )}
-      <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {data?.map((p) => {
           const progress = progressOf(p, t);
           return (
@@ -101,7 +101,7 @@ export function ConceptsToBack() {
       </div>
       {error && <div className="mt-8"><ErrorBox error={error} onRetry={() => void reload()} /></div>}
       {!data && !error && <Loading />}
-      <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {data?.map((c, i) => (
           <ConceptCard key={c.id} c={c} tile={TILE_COLORS[(i + 1) % TILE_COLORS.length]!} onOpen={() => setOpen(c)} onInvest={() => invest(c.id)} />
         ))}
@@ -146,7 +146,7 @@ export function InterestForm() {
   }
 
   return (
-    <div className="grid gap-8 rounded-3xl bg-ink p-6 text-white sm:p-10 lg:grid-cols-[1fr_1.3fr]">
+    <div className="grid grid-cols-1 gap-8 rounded-3xl bg-ink p-6 text-white sm:p-10 lg:grid-cols-[1fr_1.3fr]">
       <div>
         <h2 className="text-3xl font-bold sm:text-4xl">{t("Interested in investing?")}</h2>
         <p className="mt-4 text-white/70">
@@ -159,7 +159,7 @@ export function InterestForm() {
           <p className="mt-1">{t("We'll get back to you by email soon.")}</p>
         </div>
       ) : (
-        <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
+        <form onSubmit={submit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block text-sm font-medium">{t("Name")}</span>
             <input name="name" required maxLength={80} autoComplete="name" className="input text-ink" />

@@ -50,7 +50,7 @@ export function ProjectsList() {
   return (
     <>
       <section className="bg-ink text-white">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16">
+        <div className="mx-auto grid grid-cols-1 max-w-6xl gap-10 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-lime">{t("Our projects")}</p>
             <h1 className="mt-5 text-4xl leading-[1.05] font-bold sm:text-6xl">{t("What we're building right now.")}</h1>
@@ -147,7 +147,7 @@ function Group<T>({ title, note, more, items, render }: { title: string; note: s
         <h2 className="text-2xl font-bold">{title}</h2>
         <p className="text-sm text-muted">{note}</p>
       </div>
-      <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{shown.map(render)}</div>
+      <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">{shown.map(render)}</div>
       {!all && items.length > PREVIEW && (
         <div className="mt-6 text-center">
           <button onClick={() => setAll(true)} className="btn-line px-6">{more}</button>

@@ -48,7 +48,7 @@ export function BlogList() {
       )}
 
       {featured && (
-        <Link href={`/blog/${featured.slug}`} className="card mt-8 grid overflow-hidden transition-shadow hover:shadow-lg md:grid-cols-2">
+        <Link href={`/blog/${featured.slug}`} className="card mt-8 grid grid-cols-1 overflow-hidden transition-shadow hover:shadow-lg md:grid-cols-2">
           {featured.coverImage ? (
             <img src={featured.coverImage} alt="" className="h-full min-h-52 w-full object-cover" />
           ) : (
@@ -66,7 +66,7 @@ export function BlogList() {
         </Link>
       )}
 
-      <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {rest.map((p) => <PostCard key={p.slug} p={p} />)}
       </div>
     </section>

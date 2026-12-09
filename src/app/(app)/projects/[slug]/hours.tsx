@@ -17,7 +17,7 @@ export function HoursTab({ p, meId, canLog, run, onLog }: { p: ProjectDetail; me
   // The lead reviews everyone's hours but their own; an admin can review any.
   const canReview = (l: ProjectDetail["workLog"][number]) => p.viewer.isLead && l.memberId !== meId;
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_320px]">
       <section className="card overflow-hidden">
         <div className="flex flex-wrap items-center justify-between gap-2 px-5 pt-5 pb-3">
           <h2 className="text-xl font-bold">Hours log</h2>

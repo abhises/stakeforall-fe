@@ -376,7 +376,7 @@ export function TaskForm({
       <Field label="Comment" hint="Links you paste show up as clickable.">
         <textarea name="comment" defaultValue={task?.comment} rows={5} maxLength={5000} placeholder="Add details, notes or links, e.g. https://…" className="input" />
       </Field>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Reported by">
           <select name="reporter" defaultValue={task?.reporter?.id ?? meId} className="input">
             {people.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}

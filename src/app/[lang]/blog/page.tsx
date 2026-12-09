@@ -15,7 +15,7 @@ export default async function BlogPage() {
       <SiteHeader active="blog" />
       <main>
         <section className="bg-ink text-white">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-end lg:gap-16">
+          <div className="mx-auto grid grid-cols-1 max-w-6xl gap-8 px-5 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-end lg:gap-16">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-lime">{t("Blog")}</p>
               <h1 className="mt-5 text-4xl leading-[1.05] font-bold sm:text-6xl">{t("Notes from the build.")}</h1>

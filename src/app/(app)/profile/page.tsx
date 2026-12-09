@@ -149,7 +149,7 @@ function ProfilePage() {
       </section>
 
       <form onSubmit={save} onChange={() => setSaved(false)} className="card mt-6 space-y-5 p-6">
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="First name">
             <input name="firstName" required maxLength={40} defaultValue={me.firstName} className="input" autoComplete="given-name" />
           </Field>
@@ -186,7 +186,7 @@ function ProfilePage() {
 
         <LanguagesField value={languages} onChange={setLanguages} />
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Field label="Hours free a week" hint="For new startups. Shown in the member directory.">
             <input name="freeHours" type="number" min={0} max={60} defaultValue={me.freeHours} required className="input" />
           </Field>
@@ -204,7 +204,7 @@ function ProfilePage() {
               <span className="block text-sm text-muted">Your name, picture, fun title and LinkedIn. Anyone can see that page.</span>
             </span>
           </label>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field label="Fun title" hint="Official titles are boring. E.g. “Chief bug whisperer”.">
               <input name="funTitle" maxLength={40} defaultValue={me.funTitle} className="input" />
             </Field>
@@ -265,7 +265,7 @@ function ChangePassword({ email }: { email: string }) {
         <label htmlFor="currentPassword" className="label">Current password</label>
         <PasswordInput id="currentPassword" name="currentPassword" required autoComplete="current-password" />
       </div>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="newPassword" className="label">New password</label>
           <PasswordInput id="newPassword" name="newPassword" required minLength={8} maxLength={200} autoComplete="new-password" />

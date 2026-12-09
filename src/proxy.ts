@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { hostFor, isLocale, localeForHost } from "@/i18n/config";
+import { DEFAULT_LOCALE, hostFor, isLiveLocale, isLocale, localeForHost } from "@/i18n/config";
 
 /** Pages of the public website, served in the language of the host (app/[lang]). Everything else is English only. */
 const PUBLIC = /^\/(about|our-projects|investors|blog|s|login|forgot-password|set-password)(\/|$)/;
@@ -13,12 +13,19 @@ export function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
   const host = requestHost(req);
 
-  // /fi/about typed directly: the clean address on the language's host
+  const proto = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");
+
+  // A language that isn't live yet (fi.stakeforall.com while Finnish is off): the same page on the English site.
+  const hostLocale = localeForHost(host);
+  if (!isLiveLocale(hostLocale)) {
+    return NextResponse.redirect(`${proto}://${hostFor(DEFAULT_LOCALE, host)}${pathname}${search}`, 307);
+  }
+
+  // /fi/about typed directly: the clean address on the language's host (English while that language is off)
   const first = pathname.split("/")[1];
   if (isLocale(first)) {
     const rest = pathname.slice(first.length + 1) || "/";
-    const proto = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");
-    return NextResponse.redirect(`${proto}://${hostFor(first, host)}${rest}${search}`);
+    return NextResponse.redirect(`${proto}://${hostFor(isLiveLocale(first) ? first : DEFAULT_LOCALE, host)}${rest}${search}`);
   }
 
   if (pathname === "/" || PUBLIC.test(pathname)) {

@@ -3,10 +3,12 @@
 import { usePathname } from "next/navigation";
 import { Suspense } from "react";
 import { useLocale } from "@/i18n/client";
-import { hostFor, LOCALES } from "@/i18n/config";
+import { hostFor, LIVE_LOCALES } from "@/i18n/config";
 
 /** EN · FI: the same page in another language. /fi/about is redirected to fi.stakeforall.com/about by src/proxy.ts. */
 export function LanguageSwitch({ className = "", light }: { className?: string; /** on a white page */ light?: boolean }) {
+  // Hidden while only one language is live (see LIVE_LOCALES).
+  if (LIVE_LOCALES.length < 2) return null;
   // The path is only known at request time; until then the links point at each language's home page.
   return (
     <Suspense fallback={<Links path="/" className={className} light={light} />}>
@@ -23,7 +25,7 @@ function Links({ path, className, light }: { path: string; className: string; li
   const locale = useLocale();
   return (
     <div className={`flex items-center gap-1 font-mono text-xs ${className}`}>
-      {LOCALES.map((l) =>
+      {LIVE_LOCALES.map((l) =>
         l === locale ? (
           <span key={l} className={`rounded px-1.5 py-0.5 font-semibold ${light ? "text-ink" : "text-white"}`} aria-current="true">{l.toUpperCase()}</span>
         ) : (

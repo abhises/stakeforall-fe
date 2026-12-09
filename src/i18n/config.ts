@@ -12,6 +12,14 @@ export const LOCALE_NAMES: Record<Locale, string> = { en: "English", fi: "Suomi"
 
 export const isLocale = (v: unknown): v is Locale => LOCALES.includes(v as Locale);
 
+/**
+ * Languages visitors can see. Finnish is switched off until its translation has been checked: fi.stakeforall.com
+ * sends visitors to the English site and the EN · FI switch is hidden. Admins can still edit Finnish texts in
+ * Admin → Site texts. To switch Finnish back on, add "fi" here.
+ */
+export const LIVE_LOCALES: readonly Locale[] = ["en"];
+export const isLiveLocale = (v: unknown): v is Locale => LIVE_LOCALES.includes(v as Locale);
+
 /** Public website, one host per language: stakeforall.com (English), fi.stakeforall.com, … */
 export const SITE_HOST = "stakeforall.com";
 export const siteUrl = (locale: Locale) => `https://${locale === DEFAULT_LOCALE ? "" : `${locale}.`}${SITE_HOST}`;
@@ -33,7 +41,7 @@ export function hostFor(locale: Locale, currentHost: string) {
 export function alternatesFor(locale: Locale, path: string) {
   return {
     canonical: `${siteUrl(locale)}${path}`,
-    languages: { ...Object.fromEntries(LOCALES.map((l) => [l, `${siteUrl(l)}${path}`])), "x-default": `${siteUrl(DEFAULT_LOCALE)}${path}` },
+    languages: { ...Object.fromEntries(LIVE_LOCALES.map((l) => [l, `${siteUrl(l)}${path}`])), "x-default": `${siteUrl(DEFAULT_LOCALE)}${path}` },
   };
 }
 

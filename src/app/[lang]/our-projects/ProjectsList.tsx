@@ -195,7 +195,11 @@ function ProjectCard({ p, tile }: { p: PublicProjectCard; tile: string }) {
         {p.milestone && <> · {t("Milestone: {milestone}", { milestone: p.milestone })}</>}
       </p>
       <div className="mt-auto flex flex-wrap gap-2 pt-5">
-        <Link href={`/s/${p.slug}`} className="btn-dark py-2">{t("View project")}</Link>
+        {p.websiteUrl ? (
+          <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className="btn-dark py-2">{t("View project")} ↗</a>
+        ) : (
+          <Link href={`/s/${p.slug}`} className="btn-dark py-2">{t("View project")}</Link>
+        )}
         <Link href="/investors" className="btn-lime py-2">{t("Invest in this project")}</Link>
       </div>
     </article>

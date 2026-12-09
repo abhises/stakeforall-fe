@@ -67,7 +67,11 @@ export function TeamsToBack() {
               </div>
               <div className="mt-auto flex flex-wrap gap-2 pt-5">
                 <button onClick={() => pick(p.slug)} className="btn-dark py-2">{t("Invest in {name}", { name: p.name })}</button>
-                <Link href={`/s/${p.slug}`} className="btn-line py-2">{t("View")}</Link>
+                {p.websiteUrl ? (
+                  <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className="btn-line py-2">{t("View")} ↗</a>
+                ) : (
+                  <Link href={`/s/${p.slug}`} className="btn-line py-2">{t("View")}</Link>
+                )}
               </div>
             </article>
           );

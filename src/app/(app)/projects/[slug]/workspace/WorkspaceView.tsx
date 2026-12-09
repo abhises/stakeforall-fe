@@ -421,7 +421,7 @@ function PageAndMilestone({ w, slug, run }: Props) {
         >
           <Field label="What we're building"><textarea name="description" defaultValue={w.project.description} maxLength={3000} rows={5} className="input" /></Field>
           <Field label="Next milestone (after this sprint)"><input name="nextMilestone" defaultValue={w.project.nextMilestone} maxLength={200} className="input" /></Field>
-          <Field label="Website" hint="The View project button on the public Our projects page opens this site.">
+          <Field label="Website" hint="Linked under the project name on the public Our projects page.">
             <input name="websiteUrl" type="url" defaultValue={w.project.websiteUrl} maxLength={300} placeholder="https://…" className="input" />
           </Field>
           <div className="flex items-center gap-3">

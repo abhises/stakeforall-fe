@@ -168,7 +168,14 @@ function ProjectCard({ p, tile }: { p: PublicProjectCard; tile: string }) {
             {p.name.charAt(0).toUpperCase()}
           </span>
           <div className="min-w-0">
-            <h3 className="truncate text-xl font-bold">{p.name}</h3>
+            {/* The name opens the startup's website when it has one, otherwise its project page. */}
+            <h3 className="truncate text-xl font-bold">
+              {p.websiteUrl ? (
+                <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">{p.name}</a>
+              ) : (
+                <Link href={`/s/${p.slug}`} className="hover:underline">{p.name}</Link>
+              )}
+            </h3>
             {p.websiteUrl && (
               <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className="block truncate text-sm text-muted underline underline-offset-4 hover:text-ink">
                 {hostOf(p.websiteUrl)} ↗
@@ -195,11 +202,6 @@ function ProjectCard({ p, tile }: { p: PublicProjectCard; tile: string }) {
         {p.milestone && <> · {t("Milestone: {milestone}", { milestone: p.milestone })}</>}
       </p>
       <div className="mt-auto flex flex-wrap gap-2 pt-5">
-        {p.websiteUrl ? (
-          <a href={p.websiteUrl} target="_blank" rel="noopener noreferrer" className="btn-dark py-2">{t("View project")} ↗</a>
-        ) : (
-          <Link href={`/s/${p.slug}`} className="btn-dark py-2">{t("View project")}</Link>
-        )}
         <Link href="/investors" className="btn-lime py-2">{t("Invest in this project")}</Link>
       </div>
     </article>

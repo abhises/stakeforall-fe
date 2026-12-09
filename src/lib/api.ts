@@ -1,6 +1,9 @@
 import type {
   AdminHours,
+  ArchivedHours,
+  ProjectLogEntry,
   TaskDetail,
+  TaskInput,
   TaskStatus,
   BlogImage,
   AdminBlogMeta,
@@ -130,16 +133,13 @@ export const api = {
   setStage: (slug: string, stage: string, milestoneTitle?: string) =>
     post<ProjectDetail>(`/projects/${slug}/stage`, { stage, milestoneTitle }),
   voteContinuation: (slug: string, cont: boolean) => post<ProjectDetail>(`/projects/${slug}/continuation-votes`, { continue: cont }),
-  addTask: (
-    slug: string,
-    data: { title: string; comment: string; ownerId: string | null; reporterId: string | null; estimateHours: number | null; status: TaskStatus },
-  ) => post<ProjectDetail>(`/projects/${slug}/tasks`, data),
+  addTask: (slug: string, data: TaskInput) => post<ProjectDetail>(`/projects/${slug}/tasks`, data),
   task: (slug: string, taskId: string) => request<TaskDetail>(`/projects/${slug}/tasks/${taskId}`),
-  updateTask: (
-    slug: string,
-    taskId: string,
-    data: { title?: string; comment?: string; status?: TaskStatus; ownerId?: string | null; reporterId?: string | null; estimateHours?: number | null },
-  ) => patch<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, data),
+  updateTask: (slug: string, taskId: string, data: Partial<TaskInput> & { status?: TaskStatus; archived?: boolean }) =>
+    patch<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, data),
+  bulkTasks: (slug: string, ids: string[], action: "todo" | "in_progress" | "done" | "backlog" | "tasks" | "archive" | "restore" | "delete") =>
+    post<ProjectDetail>(`/projects/${slug}/tasks/bulk`, { ids, action }),
+  commentOnTask: (slug: string, taskId: string, body: string) => post<unknown>(`/projects/${slug}/tasks/${taskId}/comments`, { body }),
   deleteTask: (slug: string, taskId: string) => request<ProjectDetail>(`/projects/${slug}/tasks/${taskId}`, { method: "DELETE" }),
   logHours: (slug: string, data: { hours: number; date: string; note: string; taskId?: string | null; skill?: string }) =>
     post<unknown>(`/projects/${slug}/timelogs`, data),
@@ -147,6 +147,15 @@ export const api = {
     post<ProjectDetail>(`/projects/${slug}/timelogs/${logId}/review`, data),
   decideLog: (slug: string, logId: string, approve: boolean) =>
     post<ProjectDetail>(`/projects/${slug}/timelogs/${logId}/decision`, { approve }),
+  decideLogs: (slug: string, ids: string[], approve: boolean) => post<ProjectDetail>(`/projects/${slug}/timelogs/decisions`, { ids, approve }),
+  projectLog: (slug: string, q: { q?: string; memberId?: string; area?: string; days: number; changes: "all" | "others"; limit: number; offset: number }) =>
+    request<Page<ProjectLogEntry> & { everything: number }>(
+      `/projects/${slug}/log?${new URLSearchParams(Object.entries(q).filter(([, v]) => v !== undefined && v !== "").map(([k, v]) => [k, String(v)]))}`,
+    ),
+  archivedHours: (slug: string, q: { q?: string; memberId?: string; from?: string; limit: number; offset: number }) =>
+    request<Page<ArchivedHours> & { totalHours: number }>(
+      `/projects/${slug}/timelogs?${new URLSearchParams(Object.entries(q).filter(([, v]) => v !== undefined && v !== "").map(([k, v]) => [k, String(v)]))}`,
+    ),
   claimExpense: (slug: string, data: { title: string; receiptName: string; amount: number; date: string }) =>
     post<unknown>(`/projects/${slug}/expenses`, data),
   payout: (slug: string, profit?: number) =>
@@ -284,19 +293,33 @@ export const api = {
 
   // workspace
   workspace: (slug: string) => request<Workspace>(`/projects/${slug}/workspace`),
-  addRoadmap: (slug: string, data: { title: string; column: string; ownerId: string | null; isPublic: boolean }) =>
+  addRoadmap: (slug: string, data: { title: string; column: string; ownerId?: string | null; isPublic?: boolean; target?: string; done?: boolean }) =>
     post<unknown>(`/projects/${slug}/workspace/roadmap`, data),
-  updateRoadmap: (slug: string, id: string, data: { column?: string; isPublic?: boolean }) =>
+  updateRoadmap: (slug: string, id: string, data: { title?: string; column?: string; isPublic?: boolean; target?: string; done?: boolean }) =>
     patch<unknown>(`/projects/${slug}/workspace/roadmap/${id}`, data),
   deleteRoadmap: (slug: string, id: string) => del(`/projects/${slug}/workspace/roadmap/${id}`),
-  addExperiment: (slug: string, data: { title: string; belief: string; test: string; success: string }) =>
-    post<unknown>(`/projects/${slug}/workspace/experiments`, data),
+  addExperiment: (
+    slug: string,
+    data: { title: string; belief: string; test?: string; success?: string; ownerId?: string; status?: "running" | "finished"; startedOn?: string | null; learned?: string },
+  ) => post<unknown>(`/projects/${slug}/workspace/experiments`, data),
+  updateExperiment: (
+    slug: string,
+    id: string,
+    data: { title?: string; belief?: string; ownerId?: string; status?: "running" | "finished"; startedOn?: string | null; learned?: string },
+  ) => patch<unknown>(`/projects/${slug}/workspace/experiments/${id}`, data),
+  deleteExperiment: (slug: string, id: string) => del(`/projects/${slug}/workspace/experiments/${id}`),
   experimentResult: (slug: string, id: string, status: "worked" | "failed", learned: string) =>
     post<unknown>(`/projects/${slug}/workspace/experiments/${id}/result`, { status, learned }),
-  addFeedback: (slug: string, data: { quote: string; source: string; channel: string; tag: string }) =>
+  addFeedback: (slug: string, data: { quote: string; source: string; channel: string; tag?: string; receivedOn?: string | null; status?: "new" | "handled" }) =>
     post<unknown>(`/projects/${slug}/workspace/feedback`, data),
+  updateFeedback: (slug: string, id: string, data: { quote?: string; source?: string; channel?: string; receivedOn?: string | null; status?: "new" | "handled" }) =>
+    patch<unknown>(`/projects/${slug}/workspace/feedback/${id}`, data),
+  deleteFeedback: (slug: string, id: string) => del(`/projects/${slug}/workspace/feedback/${id}`),
   feedbackAction: (slug: string, id: string, action: "make_task" | "archive") =>
     post<unknown>(`/projects/${slug}/workspace/feedback/${id}`, { action }),
+  addLink: (slug: string, data: { name: string; type: string; url: string }) => post<unknown>(`/projects/${slug}/workspace/links`, data),
+  updateLink: (slug: string, id: string, data: { name?: string; type?: string; url?: string }) => patch<unknown>(`/projects/${slug}/workspace/links/${id}`, data),
+  deleteLink: (slug: string, id: string) => del(`/projects/${slug}/workspace/links/${id}`),
   updateDetails: (slug: string, data: { description?: string; nextMilestone?: string; websiteUrl?: string }) =>
     patch<void>(`/projects/${slug}/workspace/details`, data),
   addRole: (slug: string, data: { title: string; detail: string; hoursPerWeek: string }) =>

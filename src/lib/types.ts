@@ -6,6 +6,7 @@ export type Stage = "sprint" | "vote" | "continuing" | "company" | "stopped";
 export type MilestoneType = "signups" | "first_paying_customer" | "working_prototype";
 /** todo = Open; done and missed (dropped) are archived */
 export type TaskStatus = "todo" | "in_progress" | "done" | "missed";
+export type TaskPriority = "high" | "medium" | "low" | "trivial";
 export type LogKind = "hours" | "help" | "review" | "prior_work";
 
 export interface ProjectRef {
@@ -69,6 +70,8 @@ export interface ProjectDetail {
   slug: string;
   name: string;
   tagline: string;
+  /** "What we're building", from Workspace → Public page */
+  description: string;
   stage: Stage;
   sprintNumber: number;
   milestoneType: MilestoneType;
@@ -89,8 +92,17 @@ export interface ProjectDetail {
     reporter: { id: string; name: string } | null;
     estimateHours: number | null;
     comment: string;
+    priority: TaskPriority;
+    skills: string[];
+    languages: string[];
+    /** yyyy-mm-dd…, or null */
+    dueDate: string | null;
+    /** On the Task backlog instead of the Tasks tab */
+    inBacklog: boolean;
+    /** In the Archive since then; null while on Tasks or the backlog */
+    archivedAt: string | null;
     createdAt: string;
-    /** When it was archived (done or dropped) and by whom */
+    /** When it was marked done (or dropped) and by whom */
     doneAt: string | null;
     doneBy: { id: string; name: string } | null;
     /** Hours logged against it, approved or waiting */
@@ -133,7 +145,7 @@ export interface ProjectDetail {
   skillFamilies: number;
   /** channelRequested: the viewer asked for access to the Discord channel */
   viewer: { onTeam: boolean; isLead: boolean; channelRequested: boolean };
-  pendingLogs: { id: string; memberName: string; date: string; hours: number; note: string; skill: string; points: number }[];
+  pendingLogs: { id: string; memberId: string; memberName: string; date: string; hours: number; note: string; skill: string; points: number }[];
   continuationVote: { votes: number; myVote: boolean | null; continueWeight: number; stopWeight: number; totalWeight: number };
 }
 
@@ -413,22 +425,39 @@ export interface Workspace {
     isPublic: boolean;
   };
   viewer: { onTeam: boolean; isLead: boolean };
-  roadmap: { id: string; title: string; column: "now" | "next" | "later"; owner: { id: string; name: string } | null; isPublic: boolean }[];
+  roadmap: {
+    id: string;
+    title: string;
+    column: "now" | "next" | "later";
+    owner: { id: string; name: string } | null;
+    isPublic: boolean;
+    /** Target month "2027-01", or "" for an idea */
+    target: string;
+    doneAt: string | null;
+    createdAt: string;
+  }[];
   experiments: {
     id: string;
     title: string;
+    /** The hypothesis */
     belief: string;
     test: string;
     success: string;
-    status: "running" | "worked" | "failed";
+    /** worked and failed are older experiments; both show as Finished */
+    status: "running" | "finished" | "worked" | "failed";
+    /** The result */
     learned: string;
     owner: { id: string; name: string };
+    startedOn: string | null;
     createdAt: string;
     endedAt: string | null;
   }[];
-  feedback: { id: string; quote: string; source: string; channel: string; tag: string; status: "new" | "task_created"; createdAt: string }[];
+  /** source = who said it ("From"), channel = where it came in ("Source"). task_created counts as handled. */
+  feedback: { id: string; quote: string; source: string; channel: string; tag: string; status: "new" | "handled" | "task_created"; receivedOn: string | null; createdAt: string }[];
   openRoles: { id: string; title: string; detail: string; hoursPerWeek: string }[];
   proofs: Proof[];
+  /** Documents tab */
+  links: { id: string; name: string; type: string; url: string; addedBy: { id: string; name: string } | null; createdAt: string; updatedAt: string }[];
 }
 
 // ---------- public startup page & investor room ----------
@@ -739,10 +768,56 @@ export interface TaskDetail {
   reporter: { id: string; name: string } | null;
   doneBy: { id: string; name: string } | null;
   estimateHours: number | null;
+  priority: TaskPriority;
+  skills: string[];
+  languages: string[];
+  dueDate: string | null;
+  inBacklog: boolean;
+  archivedAt: string | null;
   createdAt: string;
   doneAt: string | null;
   loggedHours: number;
   events: { id: string; text: string; actor: { id: string; name: string } | null; createdAt: string }[];
+  comments: { id: string; body: string; author: { id: string; name: string } | null; createdAt: string }[];
+  hours: { id: string; memberName: string; date: string; hours: number; note: string; status: string }[];
+}
+
+/** The fields of "+ Add task" and Edit. */
+export interface TaskInput {
+  title: string;
+  comment: string;
+  ownerId: string | null;
+  reporterId: string | null;
+  estimateHours: number | null;
+  status: TaskStatus;
+  priority: TaskPriority;
+  skills: string[];
+  languages: string[];
+  dueDate: string | null;
+  inBacklog: boolean;
+}
+
+/** Archive → Hours: one approved entry. */
+/** One line in a project's Log tab. `text` follows the person's name; **bold** marks names of things. */
+export interface ProjectLogEntry {
+  id: string;
+  createdAt: string;
+  area: "tasks" | "backlog" | "hours" | "team" | "experiments" | "roadmap" | "documents" | "feedback" | "project";
+  text: string;
+  actor: { id: string; name: string; avatarUrl: string | null } | null;
+  /** Set when someone changed another person's item */
+  itemOwner: { id: string; name: string } | null;
+}
+
+export interface ArchivedHours {
+  id: string;
+  memberId: string;
+  memberName: string;
+  date: string;
+  hours: number;
+  note: string;
+  task: { id: string; title: string } | null;
+  approvedBy: string | null;
 }
 
 export interface AdminBlogMeta {

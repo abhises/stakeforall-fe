@@ -835,80 +835,8 @@
      "en": "Milestone: {milestone}"
     },
     {
-     "key": "zp2j8kgtxg",
-     "en": "View project"
-    },
-    {
      "key": "cd4e101jkp",
      "en": "Invest in this project"
-    },
-    {
-     "key": "1o29fskvrgd",
-     "en": "Team forming · {n} members to start"
-    },
-    {
-     "key": "3u6ow0ug9e",
-     "en": "{n} of {target} interested"
-    },
-    {
-     "key": "11sewfvcawp",
-     "en": "Show prototype"
-    },
-    {
-     "key": "2b67kjtmvsh",
-     "en": "Problem"
-    },
-    {
-     "key": "bfl0t0724u",
-     "en": "Why now"
-    },
-    {
-     "key": "jz1hfmzg5d",
-     "en": "The market"
-    },
-    {
-     "key": "1q34yax9hsm",
-     "en": "Competitors / alternatives"
-    },
-    {
-     "key": "17yoaco5is",
-     "en": "SWOT"
-    },
-    {
-     "key": "xdrmb3fpe8",
-     "en": "Strengths"
-    },
-    {
-     "key": "26jbsa8fosh",
-     "en": "Weaknesses"
-    },
-    {
-     "key": "10iqjmpix9u",
-     "en": "Opportunities"
-    },
-    {
-     "key": "4iqm41tbbb",
-     "en": "Threats"
-    },
-    {
-     "key": "5l5k1syhz0",
-     "en": "Anything else"
-    },
-    {
-     "key": "nkk0b1v11p",
-     "en": "Extra comments"
-    },
-    {
-     "key": "5wi0j2mr7k",
-     "en": "Pitched by {name}"
-    },
-    {
-     "key": "14x9avpsjr2",
-     "en": "Prototype"
-    },
-    {
-     "key": "byfcu51jub",
-     "en": "Join and contribute"
     },
     {
      "key": "fvin5sejms",
@@ -1134,6 +1062,10 @@
      "en": "View"
     },
     {
+     "key": "2a2e4766zlb",
+     "en": "Ideas forming a team."
+    },
+    {
      "key": "q7ms2bti3l",
      "en": "Interested in investing?"
     },
@@ -1156,6 +1088,10 @@
     {
      "key": "1gycg7wcjnp",
      "en": "Any / not sure yet"
+    },
+    {
+     "key": "vofkk5oykq",
+     "en": "Startups"
     },
     {
      "key": "nt84glu3cl",
@@ -1513,10 +1449,6 @@
     {
      "key": "2815cvyz82c",
      "en": "Not a member yet?"
-    },
-    {
-     "key": "vofkk5oykq",
-     "en": "Startups"
     },
     {
      "key": "okqhtw0vxv",

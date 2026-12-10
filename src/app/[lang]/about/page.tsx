@@ -3,7 +3,7 @@ import { SiteFooter } from "@/components/public/SiteFooter";
 import { SiteHeader } from "@/components/public/SiteHeader";
 import { msg } from "@/i18n/config";
 import { getT, pageMetadata } from "@/i18n/server";
-import { TeamGrid } from "./TeamGrid";
+// import { TeamGrid } from "./TeamGrid";
 
 export async function generateMetadata() {
   return pageMetadata("/about", "About us", "Nobody should build a startup alone. Meet the people behind Stakeforall.");
@@ -71,12 +71,13 @@ export default async function AboutPage() {
           </div>
         </section>
 
-        {/* Team */}
+        {/* Team — hidden for now. Uncomment (and the TeamGrid import) to bring it back.
         <section className="bg-paper">
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-24">
             <TeamGrid />
           </div>
         </section>
+        */}
 
         {/* CTA */}
         <section className="bg-ink text-white">

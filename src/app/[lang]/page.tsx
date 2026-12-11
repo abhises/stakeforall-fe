@@ -80,9 +80,9 @@ export default async function Home() {
               <p className="text-sm text-white/60">{t("lifetime points")}</p>
               <ul className="mt-6 divide-y divide-white/10">
                 {[
-                  ["S", "SerpSupport", "+620"],
-                  ["A", "Adplaylist", "+540"],
-                  ["F", "Finloa", "+410"],
+                  ["K", "Kettlebase", "+620"],
+                  ["N", "Northlane", "+540"],
+                  ["P", "Pebblepay", "+410"],
                 ].map(([i, name, p]) => (
                   <li key={name} className="flex items-center gap-3 py-3">
                     <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-sm font-semibold">{i}</span>
